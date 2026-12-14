@@ -39,6 +39,21 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <script>
+      (function () {
+        var p = new URLSearchParams(location.search);
+        var reduced =
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (
+          p.get("intro") !== "0" &&
+          !reduced &&
+          (p.get("intro") === "1" || !sessionStorage.getItem("zandclass_intro_seen"))
+        ) {
+          document.documentElement.classList.add("intro-active");
+        }
+      })();
+    </script>
   </head>
   <body data-page="home">
     <header class="site-header" id="site-header"></header>
@@ -56,7 +71,9 @@
       </div>
     </noscript>
 
+    <script src="./intro-fourier.js"></script>
     <script src="./config.js"></script>
     <script src="./app.js"></script>
+    <script type="module" src="./bg-3d.js"></script>
   </body>
 </html>

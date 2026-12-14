@@ -107,6 +107,22 @@ button {
   outline-offset: 3px;
 }
 
+.bg-3d-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.9;
+}
+
+.page-shell,
+.site-footer-wrap {
+  position: relative;
+  z-index: 1;
+}
+
 /* ==========================================================================
    Sticky Top Navigation
    ========================================================================== */
@@ -2049,6 +2065,206 @@ body.fonts-pending #page-root {
 }
 .reveal-delay-4 {
   animation-delay: 200ms;
+}
+
+/* ==========================================================================
+   Fourier Epicycle Intro Splash (index.html first-visit curtain)
+   ========================================================================== */
+html.intro-active {
+  overflow: hidden;
+}
+
+html.intro-active body > :not(.intro-overlay) {
+  visibility: hidden;
+}
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+      ellipse 70% 55% at 50% 46%,
+      rgba(44, 52, 56, 0.58) 0%,
+      rgba(21, 24, 26, 0.96) 62%,
+      #121517 100%
+    ),
+    #121517;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 640ms var(--ease-luxury),
+    transform 640ms var(--ease-luxury);
+}
+
+.intro-overlay.is-leaving {
+  opacity: 0;
+  transform: scale(1.025);
+  pointer-events: none;
+}
+
+.intro-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.intro-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.intro-wordmark {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  font-family: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+  font-weight: 600;
+  line-height: 1;
+  color: #f3ece2;
+  text-shadow: 0 0 28px rgba(203, 166, 124, 0.22),
+    0 2px 16px rgba(0, 0, 0, 0.45);
+  user-select: none;
+}
+
+.intro-wordmark-char {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  line-height: 1;
+  display: block;
+}
+
+.intro-skip {
+  position: fixed;
+  top: 24px;
+  right: 28px;
+  z-index: 2;
+  padding: 6px 12px;
+  border: 1px solid rgba(208, 217, 217, 0.16);
+  border-radius: 999px;
+  background: rgba(24, 28, 30, 0.5);
+  color: rgba(208, 217, 217, 0.62);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  transition: opacity 320ms var(--ease-luxury),
+    color 220ms var(--ease-luxury),
+    border-color 220ms var(--ease-luxury);
+}
+
+.intro-skip:hover {
+  color: #f0e8dc;
+  border-color: rgba(203, 166, 124, 0.5);
+}
+
+.intro-skip.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-footer {
+  position: fixed;
+  left: 50%;
+  top: 58%;
+  transform: translate(-50%, 14px);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 520ms var(--ease-luxury),
+    transform 520ms var(--ease-luxury);
+}
+
+.intro-footer.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.intro-tagline {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  color: rgba(203, 166, 124, 0.85);
+  white-space: nowrap;
+}
+
+.intro-enter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(203, 166, 124, 0.62);
+  background: linear-gradient(
+    180deg,
+    rgba(203, 166, 124, 0.14) 0%,
+    rgba(203, 166, 124, 0.05) 100%
+  );
+  color: #f3ece2;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  cursor: pointer;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 244, 226, 0.18);
+  transition: background 260ms var(--ease-luxury),
+    border-color 260ms var(--ease-luxury),
+    transform 260ms var(--ease-luxury),
+    box-shadow 260ms var(--ease-luxury);
+}
+
+.intro-enter-btn svg {
+  width: 15px;
+  height: 15px;
+  color: var(--accent);
+  transition: transform 260ms var(--ease-luxury);
+}
+
+.intro-enter-btn:hover,
+.intro-enter-btn:focus-visible {
+  outline: none;
+  border-color: rgba(219, 185, 144, 0.92);
+  background: linear-gradient(
+    180deg,
+    rgba(203, 166, 124, 0.28) 0%,
+    rgba(203, 166, 124, 0.12) 100%
+  );
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px -10px rgba(203, 166, 124, 0.28),
+    inset 0 1px 0 rgba(255, 244, 226, 0.3);
+}
+
+.intro-enter-btn:hover svg {
+  transform: translateX(4px);
+}
+
+@media (max-width: 640px) {
+  .intro-footer {
+    top: 56%;
+    gap: 18px;
+  }
+
+  .intro-tagline {
+    font-size: 11.5px;
+    letter-spacing: 0.18em;
+  }
+
+  .intro-enter-btn {
+    padding: 12px 28px;
+    font-size: 12px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
