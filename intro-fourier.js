@@ -13,10 +13,29 @@
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const navEntry =
+    window.performance &&
+    performance.getEntriesByType &&
+    performance.getEntriesByType("navigation")[0];
+  const isReload = navEntry
+    ? navEntry.type === "reload"
+    : !!(window.performance && performance.navigation && performance.navigation.type === 1);
+
+  let isSameOriginRef = false;
+  try {
+    if (document.referrer) {
+      isSameOriginRef = new URL(document.referrer).origin === window.location.origin;
+    }
+  } catch {
+    // ignore malformed referrer
+  }
+
   const shouldShow =
     !skipIntro &&
     !prefersReduced &&
-    (forceIntro || !sessionStorage.getItem(SESSION_KEY));
+    (forceIntro ||
+      isReload ||
+      (!isSameOriginRef && !sessionStorage.getItem(SESSION_KEY)));
 
   if (!shouldShow) {
     document.documentElement.classList.remove("intro-active");

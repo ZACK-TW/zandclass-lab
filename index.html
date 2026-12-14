@@ -45,10 +45,25 @@
         var reduced =
           window.matchMedia &&
           window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var nav =
+          window.performance &&
+          performance.getEntriesByType &&
+          performance.getEntriesByType("navigation")[0];
+        var isReload = nav
+          ? nav.type === "reload"
+          : !!(window.performance && performance.navigation && performance.navigation.type === 1);
+        var sameOrigin = false;
+        try {
+          if (document.referrer) {
+            sameOrigin = new URL(document.referrer).origin === location.origin;
+          }
+        } catch (e) {}
         if (
           p.get("intro") !== "0" &&
           !reduced &&
-          (p.get("intro") === "1" || !sessionStorage.getItem("zandclass_intro_seen"))
+          (p.get("intro") === "1" ||
+            isReload ||
+            (!sameOrigin && !sessionStorage.getItem("zandclass_intro_seen")))
         ) {
           document.documentElement.classList.add("intro-active");
         }
@@ -71,7 +86,7 @@
       </div>
     </noscript>
 
-    <script src="./intro-fourier.js"></script>
+    <script src="./intro-fourier.js?v=20261214c"></script>
     <script src="./config.js"></script>
     <script src="./app.js?v=20261214b"></script>
   </body>
