@@ -1512,14 +1512,10 @@
      Page 7: 與我聯繫（維持）
      ======================================================================== */
   function renderContactPage(cfg, root) {
-    const mailtoTo = `${encodeURIComponent(cfg.site.name)}%20%3C${esc(
-      cfg.site.email
-    )}%3E`;
     const mailtoSubject = encodeURIComponent("企業合作／內訓邀約洽詢");
     const mailtoBody = encodeURIComponent(
       "Zack 您好，\n\n想與您洽詢合作事宜，基本資訊如下：\n・單位／公司名稱：\n・洽詢項目：\n・預計時程／人數：\n・聯絡方式：\n"
     );
-    const mailtoHref = `mailto:${mailtoTo}?subject=${mailtoSubject}&body=${mailtoBody}`;
     const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
       `${cfg.site.name} <${cfg.site.email}>`
     )}&su=${mailtoSubject}&body=${mailtoBody}`;
@@ -1545,8 +1541,7 @@
               <button type="button" class="btn btn-secondary btn-sm" id="copy-email-btn">複製信箱</button>
             </div>
             <div class="card-actions-row">
-              <a class="btn btn-primary" href="${mailtoHref}">直接寄信邀約</a>
-              <a class="btn btn-secondary" ${linkAttrs(
+              <a class="btn btn-primary" ${linkAttrs(
                 gmailHref
               )}>用 Gmail 網頁寄信${ICONS.arrowUpRight}</a>
             </div>
