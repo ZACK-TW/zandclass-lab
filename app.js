@@ -915,12 +915,123 @@
       document.title = `${article.title}｜AI 觀察專欄｜${cfg.site.name}`;
     }
 
+    const renderSectionBlocks = (sec) => {
+      const cardsHtml =
+        sec.cards && sec.cards.length
+          ? `
+            <div class="article-cards ${
+              sec.cards.length === 2 ? "cols-2" : sec.cards.length === 4 ? "cols-2" : "cols-3"
+            }">
+              ${sec.cards
+                .map(
+                  (c) => `
+                <div class="article-mini-card">
+                  ${c.tag ? `<span class="article-mini-tag">${esc(c.tag)}</span>` : ""}
+                  <strong class="article-mini-title">${esc(c.title)}</strong>
+                  <p class="article-mini-desc">${esc(c.desc)}</p>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          `
+          : "";
+
+      const bulletsHtml =
+        sec.bullets && sec.bullets.length
+          ? `
+            <ul class="article-bullets">
+              ${sec.bullets
+                .map(
+                  (b) => `
+                <li>
+                  ${b.term ? `<strong class="article-bullet-term">${esc(b.term)}</strong>` : ""}
+                  <span>${esc(b.text)}</span>
+                </li>
+              `
+                )
+                .join("")}
+            </ul>
+          `
+          : "";
+
+      const tableHtml =
+        sec.table && sec.table.headers && sec.table.rows
+          ? `
+            <div class="article-table-wrap">
+              <table class="article-table">
+                ${
+                  sec.table.caption
+                    ? `<caption>${esc(sec.table.caption)}</caption>`
+                    : ""
+                }
+                <thead>
+                  <tr>
+                    ${sec.table.headers.map((h) => `<th>${esc(h)}</th>`).join("")}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${sec.table.rows
+                    .map(
+                      (row) => `
+                    <tr>
+                      ${row
+                        .map((cell, ci) =>
+                          ci === 0
+                            ? `<td class="is-lead">${esc(cell)}</td>`
+                            : `<td>${esc(cell)}</td>`
+                        )
+                        .join("")}
+                    </tr>
+                  `
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          `
+          : "";
+
+      const calloutHtml = sec.callout
+        ? `
+          <div class="article-callout">
+            ${
+              sec.callout.label
+                ? `<span class="article-callout-label">${esc(sec.callout.label)}</span>`
+                : ""
+            }
+            ${
+              sec.callout.title
+                ? `<strong class="article-callout-title">${esc(sec.callout.title)}</strong>`
+                : ""
+            }
+            ${
+              sec.callout.text
+                ? `<p class="article-callout-text">${esc(sec.callout.text)}</p>`
+                : ""
+            }
+            ${
+              sec.callout.code
+                ? `<pre class="article-callout-code"><code>${esc(sec.callout.code)}</code></pre>`
+                : ""
+            }
+          </div>
+        `
+        : "";
+
+      return `${cardsHtml}${bulletsHtml}${tableHtml}${calloutHtml}`;
+    };
+
     const sectionsHtml = (article.sections || [])
       .map(
         (sec) => `
           <section class="article-section">
             <h2>${esc(sec.heading)}</h2>
             ${(sec.paragraphs || [])
+              .map((p) => `<p>${esc(p)}</p>`)
+              .join("")}
+            ${renderSectionBlocks(sec)}
+            ${(sec.afterParagraphs || [])
               .map((p) => `<p>${esc(p)}</p>`)
               .join("")}
             ${
