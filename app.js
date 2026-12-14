@@ -444,13 +444,13 @@
       <div class="${cls}" aria-label="頁碼導覽">
         <span class="page-info">第 ${currentPage} / ${totalPages} 頁・共 ${totalItems} 項</span>
         <div class="page-controls">
-          <button type="button" class="page-btn" data-nav="prev" ${
+          <button type="button" class="page-btn" data-nav="prev" aria-label="上一頁" title="上一頁" ${
             currentPage === 1 ? "disabled" : ""
-          }>上一頁</button>
+          }>&laquo;</button>
           ${pageButtons.join("")}
-          <button type="button" class="page-btn" data-nav="next" ${
+          <button type="button" class="page-btn" data-nav="next" aria-label="下一頁" title="下一頁" ${
             currentPage === totalPages ? "disabled" : ""
-          }>下一頁</button>
+          }>&raquo;</button>
         </div>
       </div>
     `;
