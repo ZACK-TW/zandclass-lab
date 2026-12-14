@@ -107,22 +107,6 @@ button {
   outline-offset: 3px;
 }
 
-.bg-3d-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.9;
-}
-
-.page-shell,
-.site-footer-wrap {
-  position: relative;
-  z-index: 1;
-}
-
 /* ==========================================================================
    Sticky Top Navigation
    ========================================================================== */
