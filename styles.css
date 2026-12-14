@@ -1605,7 +1605,7 @@ button {
   transition: all 200ms var(--ease-luxury);
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   .line-row {
     padding: 13px 16px;
     gap: 10px;
