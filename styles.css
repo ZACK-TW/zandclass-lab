@@ -2261,7 +2261,7 @@ button {
 }
 
 @media (min-width: 720px) {
-  .article-flow-track {
+  .article-flow-track:not(.is-vertical) {
     flex-direction: row;
     align-items: stretch;
     gap: 8px;

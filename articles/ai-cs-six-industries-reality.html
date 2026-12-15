@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>銀行穩接 30 億次、航空與 SaaS 卻接連被告與退訂：六大產業 AI 客服實況拆解｜AI 觀察專欄｜ZANDCLASS</title>
+    <meta name="description" content="同樣部署 AI 客服，為什麼美國銀行 Erica 能穩接逾 30 億次互動，加拿大航空卻因機器人幻覺吃上官司、Cursor 更引爆付費退訂潮？拆解六大產業的真實成績單，看懂 AI 客服的能力天花板與風險紅線。" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#1b1f21" />
+    <link rel="canonical" href="https://lab.zandclass.org/articles/ai-cs-six-industries-reality.html" />
+    <link rel="alternate" type="text/plain" href="https://lab.zandclass.org/llms.txt" title="LLMs.txt — AI 網站導覽" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://lab.zandclass.org/articles/ai-cs-six-industries-reality.html" />
+    <meta property="og:site_name" content="ZANDCLASS | AI LAB" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content="銀行穩接 30 億次、航空與 SaaS 卻接連被告與退訂：六大產業 AI 客服實況拆解｜AI 觀察專欄｜ZANDCLASS" />
+    <meta property="og:description" content="同樣部署 AI 客服，為什麼美國銀行 Erica 能穩接逾 30 億次互動，加拿大航空卻因機器人幻覺吃上官司、Cursor 更引爆付費退訂潮？拆解六大產業的真實成績單，看懂 AI 客服的能力天花板與風險紅線。" />
+    <meta property="og:image" content="https://lab.zandclass.org/avatar.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="銀行穩接 30 億次、航空與 SaaS 卻接連被告與退訂：六大產業 AI 客服實況拆解｜AI 觀察專欄｜ZANDCLASS" />
+    <meta name="twitter:description" content="同樣部署 AI 客服，為什麼美國銀行 Erica 能穩接逾 30 億次互動，加拿大航空卻因機器人幻覺吃上官司、Cursor 更引爆付費退訂潮？拆解六大產業的真實成績單，看懂 AI 客服的能力天花板與風險紅線。" />
+    <meta name="twitter:image" content="https://lab.zandclass.org/avatar.jpg" />
+
+    <link rel="icon" type="image/png" href="../logo-bw.png" />
+    <link rel="apple-touch-icon" href="../logo-bw.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=block"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css?v=20261216a" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://lab.zandclass.org/articles/ai-cs-six-industries-reality.html"
+          },
+          "url": "https://lab.zandclass.org/articles/ai-cs-six-industries-reality.html",
+          "headline": "銀行穩接 30 億次、航空與 SaaS 卻接連被告與退訂：六大產業 AI 客服實況拆解",
+          "description": "同樣部署 AI 客服，為什麼美國銀行 Erica 能穩接逾 30 億次互動，加拿大航空卻因機器人幻覺吃上官司、Cursor 更引爆付費退訂潮？拆解六大產業的真實成績單，看懂 AI 客服的能力天花板與風險紅線。",
+          "articleSection": "AI 安全與系統",
+          "inLanguage": "zh-Hant",
+          "datePublished": "2026-12-16",
+          "dateModified": "2026-12-16",
+          "image": "https://lab.zandclass.org/avatar.jpg",
+          "author": {
+            "@type": "Person",
+            "name": "Zachary Wu (Zack 吳嘉偉)",
+            "url": "https://lab.zandclass.org/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "ZANDCLASS 永續雅創",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://lab.zandclass.org/logo-bw.png"
+            }
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首頁",
+              "item": "https://lab.zandclass.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "AI 觀察專欄",
+              "item": "https://lab.zandclass.org/column.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "銀行穩接 30 億次、航空與 SaaS 卻接連被告與退訂：六大產業 AI 客服實況拆解",
+              "item": "https://lab.zandclass.org/articles/ai-cs-six-industries-reality.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body data-page="article" data-base=".." data-article-id="ai-cs-six-industries-reality">
+    <header class="site-header" id="site-header">
+<div class="nav-inner">
+        <a class="brand-link" href="../index.html" aria-label="ZANDCLASS 首頁">
+          <img class="brand-logo" src="../logo-bw.png" alt="ZANDCLASS Logo" width="28" height="28" />
+          <span class="brand-name">ZANDCLASS</span>
+        </a>
+        <nav class="nav-links" aria-label="主導覽列"><a class="nav-link" href="../index.html">首頁</a><a class="nav-link is-active" href="../column.html" aria-current="page">AI 觀察專欄</a><a class="nav-link" href="../tools.html">免費工具箱</a><a class="nav-link" href="../github.html">GitHub 探索</a><a class="nav-link" href="../services.html">核心服務</a><a class="nav-link" href="../courses.html">課程</a><a class="nav-link" href="../contact.html">與我聯繫</a></nav>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="開啟選單"
+        ><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      </div>
+      <div class="mobile-drawer" id="mobile-drawer">
+        <nav class="mobile-nav-list" aria-label="行動版導覽列"><a class="mobile-nav-link" href="../index.html"><span>首頁</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link is-active" href="../column.html" aria-current="page"><span>AI 觀察專欄</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../tools.html"><span>免費工具箱</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../github.html"><span>GitHub 探索</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../services.html"><span>核心服務</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../courses.html"><span>課程</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../contact.html"><span>與我聯繫</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></nav>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div class="page-stack" id="page-root">
+<div class="article-shell reveal">
+        <a class="breadcrumb-link" href="../column.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>返回 AI 觀察專欄</span></a>
+
+        <article class="card">
+          <div class="article-meta">
+            <span class="tag">AI 安全與系統</span>
+            <span class="news-date">2026.12.16</span>
+            <span class="news-date">・7 分鐘閱讀</span>
+          </div>
+          <h1 class="page-title" style="margin-bottom: 16px;">銀行穩接 30 億次、航空與 SaaS 卻接連被告與退訂：六大產業 AI 客服實況拆解</h1>
+          
+        <div class="article-author">
+          <img class="author-avatar" src="../author-zack.jpg" alt="Zachary Wu" width="42" height="42" decoding="async" />
+          <div class="author-info">
+            <div class="author-name-row">
+              <span class="author-name">Zachary Wu</span>
+              <span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span>
+            </div>
+            <span class="author-role">ZANDCLASS｜AI 商業應用整合與培訓</span>
+          </div>
+        </div>
+      
+          <p class="page-lead" style="margin-bottom: 28px; padding-bottom: 22px; border-bottom: 1px solid var(--border);">
+            同樣部署 AI 客服，為什麼美國銀行 Erica 能穩接逾 30 億次互動，加拿大航空卻因機器人幻覺吃上官司、Cursor 更引爆付費退訂潮？拆解六大產業的真實成績單，看懂 AI 客服的能力天花板與風險紅線。
+          </p>
+
+          <div class="article-body">
+            
+          <section class="article-section">
+            <h2>決定成敗的關鍵不在模型品牌，在任務結構與情感風險</h2>
+            <p>跨產業觀察 2025 到 2026 年的真實營運數據，會發現一條非常清晰的分水嶺：決定 AI 客服好用還是惹人厭的，主要取決於「任務是否標準化與可逆」、「後端系統能否直接執行」以及「當下顧客的情緒張力與法規風險」。</p><p>Medallia 2026 年 State of CX 調查（n=1,522）直接畫出了消費者的心理界線：查訂單狀態、問標準政策，六成以上樂意交給純 AI 快速處理；一旦進入技術排錯、正式客訴或牽涉金錢的帳單爭議，願意交給純 AI 的比例立刻腰斬再腰斬。</p>
+            
+                <figure class="article-chart" role="group" aria-label="消費者願意接受「純 AI 處理」的比例隨情緒與爭議急遽下降">
+                  <div class="article-chart-head">
+                    <span class="article-chart-eyebrow">Medallia 2026 State of CX（n=1,522）× 跨產業實務基準</span>
+                    <figcaption class="article-chart-title">消費者願意接受「純 AI 處理」的比例隨情緒與爭議急遽下降</figcaption>
+                    <p class="article-chart-sub">高結構化、低情緒任務自動化接受度高；進入客訴與帳務爭議，人類同理心與裁量權無可取代。</p>
+                  </div>
+                  <div class="article-bars">
+                    
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">查詢訂單狀態與物流進度（去情緒、高結構）</span>
+                              <span class="article-bar-val is-accent">68%</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-accent" style="width: 68.0%;"></div>
+                            </div>
+                            
+                          </div>
+                        
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">詢問一般產品資訊與標準退換貨政策</span>
+                              <span class="article-bar-val is-accent">62%</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-accent" style="width: 62.0%;"></div>
+                            </div>
+                            
+                          </div>
+                        
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">複雜技術排錯與系統異常支援</span>
+                              <span class="article-bar-val is-warn">27%</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-warn" style="width: 27.0%;"></div>
+                            </div>
+                            <span class="article-bar-note">生產環境實際分流天花板亦多卡在 15%–30%</span>
+                          </div>
+                        
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">正式客訴與服務失誤申訴</span>
+                              <span class="article-bar-val is-warn">27%</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-warn" style="width: 27.0%;"></div>
+                            </div>
+                            
+                          </div>
+                        
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">帳單爭議、扣款異常與費用申訴</span>
+                              <span class="article-bar-val is-warn">23%</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-warn" style="width: 23.0%;"></div>
+                            </div>
+                            <span class="article-bar-note">金融消費調查更顯示 85% 在帳單爭議時堅持找真人</span>
+                          </div>
+                        
+                  </div>
+                  <div class="article-chart-source">資料來源：Medallia《2026 State of CX》（n=1,522）、eesel.ai 與 Rework 2026 生產環境彙整</div>
+                </figure>
+              
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>六大產業 AI 客服實況一次對照</h2>
+            <p>把 2024 至 2026 年的官方統計、獨立調查、司法判例與企業公開案例放進同一張表，就能清楚看出各產業「該自動化什麼」以及「哪裡一碰就翻車」。</p>
+            
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <caption>六大重點產業 AI 客服實況比較（嚴格區分獨立調查、司法事實與企業自述）</caption>
+                <thead>
+                  <tr>
+                    <th>產業別</th><th>高頻標準化查詢（適合 AI）</th><th>高情緒／例外爭議（失靈與紅線）</th><th>代表實證與指標案例</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td class="is-lead">1. 金融與銀行業</td><td>餘額、帳單查詢、交易紀錄、額度確認與防詐提醒。金管會 2026 年 10 月普查（n=383）本國銀行 AI 導入率達 87%。</td><td>帳單爭議、理賠認定、防詐攔阻與高齡客戶關懷。Deloitte（2025, n=2,027）指 74% 銀行客戶仍偏好真人；Capgemini（2024）指 61% 因不滿 Bot 改找真人。</td><td>美國銀行 Erica（企業自述破 30 億次互動）靠受控 NLP 與無縫轉真人；台灣國泰世華等銀行採「AI 預警＋行員臨櫃關懷」雙軌攔詐。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">2. 電商與零售業</td><td>查貨（WISMO）、配送延誤通知、政策內標準退貨標籤。串接物流系統可執行後端動作的 AI，成效顯著高於純問答。</td><td>不可逆退款、包裹遺失、規格幻覺與高價商品爭議。2026 媒體報導某電子品牌因 AI 誤植產品規格，退貨率暴增 25%。</td><td>英國快遞 DPD 機器人因包裹遺失無解遭誘導寫詩罵公司緊急下線；麥當勞 2024 年結束與 IBM 語音點餐合作；2026 零售實證指「有真實補救權限」的 AI 才有效。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">3. 電信與公用事業</td><td>流量查詢、資費試算、門市預約與主動斷訊推播（產業綜述指主動通知可減約 20% 進線量）。</td><td>帳單違約金爭議、斷線報修、續約挽留與高齡／台客語口音辨識。Qualtrics 2026 七產業比較中，電信業「理解顧客」得分墊底。</td><td>Vodafone SuperTOBi（企業自述）提升首解率同時轉訓逾 5,000 名真人處理複雜案；台灣大哥大維持約 1,500 名真人與 AI 並存。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">4. 旅遊與航空業</td><td>班機動態、登機門、行李規定與單航段標準自願改期。</td><td>大規模滯留危機、跨航簽轉、攜幼童與法定賠償（EU261／DOT）。Roland Berger（2026.12 獨立研究）指交通業高階應用遭終止比例高於持續運作。</td><td>加拿大航空 Moffatt 案（2024 司法判例）因 AI 虛構喪親退票政策判賠 812.02 加幣；印度航空 IT 中斷後民航局要求保留線下人工備援。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">5. B2B SaaS 與科技業</td><td>搭配 RAG 文件庫與更新日誌處理 Tier-0／Tier-1 排錯、安裝與權限設定（文件完善者分流約 30%–50%）。</td><td>文件未記載的真實系統 Bug、大客戶續約與 SLA 事故。複雜排錯分流天花板僅 15%–30%，強行攔截易釀高客單流失。</td><td>Cursor「Sam」幻覺風暴（2025/04）：未揭露身分的 AI 編造「單裝置登入政策」合理化 Bug，引爆開發者退訂潮，官方被迫退款並標註 AI 回覆。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">6. 醫療健康與高單價服務</td><td>限於臨床外圍行政：掛號、改約提醒、保險資格核驗。</td><td>臨床診斷、用藥建議、心理危機與個資合規。跨國 12,886 人醫療研究顯示 72.3% 不認同 AI 取代醫護；JAMA Network Open（2026）指信任高度依賴醫師控制權。</td><td>德國醫美診所判決（2026/05 哈姆高等地院）：官網 AI 虛構院長專科頭銜，法院認定機器人非第三方，屬企業不實商業行為。</td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+          
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>三起代表性翻車案例給所有企業的共同教訓</h2>
+            <p>拆解近年最受矚目的幾起公關與法律事件，它們踩中的幾乎是同一個陷阱：讓缺乏執行權限與人為把關的 AI，去承擔高情緒、高法律責任的對外承諾。</p>
+            
+            <div class="article-cards cols-3">
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">司法判例｜加拿大航空</span>
+                  <strong class="article-mini-title">機器人不是獨立第三方</strong>
+                  <p class="article-mini-desc">官網 AI 虛構「喪親票可事後 90 天退費」，審裁處駁回航空公司的切割抗辯，依過失不實陳述判賠 812.02 加幣，確立企業必須對官網 AI 的錯誤言論負起注意義務。</p>
+                </div>
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">SaaS 退訂潮｜Cursor「Sam」</span>
+                  <strong class="article-mini-title">未揭露身分又編造政策</strong>
+                  <p class="article-mini-desc">當系統出現文件沒寫到的登入 Bug，未標示為 AI 的郵件機器人竟自行捏造「單一裝置限制政策」，引爆付費開發者集體退訂，最後只能全面退款並強制揭露 AI 身分。</p>
+                </div>
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">情緒與合規｜DPD 與德國診所</span>
+                  <strong class="article-mini-title">高壓客訴與專業頭銜零容錯</strong>
+                  <p class="article-mini-desc">英國快遞 DPD 因包裹遺失無解被用戶誘導辱罵公司；德國醫美診所則因官網 AI 亂編專科醫師頭銜遭法院判屬不實商業行為。兩者皆證明缺乏安全護欄的對客生成極具破壞力。</p>
+                </div>
+              
+            </div>
+          
+          <div class="article-callout">
+            <span class="article-callout-label">跨產業營運鐵律</span>
+            <strong class="article-callout-title">三條不可交由全自動 AI 獨立結案的紅線</strong>
+            <p class="article-callout-text">① 資金不可逆損失（異常退款、理賠判定、帳單爭議）；
+② 人身安全與法規責任（醫療臨床建議、法定賠償、金融防詐）；
+③ 高客單與高情緒關係修復（大客戶續約、嚴重服務失誤致歉、喪親或急難協助）。
+此外，2026 年零售服務復原學術實證也指出：消費者最在意的是系統「有沒有權限把事情處理掉」，遠勝過 AI 語氣像不像真人——沒有權限卻又擋住真人的低權限機器人，在各種組合裡體驗最差。</p>
+            
+          </div>
+        
+            
+            <blockquote class="article-quote">美國銀行 Erica 之所以站得穩，關鍵在於把高頻查詢壓到 44 秒搞定、遇上複雜爭議立刻無縫轉真人，從未奢望讓機器人取代銀行員談判理賠。把 AI 留在規則明確的事務區，把涉及金錢責任與真實情緒的關卡留給人，才是跨產業共通的生存法則。</blockquote>
+          </section>
+        
+            
+          </div>
+        </article>
+
+        <div class="bento-grid" style="margin-top: 20px;">
+          <a class="card card-interactive span-6" href="../articles/ai-cs-false-deflection-trap.html"><span class="eyebrow">上一篇</span><span class="card-title" style="margin: 6px 0 0; font-size: 16px;">AI 客服支出暴增 38%，為何 73% 顧客用一次就放棄？拆解「假性解決率」與指標陷阱</span></a>
+          <a class="card card-interactive span-6" href="../articles/ai-cs-crm-retention-boundary.html"><span class="eyebrow">下一篇</span><span class="card-title" style="margin: 6px 0 0; font-size: 16px;">AI 客服真的能提高客戶留存與 LTV 嗎？從 5,172 人頂級期刊實驗，看清 CRM 賦能的邊界</span></a>
+        </div>
+      </div>
+      </div>
+    </main>
+
+    <div class="site-footer-wrap" id="site-footer">
+<footer class="site-footer">
+        <p class="footer-copy">© 2026 ZANDCLASS 永續雅創｜lab.zandclass.org</p>
+        <span class="footer-brand">
+          <img class="footer-logo" src="../logo-bw.png" alt="ZANDCLASS Logo" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="footer-mark">ZANDCLASS</span>
+        </span>
+      </footer>
+    </div>
+
+    <script src="../config.js?v=20261216a"></script>
+    <script src="../app.js?v=20261216a"></script>
+  </body>
+</html>

@@ -1069,7 +1069,9 @@
                     : ""
                 }
               </div>
-              <div class="article-flow-track">
+              <div class="article-flow-track${
+                sec.flowChart.steps.length >= 4 ? " is-vertical" : ""
+              }">
                 ${sec.flowChart.steps
                   .map((st, idx) => {
                     const isLast = idx === sec.flowChart.steps.length - 1;

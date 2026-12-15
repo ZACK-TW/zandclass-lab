@@ -11,7 +11,7 @@
 ## 核心頁面
 
 - [首頁總覽](https://lab.zandclass.org/): 整合最新 AI 觀察專欄、免費工具箱、GitHub 專案探索、核心服務、課程與專書著作。
-- [AI 觀察專欄](https://lab.zandclass.org/column.html): 整理對 AI 系統安全、多代理架構、產業轉型與職場結構變化的長期研究與實務觀察。（共 17 篇）
+- [AI 觀察專欄](https://lab.zandclass.org/column.html): 整理對 AI 系統安全、多代理架構、產業轉型與職場結構變化的長期研究與實務觀察。（共 22 篇）
 - [免費程式工具箱](https://lab.zandclass.org/tools.html): 為日常創作與 AI 工作流中遇到的具體痛點，自行開發整理的輕量小工具。點擊小卡可查看系統需求與使用說明。
 - [GitHub 專案探索](https://lab.zandclass.org/github.html): 精選 95 項開源 AI 與創作專案，涵蓋 8 大分類。
 - [核心服務與合作實績](https://lab.zandclass.org/services.html): 結合 AI 實務、教育培訓與影像製作經驗，協助企業將累積下來的專業知識轉化為可保存、可傳承的數位資產與影音內容。
@@ -20,6 +20,11 @@
 
 ## AI 觀察專欄文章
 
+- [AI 客服支出暴增 38%，為何 73% 顧客用一次就放棄？拆解「假性解決率」與指標陷阱](https://lab.zandclass.org/articles/ai-cs-false-deflection-trap.html) (AI 職場與轉型｜2026.12.16): 企業在 AI 客服上的預算年增近四成，儀表板上的「進線分流率」一片綠燈，卻有超過七成顧客在經歷一次壞體驗後幾乎永久放棄官方機器人。越貼近真實人際與情緒摩擦的服務現場，盲目衝高分流率帶來的沉默流失越慘重。
+- [銀行穩接 30 億次、航空與 SaaS 卻接連被告與退訂：六大產業 AI 客服實況拆解](https://lab.zandclass.org/articles/ai-cs-six-industries-reality.html) (AI 安全與系統｜2026.12.16): 同樣部署 AI 客服，為什麼美國銀行 Erica 能穩接逾 30 億次互動，加拿大航空卻因機器人幻覺吃上官司、Cursor 更引爆付費退訂潮？拆解六大產業的真實成績單，看懂 AI 客服的能力天花板與風險紅線。
+- [AI 客服真的能提高客戶留存與 LTV 嗎？從 5,172 人頂級期刊實驗，看清 CRM 賦能的邊界](https://lab.zandclass.org/articles/ai-cs-crm-retention-boundary.html) (AI 職場與轉型｜2026.12.16): 許多軟體提案宣稱 AI 客服能直接把客服部升級成 CRM 營收引擎。但檢視史丹佛／MIT 的 5,172 人頂級期刊實驗與阿里巴巴田野研究，AI 最紮實的價值在「輔助真人」與「對話洞察」，而非用機器人維繫高價值情感關係。
+- [宣稱取代 700 人卻回頭重招真人：算清 AI 客服的「十倍冰山」成本帳與四象限決策模型](https://lab.zandclass.org/articles/ai-cs-tco-iceberg-and-governance.html) (AI 安全與系統｜2026.12.16): 廠商簡報常主打「單次服務成本從 15 美元降到 0.5 美元」，但進入上線第二年後，許多企業才發現隱性工程、知識庫維護與沉默流失吃光了省下的人事費。從 Klarna 公開復盤到四象限模型，算清真實 ROI 並換上對的 KPI。
+- [台灣 87% 網友用過 AI 客服，為何滿意度僅 42%？從資策會調查、外送申訴看在地四大痛點](https://lab.zandclass.org/articles/taiwan-ai-cs-consumer-reality.html) (AI 職場與轉型｜2026.12.16): 資策會 MIC 最新全國調查顯示，近九成台灣人已接觸過 AI 客服，熟齡族群在金融保險業的使用率更超過六成，但整體滿意度只有 42%，超過三分之一曾卡在「轉接真人失敗」。拆解台灣現場四大痛點與本土大型業者的轉向。
 - [近半數台灣企業已導入 AI，為什麼超過六成卻陷入「技術快、人才慢、治理失控」？](https://lab.zandclass.org/articles/enterprise-shadow-ai-governance.html) (AI 職場與轉型｜2026.12.15): 2026 年台灣企業 AI 化指數大幅跳升，七成以上企業傾向維持現有人力搭配 AI 協作，但超過六成組織的 AI 使用完全脫離管控，真正把 AI 寫進核心流程與職務再設計者仍屬少數。
 - [職涯諮詢、人格測評、獵頭與優離輔導差在哪？看懂台灣中高階轉職的結構盲區](https://lab.zandclass.org/articles/mid-career-transition-blindspots.html) (AI 職場與轉型｜2026.12.15): 面對 AI 帶來的職務重組，台灣市場上並不缺職涯諮詢、測評工具、獵頭與企業優離輔導，但四種服務各有不同的付費方與起點。一次拆解這四類管道的真實邊界，以及為何 AI 讓招募變快，留任率卻反降。
 - [AI 越強，軟實力課越難賣？拆解台灣企業內訓的預算轉向與「雙邊知識落差」](https://lab.zandclass.org/articles/soft-skills-training-shift.html) (AI 職場與轉型｜2026.12.15): 近九成台灣企業依然高度重視人際互動、同理傾聽與系統思辨，但 2026 年企業內訓預算卻明顯向 AI 實作與流程落地傾斜。一次看懂培訓市場四層分級，以及為何多數企業上完課三個月還是推不動。
