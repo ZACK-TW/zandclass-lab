@@ -3,24 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>同樣是 AI，為什麼需要三種工作模式？一次分清 Chat、Work 與 Codex｜AI 觀察專欄｜ZANDCLASS</title>
-    <meta name="description" content="多數人用 AI 容易卡關，常是因為拿對話視窗硬跑系統開發，或拿開發代理做一次性的文書整理。先從「要交付什麼」出發，拆解 Chat、Work 與 Codex 的定位差異、實務案例與一人公司的分工結構。" />
+    <title>近半數台灣企業已導入 AI，為什麼超過六成卻陷入「技術快、人才慢、治理失控」？｜AI 觀察專欄｜ZANDCLASS</title>
+    <meta name="description" content="2026 年台灣企業 AI 化指數大幅跳升，七成以上企業傾向維持現有人力搭配 AI 協作，但超過六成組織的 AI 使用完全脫離管控，真正把 AI 寫進核心流程與職務再設計者仍屬少數。" />
     <meta name="robots" content="noindex, follow" />
     <meta name="theme-color" content="#1b1f21" />
-    <link rel="canonical" href="https://lab.zandclass.org/articles/ai-workflow-chat-work-codex.html" />
+    <link rel="canonical" href="https://lab.zandclass.org/articles/enterprise-shadow-ai-governance.html" />
     <link rel="alternate" type="text/plain" href="https://lab.zandclass.org/llms.txt" title="LLMs.txt — AI 網站導覽" />
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="article" />
-    <meta property="og:url" content="https://lab.zandclass.org/articles/ai-workflow-chat-work-codex.html" />
+    <meta property="og:url" content="https://lab.zandclass.org/articles/enterprise-shadow-ai-governance.html" />
     <meta property="og:site_name" content="ZANDCLASS | AI LAB" />
     <meta property="og:locale" content="zh_TW" />
-    <meta property="og:title" content="同樣是 AI，為什麼需要三種工作模式？一次分清 Chat、Work 與 Codex｜AI 觀察專欄｜ZANDCLASS" />
-    <meta property="og:description" content="多數人用 AI 容易卡關，常是因為拿對話視窗硬跑系統開發，或拿開發代理做一次性的文書整理。先從「要交付什麼」出發，拆解 Chat、Work 與 Codex 的定位差異、實務案例與一人公司的分工結構。" />
+    <meta property="og:title" content="近半數台灣企業已導入 AI，為什麼超過六成卻陷入「技術快、人才慢、治理失控」？｜AI 觀察專欄｜ZANDCLASS" />
+    <meta property="og:description" content="2026 年台灣企業 AI 化指數大幅跳升，七成以上企業傾向維持現有人力搭配 AI 協作，但超過六成組織的 AI 使用完全脫離管控，真正把 AI 寫進核心流程與職務再設計者仍屬少數。" />
     <meta property="og:image" content="https://lab.zandclass.org/avatar.jpg" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="同樣是 AI，為什麼需要三種工作模式？一次分清 Chat、Work 與 Codex｜AI 觀察專欄｜ZANDCLASS" />
-    <meta name="twitter:description" content="多數人用 AI 容易卡關，常是因為拿對話視窗硬跑系統開發，或拿開發代理做一次性的文書整理。先從「要交付什麼」出發，拆解 Chat、Work 與 Codex 的定位差異、實務案例與一人公司的分工結構。" />
+    <meta name="twitter:title" content="近半數台灣企業已導入 AI，為什麼超過六成卻陷入「技術快、人才慢、治理失控」？｜AI 觀察專欄｜ZANDCLASS" />
+    <meta name="twitter:description" content="2026 年台灣企業 AI 化指數大幅跳升，七成以上企業傾向維持現有人力搭配 AI 協作，但超過六成組織的 AI 使用完全脫離管控，真正把 AI 寫進核心流程與職務再設計者仍屬少數。" />
     <meta name="twitter:image" content="https://lab.zandclass.org/avatar.jpg" />
 
     <link rel="icon" type="image/png" href="./logo-bw.png" />
@@ -32,7 +32,7 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=block"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261215a" />
+    <link rel="stylesheet" href="./styles.css?v=20261215b" />
   </head>
   <body data-page="article">
     <header class="site-header" id="site-header">
@@ -63,11 +63,11 @@
 
         <article class="card">
           <div class="article-meta">
-            <span class="tag">AI 工作流實戰</span>
-            <span class="news-date">2026.12.14</span>
-            <span class="news-date">・6 分鐘閱讀</span>
+            <span class="tag">AI 職場與轉型</span>
+            <span class="news-date">2026.12.15</span>
+            <span class="news-date">・7 分鐘閱讀</span>
           </div>
-          <h1 class="page-title" style="margin-bottom: 16px;">同樣是 AI，為什麼需要三種工作模式？一次分清 Chat、Work 與 Codex</h1>
+          <h1 class="page-title" style="margin-bottom: 16px;">近半數台灣企業已導入 AI，為什麼超過六成卻陷入「技術快、人才慢、治理失控」？</h1>
           
         <div class="article-author">
           <img class="author-avatar" src="./author-zack.jpg" alt="Zachary Wu" width="42" height="42" decoding="async" />
@@ -81,169 +81,232 @@
         </div>
       
           <p class="page-lead" style="margin-bottom: 28px; padding-bottom: 22px; border-bottom: 1px solid var(--border);">
-            多數人用 AI 容易卡關，常是因為拿對話視窗硬跑系統開發，或拿開發代理做一次性的文書整理。先從「要交付什麼」出發，拆解 Chat、Work 與 Codex 的定位差異、實務案例與一人公司的分工結構。
+            2026 年台灣企業 AI 化指數大幅跳升，七成以上企業傾向維持現有人力搭配 AI 協作，但超過六成組織的 AI 使用完全脫離管控，真正把 AI 寫進核心流程與職務再設計者仍屬少數。
           </p>
 
           <div class="article-body">
             
           <section class="article-section">
-            <h2>先看你要交付什麼，再決定開哪個模式</h2>
-            <p>底層 AI 模型同樣具備理解、推理、規劃與寫程式的能力，之所以拆成 Chat、Work 與 Codex 三種模式，關鍵在於「這次要交付什麼成果」以及「各自所處的工作環境」。</p>
+            <h2>技術跑在最前面，人才與治理嚴重掉隊</h2>
+            <p>2025 到 2026 年，台灣企業跨過了 AI 普及的第一道門檻。根據人工智慧科技基金會（AIF）針對 228 家台灣企業執行的《2026 台灣產業 AI 化大調查》，整體 AI 化指數已躍升至 46.32 分，進入 Ready AI（31.1%）與 Scaling AI（16.7%）階段的企業合計達 47.8%，接近半數，也有 85.8% 企業計畫在 2026 年持續導入或擴大投資。</p><p>但把指數拆開來看，組織內部的失衡立刻浮現：技術與經營端衝得很快，人才培育明顯落後，規範與治理更是幾乎空白。</p>
             
-            <div class="article-cards cols-3">
+                <figure class="article-chart" role="group" aria-label="台灣企業 AI 轉型三大構面與治理得分落差">
+                  <div class="article-chart-head">
+                    <span class="article-chart-eyebrow">AIF 2026 台灣產業 AI 化大調查（滿分 100 分）</span>
+                    <figcaption class="article-chart-title">台灣企業 AI 轉型三大構面與治理得分落差</figcaption>
+                    <p class="article-chart-sub">工具導入速度遠高於人才培育與治理規範，形成「買了工具、缺人落地、沒人管風險」的結構。</p>
+                  </div>
+                  <div class="article-bars">
+                    
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">技術層面（工具導入與系統建置）</span>
+                              <span class="article-bar-val is-accent">50.63 分</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-accent" style="width: 50.6%;"></div>
+                            </div>
+                            
+                          </div>
+                        
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">經營層面（策略意圖與投資規劃）</span>
+                              <span class="article-bar-val is-accent">48.61 分</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-accent" style="width: 48.6%;"></div>
+                            </div>
+                            
+                          </div>
+                        
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">整體 AI 化指數（平均基準）</span>
+                              <span class="article-bar-val is-muted">46.32 分</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-muted" style="width: 46.3%;"></div>
+                            </div>
+                            
+                          </div>
+                        
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">人才層面（培訓體系與實作能力）</span>
+                              <span class="article-bar-val is-warn">39.73 分</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-warn" style="width: 39.7%;"></div>
+                            </div>
+                            <span class="article-bar-note">三大構面墊底，且 44.7% 企業尚無專門 AI 人才培訓做法</span>
+                          </div>
+                        
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">AI 應用規範與治理（細項指標）</span>
+                              <span class="article-bar-val is-warn">22.65 分</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-warn" style="width: 22.6%;"></div>
+                            </div>
+                            <span class="article-bar-note">多數組織尚未建立使用邊界、資安稽核與權責機制</span>
+                          </div>
+                        
+                  </div>
+                  <div class="article-chart-source">資料來源：財團法人人工智慧科技基金會（AIF）《2026 台灣產業 AI 化大調查》（樣本 228 家企業）</div>
+                </figure>
               
-                <div class="article-mini-card">
-                  <span class="article-mini-tag">01 / CHAT</span>
-                  <strong class="article-mini-title">思考與創作夥伴</strong>
-                  <p class="article-mini-desc">討論問題、推演想法、釐清需求與產生內容草稿。</p>
-                </div>
-              
-                <div class="article-mini-card">
-                  <span class="article-mini-tag">02 / WORK</span>
-                  <strong class="article-mini-title">通用工作代理</strong>
-                  <p class="article-mini-desc">接收明確工作目標，跨文件、瀏覽器與授權應用執行並交付成果。</p>
-                </div>
-              
-                <div class="article-mini-card">
-                  <span class="article-mini-tag">03 / CODEX</span>
-                  <strong class="article-mini-title">技術開發代理</strong>
-                  <p class="article-mini-desc">直接操作程式專案、終端機、測試與版本控制，實作並維護系統。</p>
-                </div>
-              
-            </div>
-          
-            <p>簡單記法：Work 面向的是文件、瀏覽器與日常應用程式；Codex 面向的是程式碼儲存庫、終端機與自動化測試流程。</p>
-            
-          </section>
-        
-          <section class="article-section">
-            <h2>把工作做完，與把系統建好</h2>
-            <p>區分 Work 和 Codex 最直覺的方式，是看「程式」在這件任務裡扮演什麼角色。Work 把一件業務交給 AI 完成（例如更新教材並輸出新版簡報與講師手冊），程式只是過程中的輔助工具；Codex 則是把技術需求變成可持續運行的軟體（例如教材管理系統），程式與系統本身就是交付成果。</p>
-            
-            <div class="article-table-wrap">
-              <table class="article-table">
-                <caption>Work 與 Codex 能力重疊與專長對照</caption>
-                <thead>
-                  <tr>
-                    <th>項目</th><th>WORK（通用工作代理）</th><th>CODEX（技術開發代理）</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  
-                    <tr>
-                      <td class="is-lead">多步驟任務</td><td>支援</td><td>支援</td>
-                    </tr>
-                  
-                    <tr>
-                      <td class="is-lead">文件與資料分析</td><td>主要優勢</td><td>可以處理</td>
-                    </tr>
-                  
-                    <tr>
-                      <td class="is-lead">跨應用操作</td><td>主要優勢</td><td>依環境</td>
-                    </tr>
-                  
-                    <tr>
-                      <td class="is-lead">程式編寫與執行</td><td>依環境</td><td>主要優勢</td>
-                    </tr>
-                  
-                    <tr>
-                      <td class="is-lead">Git、測試、除錯</td><td>依工具</td><td>專用開發流程</td>
-                    </tr>
-                  
-                    <tr>
-                      <td class="is-lead">長期程式維護</td><td>可協助</td><td>優先選擇</td>
-                    </tr>
-                  
-                </tbody>
-              </table>
-            </div>
-          
-            
-            
-          </section>
-        
-          <section class="article-section">
-            <h2>三個真實現場對照：影片、營運與數據</h2>
-            <p>把同樣的需求放進兩種工作模式，交付物的差異非常明確。只要一件事的重複頻率夠高，就值得從「單次任務」升級成「專用工具」。</p>
-            
-            <div class="article-table-wrap">
-              <table class="article-table">
-                <caption>同一個目標，在 Work 與 Codex 的不同做法</caption>
-                <thead>
-                  <tr>
-                    <th>應用情境</th><th>WORK（交付單次成果）</th><th>CODEX（建立長期工具）</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  
-                    <tr>
-                      <td class="is-lead">內容與影音製作</td><td>讀取講稿、整理素材、規劃分鏡，使用現有授權工具完成影片與發布文案。</td><td>開發 WebGL2 動畫引擎、時間軸、文字動效、FFmpeg 輸出與批次渲染管線。</td>
-                    </tr>
-                  
-                    <tr>
-                      <td class="is-lead">處理客戶需求</td><td>讀取客戶來信、整理重點、查詢報價資料，製作報價單與回覆草稿。</td><td>開發客戶管理系統、需求表單、報價計算邏輯與自動通知功能。</td>
-                    </tr>
-                  
-                    <tr>
-                      <td class="is-lead">AI 新聞與數據</td><td>研究新聞、查證來源、整理趨勢與數據，交付一次性的分析報告。</td><td>建立 RSS / API 蒐集程式、資料庫、分類機制與互動儀表板。</td>
-                    </tr>
-                  
-                </tbody>
-              </table>
-            </div>
-          
             
             
           </section>
         
           <section class="article-section">
-            <h2>分清雲端與本機邊界，跑出一人公司的三段分工</h2>
-            <p>導入前，務必把「雲端」與「本機」的執行環境分開理解，兩者並不會自動共享所有檔案與執行狀態。</p>
+            <h2>超過六成企業放任「影子 AI」，真正進核心流程的比例偏低</h2>
+            <p>實務現場最普遍的畫面是：員工自己用得很勤，公司卻看不見也管不到。AIF 調查指出，已有 83% 企業員工曾使用 AI 輔助工作，但高達 61.8% 企業的 AI 應用完全脫離組織管控——同仁私下拿個人帳號貼入公司文件（影子 AI，Shadow AI），由企業統一提供官方帳號者僅占 32.0%，明令禁止者為 6.1%。</p><p>對照天下學習 2026 年調查 750 家台灣大型企業人資主管的數據，更能看出「高意願、低落地」的反差。</p>
+            
+            <div class="article-stat-row cols-3">
+              
+                <div class="article-stat-box is-warn">
+                  <span class="article-stat-val">61.8%</span>
+                  <strong class="article-stat-label">企業 AI 應用脫離組織管控</strong>
+                  <span class="article-stat-note">員工私用外部工具，僅 32% 提供官方帳號（AIF 2026）</span>
+                </div>
+              
+                <div class="article-stat-box is-accent">
+                  <span class="article-stat-val">71.2%</span>
+                  <strong class="article-stat-label">大型企業傾向維持現有人力＋AI 協作</strong>
+                  <span class="article-stat-note">55.7% 優先培訓既有員工，直接減編意圖低於一成（天下學習 2026）</span>
+                </div>
+              
+                <div class="article-stat-box is-muted">
+                  <span class="article-stat-val">6.6%</span>
+                  <strong class="article-stat-label">企業完整將 AI 整合進常規流程</strong>
+                  <span class="article-stat-note">納入核心營運流程者亦僅 24.8%（AIF 2026）</span>
+                </div>
+              
+            </div>
+          
+            <p>天下學習對兩千大企業人資長的另一份調查也顯示，仍有 51.3% 大型企業處於 AI 低準備度。這說明截至 2026 年底，台灣大型企業的主流策略仍偏向「培育既有人力（Build）」勝過「直接汰換（Replace）」，但組織制度與培訓設計明顯追不上工具擴散的速度。</p>
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>舊任務縮減、新任務沒定義：內部的雙速分化與 HR 盲區</h2>
+            <p>即使企業暫時沒有因為 AI 大規模裁員，組織內部依然正在發生劇烈的結構位移。全國金融業工會聯合總會（全金聯）與陽明交大科法所等單位於 2026 年發布的《AI 如何影響金融從業人員》調查指出，台灣金融業 AI 滲透率已接近九成，雖然未爆發裁員潮，但「資料蒐集與分類」、「資料清理」與「日常管理考評」等任務明顯縮減，卻沒有配套創造新工作內容，讓許多同仁卡在「舊事變少、新事沒方向」的尷尬期，同時 AI 帶來的效率紅利多集中在年薪 150 萬元以上族群，中低度使用者較少獲得相應報酬回饋。</p><p>資誠（PwC Taiwan）《2026 全球員工希望與恐懼調查》也點出同樣的兩難：全球有 56% 員工屬於技能稀缺性較低、AI 起步慢的「日常營運主力」，其中僅約五分之二獲得足夠的學習資源；反觀具稀缺技能與強 AI 能力的 14% 頂尖人才，有 29% 計畫一年內轉職。企業一邊留不住跑得快的人，一邊推不動占多數的主力同仁。</p><p>從 104《2026 人資 F.B.I. 研究報告》則能看到 HR 端自身的資源配置偏斜：AI 導入速度翻倍，但重心高度集中在前端招募行政，用於內部輪調與職務再設計的比例相當有限。</p>
+            
+                <figure class="article-chart" role="group" aria-label="企業對 AI 要求快速拉高，但內部配置與輪調機制落後">
+                  <div class="article-chart-head">
+                    <span class="article-chart-eyebrow">104《2026 人資 F.B.I. 研究報告》× AIF 2026 交叉對照</span>
+                    <figcaption class="article-chart-title">企業對 AI 要求快速拉高，但內部配置與輪調機制落後</figcaption>
+                    
+                  </div>
+                  <div class="article-bars">
+                    
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">企業 HR 作業已導入 AI（較 2024 年 36.5% 翻倍）</span>
+                              <span class="article-bar-val is-accent">73.0%</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-accent" style="width: 73.0%;"></div>
+                            </div>
+                            
+                          </div>
+                        
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">企業已要求員工或求職者具備 AI 技能</span>
+                              <span class="article-bar-val is-accent">69.9%</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-accent" style="width: 69.9%;"></div>
+                            </div>
+                            
+                          </div>
+                        
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">由企業提供官方 AI 帳號進行管理</span>
+                              <span class="article-bar-val is-muted">32.0%</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-muted" style="width: 32.0%;"></div>
+                            </div>
+                            
+                          </div>
+                        
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">反映「員工自主參加內訓意願低」的企業比例</span>
+                              <span class="article-bar-val is-warn">31.7%</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-warn" style="width: 31.7%;"></div>
+                            </div>
+                            
+                          </div>
+                        
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">將「內部輪調」列為人才培育手段的企業比例</span>
+                              <span class="article-bar-val is-warn">16.6%–20.5%</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-warn" style="width: 20.5%;"></div>
+                            </div>
+                            <span class="article-bar-note">遠低於開辦實體講座，導致多數資深人力缺乏跨職能轉換通道</span>
+                          </div>
+                        
+                  </div>
+                  <div class="article-chart-source">資料來源：104 人力銀行《2026 人資 F.B.I. 研究報告》、AIF《2026 台灣產業 AI 化大調查》</div>
+                </figure>
+              
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>少數標竿企業怎麼做？以及勞動部最新 AI 勞動指引</h2>
+            <p>在多數企業仍停留在「辦幾場 AI 認知講座」的階段時，台灣已有幾家指標企業公開了較具體的制度落地做法，共同特徵是把 AI 接回組織流程與角色設計，而未停留在單純教指令。</p>
             
             <div class="article-cards cols-2">
               
                 <div class="article-mini-card">
-                  <span class="article-mini-tag">CLOUD</span>
-                  <strong class="article-mini-title">雲端遠端環境</strong>
-                  <p class="article-mini-desc">在遠端容器執行，能讀取的檔案、依賴套件與外部工具受該遠端環境限制。</p>
+                  <span class="article-mini-tag">金融業｜國泰世華</span>
+                  <strong class="article-mini-title">12,000+ 人完訓與非工程師開發者</strong>
+                  <p class="article-mini-desc">將 AI 能力納入人才發展制度，逾 1.2 萬人完成基礎培訓（完訓率 99%）、總行素養認證通過率 88%，並培育超過 200 位非工程背景 AI 服務開發者。</p>
                 </div>
               
                 <div class="article-mini-card">
-                  <span class="article-mini-tag">LOCAL</span>
-                  <strong class="article-mini-title">本機桌面／開發環境</strong>
-                  <p class="article-mini-desc">透過支援的桌面或開發工具，依授權存取本機檔案與軟體；GPU、App 與網路權限需依實際產品設定確認。</p>
+                  <span class="article-mini-tag">科技製造｜台達電</span>
+                  <strong class="article-mini-title">智慧人資釋放行政工時</strong>
+                  <p class="article-mini-desc">自建約八成「智慧人資」系統，將重複行政工時釋放出來，轉向高附加價值的人才發展與組織支援。</p>
+                </div>
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">電信服務｜台灣大哥大</span>
+                  <strong class="article-mini-title">從 RPA 擴展到高階帶頭共學</strong>
+                  <p class="article-mini-desc">從流程自動化試點延伸至跨部門共學社團，由高階主管親自參與實作，降低中基層觀望心理。</p>
+                </div>
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">跨國與電子｜ASML／佳世達</span>
+                  <strong class="article-mini-title">內部專案與結構化輪調</strong>
+                  <p class="article-mini-desc">ASML 推動職涯檔案與內部 GIG 專案、佳世達與宜得利落實跨部門輪調，部分銀行亦建立管理與專業雙軌職涯。</p>
                 </div>
               
             </div>
           
-            <ul class="article-bullets">
-              
-                <li>
-                  <strong class="article-bullet-term">第一步｜Chat 定標準：</strong>
-                  <span>先想清楚目標、受眾與品質標準，避免方向沒定就急著執行。</span>
-                </li>
-              
-                <li>
-                  <strong class="article-bullet-term">第二步｜Codex 建工具：</strong>
-                  <span>把重複性高的工作做成專用小工具與穩定的操作介面。</span>
-                </li>
-              
-                <li>
-                  <strong class="article-bullet-term">第三步｜Work 跑日常：</strong>
-                  <span>呼叫已建好的工具處理日常業務，而人專注在決策、審核與最終品質把關。</span>
-                </li>
-              
-            </ul>
-          
           <div class="article-callout">
-            <span class="article-callout-label">實務提醒</span>
-            
-            <p class="article-callout-text">工具之間需要透過適當的 API、CLI、Skills 與權限配置才能串接，不會自動互通。另外，各模式的功能、模型與額度會隨方案更新變動，切換 Work 不應視為取得額外 Codex 額度的替代方式。</p>
+            <span class="article-callout-label">政策風向｜2026 年 12 月 15 日正式公布</span>
+            <strong class="article-callout-title">勞動部《雇主運用人工智慧之勞動權益保障指引》核心要求</strong>
+            <p class="article-callout-text">勞動部已將「AI 導入的人才治理」納入正式勞動政策語境，明確要求雇主在導入 AI 時兼顧六項原則：① 資訊揭露透明、② 導入前風險評估、③ 保留人為監督與最終判斷、④ 事前勞資溝通、⑤ 個資保護與安全維護、⑥ 申訴救濟機制，並鼓勵企業優先投入在職技能提升。</p>
             
           </div>
         
             
-            <blockquote class="article-quote">先把任務想清楚，再挑對應的 AI 工作模式：Chat 幫你釐清想法，Work 幫你把工作做完，Codex 幫你把系統建好。</blockquote>
+            <blockquote class="article-quote">買下企業版帳號與辦完兩場講座，只是 AI 轉型的暖身。如果沒有同步盤點哪些任務交給 AI、釋放出來的工時要轉去哪個新角色，以及把使用規範講清楚，組織最後只會得到六成失控的影子 AI 與一群更焦慮的資深員工。</blockquote>
           </section>
         
             
@@ -252,7 +315,7 @@
 
         <div class="bento-grid" style="margin-top: 20px;">
           <div class="span-6"></div>
-          <a class="card card-interactive span-6" href="./articles/ai-workflow-tool-integration.html"><span class="eyebrow">下一篇</span><span class="card-title" style="margin: 6px 0 0; font-size: 16px;">讓 AI 學會操作工具：一次看懂 Plugins、CLI、API、MCP 與 GUI 的選擇與安全邊界</span></a>
+          <a class="card card-interactive span-6" href="./articles/mid-career-transition-blindspots.html"><span class="eyebrow">下一篇</span><span class="card-title" style="margin: 6px 0 0; font-size: 16px;">職涯諮詢、人格測評、獵頭與優離輔導差在哪？看懂台灣中高階轉職的結構盲區</span></a>
         </div>
       </div>
       </div>
@@ -268,7 +331,7 @@
       </footer>
     </div>
 
-    <script src="./config.js?v=20261215a"></script>
-    <script src="./app.js?v=20261215a"></script>
+    <script src="./config.js?v=20261215b"></script>
+    <script src="./app.js?v=20261215b"></script>
   </body>
 </html>

@@ -937,6 +937,181 @@
     }
 
     const renderSectionBlocks = (sec) => {
+      const statRowHtml =
+        sec.statRow && sec.statRow.length
+          ? `
+            <div class="article-stat-row ${
+              sec.statRow.length === 2
+                ? "cols-2"
+                : sec.statRow.length === 4
+                ? "cols-4"
+                : "cols-3"
+            }">
+              ${sec.statRow
+                .map(
+                  (st) => `
+                <div class="article-stat-box${
+                  st.tone ? ` is-${esc(st.tone)}` : ""
+                }">
+                  <span class="article-stat-val">${esc(st.value)}</span>
+                  <strong class="article-stat-label">${esc(st.label)}</strong>
+                  ${
+                    st.note
+                      ? `<span class="article-stat-note">${esc(st.note)}</span>`
+                      : ""
+                  }
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          `
+          : "";
+
+      const barChartHtml =
+        sec.barChart && sec.barChart.bars && sec.barChart.bars.length
+          ? (() => {
+              const maxVal = Number(sec.barChart.max) || 100;
+              return `
+                <figure class="article-chart" role="group" aria-label="${esc(
+                  sec.barChart.title || "數據圖表"
+                )}">
+                  <div class="article-chart-head">
+                    ${
+                      sec.barChart.eyebrow
+                        ? `<span class="article-chart-eyebrow">${esc(
+                            sec.barChart.eyebrow
+                          )}</span>`
+                        : ""
+                    }
+                    <figcaption class="article-chart-title">${esc(
+                      sec.barChart.title || ""
+                    )}</figcaption>
+                    ${
+                      sec.barChart.subtitle
+                        ? `<p class="article-chart-sub">${esc(
+                            sec.barChart.subtitle
+                          )}</p>`
+                        : ""
+                    }
+                  </div>
+                  <div class="article-bars">
+                    ${sec.barChart.bars
+                      .map((b) => {
+                        const pct = Math.max(
+                          2,
+                          Math.min(100, (Number(b.value) / maxVal) * 100)
+                        );
+                        const tone = b.tone || "accent";
+                        const disp =
+                          b.display || `${b.value}${sec.barChart.unit || "%"}`;
+                        return `
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">${esc(
+                                b.label
+                              )}</span>
+                              <span class="article-bar-val is-${esc(
+                                tone
+                              )}">${esc(disp)}</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-${esc(
+                                tone
+                              )}" style="width: ${pct.toFixed(1)}%;"></div>
+                            </div>
+                            ${
+                              b.note
+                                ? `<span class="article-bar-note">${esc(
+                                    b.note
+                                  )}</span>`
+                                : ""
+                            }
+                          </div>
+                        `;
+                      })
+                      .join("")}
+                  </div>
+                  ${
+                    sec.barChart.source
+                      ? `<div class="article-chart-source">資料來源：${esc(
+                          sec.barChart.source
+                        )}</div>`
+                      : ""
+                  }
+                </figure>
+              `;
+            })()
+          : "";
+
+      const flowChartHtml =
+        sec.flowChart && sec.flowChart.steps && sec.flowChart.steps.length
+          ? `
+            <figure class="article-flow" role="group" aria-label="${esc(
+              sec.flowChart.title || "結構示意圖"
+            )}">
+              <div class="article-chart-head">
+                ${
+                  sec.flowChart.eyebrow
+                    ? `<span class="article-chart-eyebrow">${esc(
+                        sec.flowChart.eyebrow
+                      )}</span>`
+                    : ""
+                }
+                <figcaption class="article-chart-title">${esc(
+                  sec.flowChart.title || ""
+                )}</figcaption>
+                ${
+                  sec.flowChart.subtitle
+                    ? `<p class="article-chart-sub">${esc(
+                        sec.flowChart.subtitle
+                      )}</p>`
+                    : ""
+                }
+              </div>
+              <div class="article-flow-track">
+                ${sec.flowChart.steps
+                  .map((st, idx) => {
+                    const isLast = idx === sec.flowChart.steps.length - 1;
+                    const arrowHtml = isLast
+                      ? ""
+                      : `<div class="article-flow-conn${
+                          st.gap ? " is-gap" : ""
+                        }" aria-hidden="true"><span>${esc(
+                          st.connLabel || (st.gap ? "斷鏈" : "→")
+                        )}</span></div>`;
+                    return `
+                      <div class="article-flow-node${
+                        st.highlight ? ` is-${esc(st.highlight)}` : ""
+                      }">
+                        ${
+                          st.tag
+                            ? `<span class="article-flow-tag">${esc(
+                                st.tag
+                              )}</span>`
+                            : ""
+                        }
+                        <strong class="article-flow-title">${esc(
+                          st.title
+                        )}</strong>
+                        <p class="article-flow-desc">${esc(st.desc)}</p>
+                      </div>
+                      ${arrowHtml}
+                    `;
+                  })
+                  .join("")}
+              </div>
+              ${
+                sec.flowChart.source
+                  ? `<div class="article-chart-source">說明：${esc(
+                      sec.flowChart.source
+                    )}</div>`
+                  : ""
+              }
+            </figure>
+          `
+          : "";
+
       const cardsHtml =
         sec.cards && sec.cards.length
           ? `
@@ -1040,7 +1215,7 @@
         `
         : "";
 
-      return `${cardsHtml}${bulletsHtml}${tableHtml}${calloutHtml}`;
+      return `${statRowHtml}${barChartHtml}${flowChartHtml}${cardsHtml}${bulletsHtml}${tableHtml}${calloutHtml}`;
     };
 
     const sectionsHtml = (article.sections || [])

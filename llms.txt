@@ -11,7 +11,7 @@
 ## 核心頁面
 
 - [首頁總覽](https://lab.zandclass.org/): 整合最新 AI 觀察專欄、免費工具箱、GitHub 專案探索、核心服務、課程與專書著作。
-- [AI 觀察專欄](https://lab.zandclass.org/column.html): 整理對 AI 系統安全、多代理架構、產業轉型與職場結構變化的長期研究與實務觀察。（共 12 篇）
+- [AI 觀察專欄](https://lab.zandclass.org/column.html): 整理對 AI 系統安全、多代理架構、產業轉型與職場結構變化的長期研究與實務觀察。（共 17 篇）
 - [免費程式工具箱](https://lab.zandclass.org/tools.html): 為日常創作與 AI 工作流中遇到的具體痛點，自行開發整理的輕量小工具。點擊小卡可查看系統需求與使用說明。
 - [GitHub 專案探索](https://lab.zandclass.org/github.html): 精選 95 項開源 AI 與創作專案，涵蓋 8 大分類。
 - [核心服務與合作實績](https://lab.zandclass.org/services.html): 結合 AI 實務、教育培訓與影像製作經驗，協助企業將累積下來的專業知識轉化為可保存、可傳承的數位資產與影音內容。
@@ -20,6 +20,11 @@
 
 ## AI 觀察專欄文章
 
+- [近半數台灣企業已導入 AI，為什麼超過六成卻陷入「技術快、人才慢、治理失控」？](https://lab.zandclass.org/articles/enterprise-shadow-ai-governance.html) (AI 職場與轉型｜2026.12.15): 2026 年台灣企業 AI 化指數大幅跳升，七成以上企業傾向維持現有人力搭配 AI 協作，但超過六成組織的 AI 使用完全脫離管控，真正把 AI 寫進核心流程與職務再設計者仍屬少數。
+- [職涯諮詢、人格測評、獵頭與優離輔導差在哪？看懂台灣中高階轉職的結構盲區](https://lab.zandclass.org/articles/mid-career-transition-blindspots.html) (AI 職場與轉型｜2026.12.15): 面對 AI 帶來的職務重組，台灣市場上並不缺職涯諮詢、測評工具、獵頭與企業優離輔導，但四種服務各有不同的付費方與起點。一次拆解這四類管道的真實邊界，以及為何 AI 讓招募變快，留任率卻反降。
+- [AI 越強，軟實力課越難賣？拆解台灣企業內訓的預算轉向與「雙邊知識落差」](https://lab.zandclass.org/articles/soft-skills-training-shift.html) (AI 職場與轉型｜2026.12.15): 近九成台灣企業依然高度重視人際互動、同理傾聽與系統思辨，但 2026 年企業內訓預算卻明顯向 AI 實作與流程落地傾斜。一次看懂培訓市場四層分級，以及為何多數企業上完課三個月還是推不動。
+- [2026 企業 AI 轉型與中高齡就業補助總整理：政策空窗在哪？HR 用 AI 篩履歷又有哪些紅線？](https://lab.zandclass.org/articles/2026-ai-subsidies-and-hr-compliance.html) (AI 安全與系統｜2026.12.15): 2026 年勞動部與經濟部大幅加碼 AI 培訓與中高齡就業補助，但資源呈現「兩端豐厚、中段空窗」的啞鈴結構。一次整理企業真正能申請的補助方案，以及 HR 導入 AI 招募與考核絕不能踩的法規紅線。
+- [當 AI 接手進度追蹤與報告彙整：為什麼「純管理型中階主管」正在被重新定價？](https://lab.zandclass.org/articles/middle-manager-repricing-ai.html) (AI 職場與轉型｜2026.12.15): 主計總處 2026 年最新統計顯示，台灣就業成長全靠 45 歲以上勞動力撐盤，但中高齡擔任主管與經理人的比例卻在十年內持續滑落。拆解 AI 時代資歷定價權鬆動的真相，以及「5:5 型主管」的轉型方向。
 - [同樣是 AI，為什麼需要三種工作模式？一次分清 Chat、Work 與 Codex](https://lab.zandclass.org/articles/ai-workflow-chat-work-codex.html) (AI 工作流實戰｜2026.12.14): 多數人用 AI 容易卡關，常是因為拿對話視窗硬跑系統開發，或拿開發代理做一次性的文書整理。先從「要交付什麼」出發，拆解 Chat、Work 與 Codex 的定位差異、實務案例與一人公司的分工結構。
 - [讓 AI 學會操作工具：一次看懂 Plugins、CLI、API、MCP 與 GUI 的選擇與安全邊界](https://lab.zandclass.org/articles/ai-workflow-tool-integration.html) (AI 工作流實戰｜2026.12.14): AI 聽得懂你的需求，不代表它已經能動手修圖、整理雲端資料或輸出影片。用商品照批次處理、營運報告與影音製作案例，拆解五種工具操作途徑的差異、選用順序與授權風險。
 - [將你的專業教給 AI：用 Agent Skills 把工作經驗變成可重複使用的標準方法](https://lab.zandclass.org/articles/ai-workflow-agent-skills.html) (AI 工作流實戰｜2026.12.14): 會操作修圖軟體不等於懂商業修圖，真正拉開產出差距的是判斷標準與驗收界線。拆解 Agent Skills 的檔案架構、漸進式揭露機制、零程式起手式，以及正常與例外並行的測試方法。

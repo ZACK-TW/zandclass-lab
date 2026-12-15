@@ -29,7 +29,7 @@ const path = require("path");
 const vm = require("vm");
 
 const ROOT = __dirname;
-const ASSET_VERSION = "20261215a";
+const ASSET_VERSION = "20261215b";
 
 const configSource = fs.readFileSync(path.join(ROOT, "config.js"), "utf8");
 const appSource = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
@@ -1098,6 +1098,30 @@ function buildLlmsFullTxt() {
       lines.push("");
       for (const p of sec.paragraphs || []) {
         lines.push(p);
+        lines.push("");
+      }
+      if (sec.statRow && sec.statRow.length) {
+        for (const st of sec.statRow) {
+          lines.push(`- **${st.value}**｜${st.label}${st.note ? `（${st.note}）` : ""}`);
+        }
+        lines.push("");
+      }
+      if (sec.barChart && sec.barChart.bars && sec.barChart.bars.length) {
+        if (sec.barChart.title) lines.push(`*${sec.barChart.title}*`);
+        for (const b of sec.barChart.bars) {
+          const disp = b.display || `${b.value}${sec.barChart.unit || "%"}`;
+          lines.push(`- ${b.label}：**${disp}**${b.note ? `（${b.note}）` : ""}`);
+        }
+        if (sec.barChart.source) lines.push(`資料來源：${sec.barChart.source}`);
+        lines.push("");
+      }
+      if (sec.flowChart && sec.flowChart.steps && sec.flowChart.steps.length) {
+        if (sec.flowChart.title) lines.push(`*${sec.flowChart.title}*`);
+        lines.push(
+          sec.flowChart.steps
+            .map((st) => `**${st.title}**（${st.desc}）`)
+            .join(" → ")
+        );
         lines.push("");
       }
       if (sec.cards && sec.cards.length) {
