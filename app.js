@@ -49,12 +49,35 @@
       .replace(/'/g, "&#39;");
   }
 
+  function getBase() {
+    const raw =
+      (document.body && document.body.dataset && document.body.dataset.base) ||
+      ".";
+    return raw.replace(/\/+$/, "");
+  }
+
+  function url(path) {
+    if (!path) return "";
+    if (/^(https?:|mailto:|tel:|#|\/)/i.test(path)) return path;
+    const clean = path.replace(/^\.\//, "");
+    const base = getBase();
+    return `${base}/${clean}`;
+  }
+
+  function articleHref(id) {
+    return url(`articles/${encodeURIComponent(id)}.html`);
+  }
+
+  function toolHref(id) {
+    return url(`tool-guides/${encodeURIComponent(id)}.html`);
+  }
+
   function linkAttrs(href) {
     if (!href) return "";
     const isExternal = /^https?:\/\//i.test(href);
     return isExternal
       ? `href="${esc(href)}" target="_blank" rel="noopener noreferrer"`
-      : `href="${esc(href)}"`;
+      : `href="${esc(url(href))}"`;
   }
 
   function getQueryParam(key) {
@@ -80,7 +103,7 @@
       .map((item) => {
         const active = item.id === navPage ? " is-active" : "";
         const aria = item.id === navPage ? ' aria-current="page"' : "";
-        return `<a class="nav-link${active}" href="${esc(item.href)}"${aria}>${esc(
+        return `<a class="nav-link${active}" href="${esc(url(item.href))}"${aria}>${esc(
           item.label
         )}</a>`;
       })
@@ -91,17 +114,17 @@
         const active = item.id === navPage ? " is-active" : "";
         const aria = item.id === navPage ? ' aria-current="page"' : "";
         return `<a class="mobile-nav-link${active}" href="${esc(
-          item.href
+          url(item.href)
         )}"${aria}><span>${esc(item.label)}</span>${ICONS.arrowUpRight}</a>`;
       })
       .join("");
 
     el.innerHTML = `
       <div class="nav-inner">
-        <a class="brand-link" href="./index.html" aria-label="${esc(
+        <a class="brand-link" href="${esc(url("./index.html"))}" aria-label="${esc(
           cfg.site.name
         )} 首頁">
-          <img class="brand-logo" src="${esc(cfg.site.logo)}" alt="${esc(
+          <img class="brand-logo" src="${esc(url(cfg.site.logo))}" alt="${esc(
       cfg.site.name
     )} Logo" width="28" height="28" />
           <span class="brand-name">${esc(cfg.site.name)}</span>
@@ -144,7 +167,7 @@
     if (!el) return;
 
     const logoHtml = cfg.site.logo
-      ? `<img class="footer-logo" src="${esc(cfg.site.logo)}" alt="${esc(
+      ? `<img class="footer-logo" src="${esc(url(cfg.site.logo))}" alt="${esc(
           cfg.site.name
         )} Logo" width="22" height="22" loading="lazy" decoding="async" />`
       : "";
@@ -165,7 +188,7 @@
      ======================================================================== */
   function sectionHeaderHtml(eyebrow, title, moreHref, moreLabel, inlineFiltersHtml) {
     const moreHtml = moreHref
-      ? `<a class="section-more" style="flex-shrink: 0;" href="${esc(moreHref)}"><span>${esc(
+      ? `<a class="section-more" style="flex-shrink: 0;" href="${esc(url(moreHref))}"><span>${esc(
           moreLabel || "查看全部"
         )}</span>${ICONS.arrowUpRight}</a>`
       : "";
@@ -269,7 +292,7 @@
                 <div class="avatar-inner" id="avatar-container">
                   <img
                     class="avatar-img"
-                    src="${esc(profile.avatar)}"
+                    src="${esc(url(profile.avatar))}"
                     alt="${esc(profile.avatarAlt)}"
                     width="104"
                     height="104"
@@ -311,7 +334,7 @@
     const authorChipHtml = author
       ? `
         <span class="card-author-chip">
-          <img class="author-avatar-sm" src="${esc(author.avatar)}" alt="${esc(
+          <img class="author-avatar-sm" src="${esc(url(author.avatar))}" alt="${esc(
             author.name
           )}" width="22" height="22" loading="lazy" decoding="async" />
           <span class="author-chip-name">${esc(author.name)}${
@@ -326,8 +349,8 @@
       : "";
 
     return `
-      <a class="card card-interactive news-card ${spanClass}" href="./article.html?id=${encodeURIComponent(
-      article.id
+      <a class="card card-interactive news-card ${spanClass}" href="${esc(
+      articleHref(article.id)
     )}">
         <div>
           <div class="news-meta-row">
@@ -711,9 +734,7 @@
       cfg.column.items,
       cfg.column.homePageSize || 4,
       (article) => `
-        <a class="line-row line-row-column" href="./article.html?id=${encodeURIComponent(
-          article.id
-        )}">
+        <a class="line-row line-row-column" href="${esc(articleHref(article.id))}">
           <span class="line-row-stack">
             <span class="line-row-headline">
               <span class="line-row-tag">${esc(article.category)}</span>
@@ -744,7 +765,7 @@
       cfg.toolsSection.items,
       cfg.toolsSection.homePageSize || 6,
       (tool) => `
-        <a class="line-row" href="./tool.html?id=${encodeURIComponent(tool.id)}">
+        <a class="line-row" href="${esc(toolHref(tool.id))}">
           <span class="line-row-main">
             <span class="line-row-tag">${esc(
               tool.category || tool.platform || "免費工具"
@@ -830,17 +851,15 @@
           </a>
         </div>
         <div class="bento-grid" id="column-grid"></div>
+        <div id="column-pagination"></div>
       </section>
     `;
 
     const grid = document.getElementById("column-grid");
     const filterBar = document.getElementById("column-filters");
+    const paginationHost = document.getElementById("column-pagination");
     let currentPage = 1;
-    const pageSize = 6;
-
-    const paginationHost = document.createElement("div");
-    paginationHost.id = "column-pagination";
-    grid.insertAdjacentElement("afterend", paginationHost);
+    const pageSize = window.__PRERENDER__ ? 999 : 6;
 
     function update() {
       const filtered =
@@ -906,7 +925,9 @@
   }
 
   function renderArticlePage(cfg, root) {
-    const id = getQueryParam("id");
+    const id =
+      (document.body && document.body.dataset && document.body.dataset.articleId) ||
+      getQueryParam("id");
     const items = cfg.column.items;
     const idx = items.findIndex((a) => a.id === id);
     const article = idx >= 0 ? items[idx] : items[0];
@@ -1063,7 +1084,7 @@
     const authorBylineHtml = author
       ? `
         <div class="article-author">
-          <img class="author-avatar" src="${esc(author.avatar)}" alt="${esc(
+          <img class="author-avatar" src="${esc(url(author.avatar))}" alt="${esc(
             author.name
           )}" width="42" height="42" decoding="async" />
           <div class="author-info">
@@ -1089,7 +1110,7 @@
 
     root.innerHTML = `
       <div class="article-shell reveal">
-        <a class="breadcrumb-link" href="./column.html">${ICONS.arrowLeft}<span>返回 AI 觀察專欄</span></a>
+        <a class="breadcrumb-link" href="${esc(url("./column.html"))}">${ICONS.arrowLeft}<span>返回 AI 觀察專欄</span></a>
 
         <article class="card">
           <div class="article-meta">
@@ -1118,8 +1139,8 @@
         <div class="bento-grid" style="margin-top: 20px;">
           ${
             prevArticle
-              ? `<a class="card card-interactive span-6" href="./article.html?id=${encodeURIComponent(
-                  prevArticle.id
+              ? `<a class="card card-interactive span-6" href="${esc(
+                  articleHref(prevArticle.id)
                 )}"><span class="eyebrow">上一篇</span><span class="card-title" style="margin: 6px 0 0; font-size: 16px;">${esc(
                   prevArticle.title
                 )}</span></a>`
@@ -1127,8 +1148,8 @@
           }
           ${
             nextArticle
-              ? `<a class="card card-interactive span-6" href="./article.html?id=${encodeURIComponent(
-                  nextArticle.id
+              ? `<a class="card card-interactive span-6" href="${esc(
+                  articleHref(nextArticle.id)
                 )}"><span class="eyebrow">下一篇</span><span class="card-title" style="margin: 6px 0 0; font-size: 16px;">${esc(
                   nextArticle.title
                 )}</span></a>`
@@ -1145,7 +1166,7 @@
   function renderToolsPage(cfg, root) {
     const section = cfg.toolsSection;
     const hasComingSoon = section.comingSoon && section.comingSoon.enabled;
-    const pageSize = section.homePageSize || 6;
+    const pageSize = window.__PRERENDER__ ? 999 : section.homePageSize || 6;
     let currentPage = 1;
 
     const comingSoonHtml = hasComingSoon
@@ -1185,8 +1206,8 @@
             .join("");
 
           return `
-            <a class="card card-interactive tool-card-featured span-6" href="./tool.html?id=${encodeURIComponent(
-              tool.id
+            <a class="card card-interactive tool-card-featured span-6" href="${esc(
+              toolHref(tool.id)
             )}">
               <div>
                 <div class="tool-card-top">
@@ -1235,7 +1256,9 @@
   }
 
   function renderToolDetailPage(cfg, root) {
-    const id = getQueryParam("id");
+    const id =
+      (document.body && document.body.dataset && document.body.dataset.toolId) ||
+      getQueryParam("id");
     const items = cfg.toolsSection.items;
     const tool = items.find((t) => t.id === id) || items[0];
 
@@ -1253,7 +1276,7 @@
 
     root.innerHTML = `
       <div class="article-shell reveal">
-        <a class="breadcrumb-link" href="./tools.html">${ICONS.arrowLeft}<span>返回免費程式工具箱</span></a>
+        <a class="breadcrumb-link" href="${esc(url("./tools.html"))}">${ICONS.arrowLeft}<span>返回免費程式工具箱</span></a>
 
         <article class="card">
           <div class="article-meta">

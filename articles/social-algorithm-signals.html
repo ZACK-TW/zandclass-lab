@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>別再只看按讚數：拆解 FB、IG、Threads 與 LinkedIn 演算法真正在算什麼｜AI 觀察專欄｜ZANDCLASS</title>
+    <meta name="description" content="主流社群平台已全面降低單純按讚的推薦權重，改以私訊轉發、對話深度與停留時間衡量內容價值。一次整理四大平台的折疊門檻、核心訊號與避雷規則。" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#1b1f21" />
+    <link rel="canonical" href="https://lab.zandclass.org/articles/social-algorithm-signals.html" />
+    <link rel="alternate" type="text/plain" href="https://lab.zandclass.org/llms.txt" title="LLMs.txt — AI 網站導覽" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://lab.zandclass.org/articles/social-algorithm-signals.html" />
+    <meta property="og:site_name" content="ZANDCLASS | AI LAB" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content="別再只看按讚數：拆解 FB、IG、Threads 與 LinkedIn 演算法真正在算什麼｜AI 觀察專欄｜ZANDCLASS" />
+    <meta property="og:description" content="主流社群平台已全面降低單純按讚的推薦權重，改以私訊轉發、對話深度與停留時間衡量內容價值。一次整理四大平台的折疊門檻、核心訊號與避雷規則。" />
+    <meta property="og:image" content="https://lab.zandclass.org/avatar.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="別再只看按讚數：拆解 FB、IG、Threads 與 LinkedIn 演算法真正在算什麼｜AI 觀察專欄｜ZANDCLASS" />
+    <meta name="twitter:description" content="主流社群平台已全面降低單純按讚的推薦權重，改以私訊轉發、對話深度與停留時間衡量內容價值。一次整理四大平台的折疊門檻、核心訊號與避雷規則。" />
+    <meta name="twitter:image" content="https://lab.zandclass.org/avatar.jpg" />
+
+    <link rel="icon" type="image/png" href="../logo-bw.png" />
+    <link rel="apple-touch-icon" href="../logo-bw.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=block"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css?v=20261215a" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://lab.zandclass.org/articles/social-algorithm-signals.html"
+          },
+          "url": "https://lab.zandclass.org/articles/social-algorithm-signals.html",
+          "headline": "別再只看按讚數：拆解 FB、IG、Threads 與 LinkedIn 演算法真正在算什麼",
+          "description": "主流社群平台已全面降低單純按讚的推薦權重，改以私訊轉發、對話深度與停留時間衡量內容價值。一次整理四大平台的折疊門檻、核心訊號與避雷規則。",
+          "articleSection": "演算法與內容",
+          "inLanguage": "zh-Hant",
+          "datePublished": "2026-12-14",
+          "dateModified": "2026-12-14",
+          "image": "https://lab.zandclass.org/avatar.jpg",
+          "author": {
+            "@type": "Person",
+            "name": "Zachary Wu (Zack 吳嘉偉)",
+            "url": "https://lab.zandclass.org/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "ZANDCLASS 永續雅創",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://lab.zandclass.org/logo-bw.png"
+            }
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首頁",
+              "item": "https://lab.zandclass.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "AI 觀察專欄",
+              "item": "https://lab.zandclass.org/column.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "別再只看按讚數：拆解 FB、IG、Threads 與 LinkedIn 演算法真正在算什麼",
+              "item": "https://lab.zandclass.org/articles/social-algorithm-signals.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body data-page="article" data-base=".." data-article-id="social-algorithm-signals">
+    <header class="site-header" id="site-header">
+<div class="nav-inner">
+        <a class="brand-link" href="../index.html" aria-label="ZANDCLASS 首頁">
+          <img class="brand-logo" src="../logo-bw.png" alt="ZANDCLASS Logo" width="28" height="28" />
+          <span class="brand-name">ZANDCLASS</span>
+        </a>
+        <nav class="nav-links" aria-label="主導覽列"><a class="nav-link" href="../index.html">首頁</a><a class="nav-link is-active" href="../column.html" aria-current="page">AI 觀察專欄</a><a class="nav-link" href="../tools.html">免費工具箱</a><a class="nav-link" href="../github.html">GitHub 探索</a><a class="nav-link" href="../services.html">核心服務</a><a class="nav-link" href="../courses.html">課程</a><a class="nav-link" href="../contact.html">與我聯繫</a></nav>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="開啟選單"
+        ><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      </div>
+      <div class="mobile-drawer" id="mobile-drawer">
+        <nav class="mobile-nav-list" aria-label="行動版導覽列"><a class="mobile-nav-link" href="../index.html"><span>首頁</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link is-active" href="../column.html" aria-current="page"><span>AI 觀察專欄</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../tools.html"><span>免費工具箱</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../github.html"><span>GitHub 探索</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../services.html"><span>核心服務</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../courses.html"><span>課程</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../contact.html"><span>與我聯繫</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></nav>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div class="page-stack" id="page-root">
+<div class="article-shell reveal">
+        <a class="breadcrumb-link" href="../column.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>返回 AI 觀察專欄</span></a>
+
+        <article class="card">
+          <div class="article-meta">
+            <span class="tag">演算法與內容</span>
+            <span class="news-date">2026.12.14</span>
+            <span class="news-date">・6 分鐘閱讀</span>
+          </div>
+          <h1 class="page-title" style="margin-bottom: 16px;">別再只看按讚數：拆解 FB、IG、Threads 與 LinkedIn 演算法真正在算什麼</h1>
+          
+        <div class="article-author">
+          <img class="author-avatar" src="../author-zack.jpg" alt="Zachary Wu" width="42" height="42" decoding="async" />
+          <div class="author-info">
+            <div class="author-name-row">
+              <span class="author-name">Zachary Wu</span>
+              <span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span>
+            </div>
+            <span class="author-role">ZANDCLASS｜AI 商業應用整合與培訓</span>
+          </div>
+        </div>
+      
+          <p class="page-lead" style="margin-bottom: 28px; padding-bottom: 22px; border-bottom: 1px solid var(--border);">
+            主流社群平台已全面降低單純按讚的推薦權重，改以私訊轉發、對話深度與停留時間衡量內容價值。一次整理四大平台的折疊門檻、核心訊號與避雷規則。
+          </p>
+
+          <div class="article-body">
+            
+          <section class="article-section">
+            <h2>為什麼按讚數越來越不能代表觸及？</h2>
+            <p>早期的社群演算法大致沿著時間軸走，後來轉成以按讚和公開留言為主的互動排序。但這幾年自動化機器人與互讚社團氾濫，單點一下愛心的成本太低，平台已經很難靠按讚判斷一篇內容到底有沒有價值。</p><p>現在四大主流平台的推薦模型，重心都放在「高認知成本訊號」與「消費完成率」。簡單說，系統更看重讀者有沒有停下來看完、有沒有一頁一頁滑完、願不願意把內容私訊轉給朋友，或是留下來展開多輪對話。先搞懂每個平台真正在算什麼，內容才不會白做工。</p>
+            
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>Facebook：前 125 字元決定九成以上的命運</h2>
+            <p>Facebook 資料庫雖然允許單篇貼文寫到 63,206 字元，但超過九成流量來自手機端，而手機動態牆大概在 125 到 140 個字元（約一到三行）就會強制折疊成「查看更多」。第三方追蹤數據顯示，只有約 1.05% 的讀者會主動點開折疊文字。</p><p>這代表如果開頭前兩行還在鋪陳寒暄，後面的重點對將近 99% 滑過去的人來說根本沒出現過。實測數據也指出，落在 40 到 80 字元的精簡短文，整體互動率比長篇文字高出約 66%。如果要放外部連結或行動呼籲，把最核心的結論與誘因放到折疊線之前，會比在文末寫一句「點擊下方連結」實際得多。至於主題標籤，現在系統語意理解已經很成熟，塞太多反而容易被判成垃圾訊號，挑 3 到 5 個高關聯的就夠了。</p>
+            
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>Instagram：私訊轉發率才是撬動非粉絲流量的槓桿</h2>
+            <p>Instagram 的說明欄上限是 2,200 字元，但動態流在第 125 字元就會被「...more」切斷，自然貼文實務上壓在 138 到 150 字元內表現較穩，第一行本質上就是這篇貼文的大標題。</p><p>更關鍵的是演算法權重。根據 Instagram 負責人 Adam Mosseri 公開的推薦邏輯，系統最看重三個指標：總觀看時間、每觸及私訊轉發率（Sends Per Reach），以及每觸及按讚率。在探索頁與非追蹤者推薦流裡，私訊轉發的推播槓桿約是一般按讚的 3 到 5 倍，高時甚至可達 15 倍。原因很單純：把一則貼文私訊傳給特定朋友，牽涉到真實的社交關係與個人信用，機器人很難低成本造假。</p><p>另外，有 50% 到 68% 的用戶習慣在靜音狀態下刷短影音，如果 Reels 前三秒畫面沒有清楚的字幕標題，跳出率通常會直接拉高。標籤同樣不用硬湊到 30 個，系統已經會直接讀取口播音軌、畫面文字與內文關鍵字，留 3 到 5 個精準標籤即可。</p>
+            
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>Threads 與 LinkedIn：一個拼對話深度，一個拼停留與完成率</h2>
+            <p>Threads 單篇上限 500 字元（另支援 10,000 字元長文附件），動態流不會折疊文字，但 200 字元以內最容易讓人停下來讀。跟其他平台最大差別在於它只允許放「單一主題標籤」，這個標籤直接決定演算法要把貼文歸到哪個話題聚落。發布後 30 到 90 分鐘的互動速度與來回回覆深度，決定貼文能不能跨出原有追蹤者圈層。此外，很多人以為 Threads 是純文字平台，但監測數據顯示，附帶圖片的貼文平均互動比純文字高 60%，影音則高 59%，視覺錨點依然很管用。</p><p>LinkedIn 則是標準的專業停留時間戰場。貼文上限 3,000 字元，手機端約 140 字元折疊；互動表現呈現兩極化，要嘛是 150 字元以內直指核心的短動態，要嘛是超過 20 句、條理清楚的方法論長文，不上不下的篇幅效果最差。全平台自然觸及與互動最高的格式則是原生 PDF 文件輪播（平均互動率約 6.6% 到 7.0%），因為逐頁滑動會拉長停留時間；但要注意超過 15 頁翻閱完成率就會掉下來，8 到 12 頁最剛好。</p><p>LinkedIn 還有兩個明確的降權地雷：第一，在正文直接貼外部連結，中位數自然觸及會被削減約 18.8%，實務上通常把連結改放到首則留言；第二，單篇標記超過 10 個帳號且對方沒回應，會被系統視為群發干擾。過去那種每句話硬空一行的誇張敘事（Broetry）也已被調降權重，現在系統更偏好有真實專案數據、失敗複盤或可執行清單的實務內容。</p>
+            
+            
+            <blockquote class="article-quote">四個平台看重的訊號各不相同：IG 靠私訊轉發、Threads 靠對話深度、LinkedIn 靠停留與翻閱完成率、FB 靠前 80 字元的快速互動。用同一套寫法套全部平台，通常只會一起被邊緣化。</blockquote>
+          </section>
+        
+            
+          </div>
+        </article>
+
+        <div class="bento-grid" style="margin-top: 20px;">
+          <a class="card card-interactive span-6" href="../articles/ai-workflow-agent-skills.html"><span class="eyebrow">上一篇</span><span class="card-title" style="margin: 6px 0 0; font-size: 16px;">將你的專業教給 AI：用 Agent Skills 把工作經驗變成可重複使用的標準方法</span></a>
+          <a class="card card-interactive span-6" href="../articles/content-atomization-workflow.html"><span class="eyebrow">下一篇</span><span class="card-title" style="margin: 6px 0 0; font-size: 16px;">一鍵同步只會一起被降權：用「內容原子化」跑通四大平台的實作規格</span></a>
+        </div>
+      </div>
+      </div>
+    </main>
+
+    <div class="site-footer-wrap" id="site-footer">
+<footer class="site-footer">
+        <p class="footer-copy">© 2026 ZANDCLASS 永續雅創｜lab.zandclass.org</p>
+        <span class="footer-brand">
+          <img class="footer-logo" src="../logo-bw.png" alt="ZANDCLASS Logo" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="footer-mark">ZANDCLASS</span>
+        </span>
+      </footer>
+    </div>
+
+    <script src="../config.js?v=20261215a"></script>
+    <script src="../app.js?v=20261215a"></script>
+  </body>
+</html>

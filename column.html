@@ -4,22 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI 觀察專欄｜ZANDCLASS</title>
-    <meta
-      name="description"
-      content="ZANDCLASS AI 觀察專欄 — 以實戰視角記錄 AI 在商業現場、內容製作與一人工作流中的真實落地觀察與專欄文章。"
-    />
-    <meta name="theme-color" content="#202426" />
+    <meta name="description" content="整理對 AI 系統安全、多代理架構、產業轉型與職場結構變化的長期研究與實務觀察。" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#1b1f21" />
     <link rel="canonical" href="https://lab.zandclass.org/column.html" />
+    <link rel="alternate" type="text/plain" href="https://lab.zandclass.org/llms.txt" title="LLMs.txt — AI 網站導覽" />
 
+    <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://lab.zandclass.org/column.html" />
-    <meta property="og:site_name" content="ZANDCLASS" />
+    <meta property="og:site_name" content="ZANDCLASS | AI LAB" />
+    <meta property="og:locale" content="zh_TW" />
     <meta property="og:title" content="AI 觀察專欄｜ZANDCLASS" />
-    <meta
-      property="og:description"
-      content="以實戰視角記錄 AI 在商業現場、內容製作與一人工作流中的真實落地觀察。"
-    />
+    <meta property="og:description" content="整理對 AI 系統安全、多代理架構、產業轉型與職場結構變化的長期研究與實務觀察。" />
     <meta property="og:image" content="https://lab.zandclass.org/avatar.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="AI 觀察專欄｜ZANDCLASS" />
+    <meta name="twitter:description" content="整理對 AI 系統安全、多代理架構、產業轉型與職場結構變化的長期研究與實務觀察。" />
+    <meta name="twitter:image" content="https://lab.zandclass.org/avatar.jpg" />
 
     <link rel="icon" type="image/png" href="./logo-bw.png" />
     <link rel="apple-touch-icon" href="./logo-bw.png" />
@@ -30,18 +32,461 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=block"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261214e" />
+    <link rel="stylesheet" href="./styles.css?v=20261215a" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "url": "https://lab.zandclass.org/column.html",
+          "name": "AI 觀察專欄｜ZANDCLASS",
+          "description": "整理對 AI 系統安全、多代理架構、產業轉型與職場結構變化的長期研究與實務觀察。",
+          "inLanguage": "zh-Hant",
+          "isPartOf": {
+            "@id": "https://lab.zandclass.org/#website"
+          },
+          "mainEntity": {
+            "@type": "ItemList",
+            "numberOfItems": 12,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "url": "https://lab.zandclass.org/articles/ai-workflow-chat-work-codex.html",
+                "name": "同樣是 AI，為什麼需要三種工作模式？一次分清 Chat、Work 與 Codex"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "url": "https://lab.zandclass.org/articles/ai-workflow-tool-integration.html",
+                "name": "讓 AI 學會操作工具：一次看懂 Plugins、CLI、API、MCP 與 GUI 的選擇與安全邊界"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "url": "https://lab.zandclass.org/articles/ai-workflow-agent-skills.html",
+                "name": "將你的專業教給 AI：用 Agent Skills 把工作經驗變成可重複使用的標準方法"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "url": "https://lab.zandclass.org/articles/social-algorithm-signals.html",
+                "name": "別再只看按讚數：拆解 FB、IG、Threads 與 LinkedIn 演算法真正在算什麼"
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "url": "https://lab.zandclass.org/articles/content-atomization-workflow.html",
+                "name": "一鍵同步只會一起被降權：用「內容原子化」跑通四大平台的實作規格"
+              },
+              {
+                "@type": "ListItem",
+                "position": 6,
+                "url": "https://lab.zandclass.org/articles/taiwan-digital-anxiety-ai.html",
+                "name": "滑不完的手機與學不完的 AI：從 PTT、Dcard 到 Threads 看台灣人的數位焦慮"
+              },
+              {
+                "@type": "ListItem",
+                "position": 7,
+                "url": "https://lab.zandclass.org/articles/industry-gap-and-digital-detox.html",
+                "name": "當演算法放大了產業薪資落差：從相對剝奪感到奪回大腦主導權"
+              },
+              {
+                "@type": "ListItem",
+                "position": 8,
+                "url": "https://lab.zandclass.org/articles/matthew-effect-algorithms-governance.html",
+                "name": "強者恆強的底層數學：從科學界的馬太效應，看懂推薦演算法與治理難題"
+              },
+              {
+                "@type": "ListItem",
+                "position": 9,
+                "url": "https://lab.zandclass.org/articles/agent-swarm-contamination.html",
+                "name": "比超級 AI 更近的風險：當一群權限過寬的 AI 代理開始互相污染"
+              },
+              {
+                "@type": "ListItem",
+                "position": 10,
+                "url": "https://lab.zandclass.org/articles/agent-zero-trust-defense.html",
+                "name": "多代理系統怎麼防？從代理長鞭效應、OWASP 標準到零信任架構"
+              },
+              {
+                "@type": "ListItem",
+                "position": 11,
+                "url": "https://lab.zandclass.org/articles/senior-layoffs-hidden-data.html",
+                "name": "台灣中高齡失業率只有 2.2%，為什麼現場感受完全相反？"
+              },
+              {
+                "@type": "ListItem",
+                "position": 12,
+                "url": "https://lab.zandclass.org/articles/2027-workforce-and-ai-collaboration.html",
+                "name": "面向 2027 年的雙重夾擊：企業盲目換血的代價，與資深工作者的務實出路"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首頁",
+              "item": "https://lab.zandclass.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "AI 觀察專欄",
+              "item": "https://lab.zandclass.org/column.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
   </head>
   <body data-page="column">
-    <header class="site-header" id="site-header"></header>
+    <header class="site-header" id="site-header">
+<div class="nav-inner">
+        <a class="brand-link" href="./index.html" aria-label="ZANDCLASS 首頁">
+          <img class="brand-logo" src="./logo-bw.png" alt="ZANDCLASS Logo" width="28" height="28" />
+          <span class="brand-name">ZANDCLASS</span>
+        </a>
+        <nav class="nav-links" aria-label="主導覽列"><a class="nav-link" href="./index.html">首頁</a><a class="nav-link is-active" href="./column.html" aria-current="page">AI 觀察專欄</a><a class="nav-link" href="./tools.html">免費工具箱</a><a class="nav-link" href="./github.html">GitHub 探索</a><a class="nav-link" href="./services.html">核心服務</a><a class="nav-link" href="./courses.html">課程</a><a class="nav-link" href="./contact.html">與我聯繫</a></nav>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="開啟選單"
+        ><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      </div>
+      <div class="mobile-drawer" id="mobile-drawer">
+        <nav class="mobile-nav-list" aria-label="行動版導覽列"><a class="mobile-nav-link" href="./index.html"><span>首頁</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link is-active" href="./column.html" aria-current="page"><span>AI 觀察專欄</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="./tools.html"><span>免費工具箱</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="./github.html"><span>GitHub 探索</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="./services.html"><span>核心服務</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="./courses.html"><span>課程</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="./contact.html"><span>與我聯繫</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></nav>
+      </div>
+    </header>
 
     <main class="page-shell">
-      <div class="page-stack" id="page-root"></div>
+      <div class="page-stack" id="page-root">
+<header class="page-hero reveal">
+        <span class="eyebrow">AI OBSERVATION COLUMN</span>
+        <h1 class="page-title">AI 觀察專欄</h1>
+        <p class="page-lead">整理對 AI 系統安全、多代理架構、產業轉型與職場結構變化的長期研究與實務觀察。</p>
+      </header>
+    
+      <section class="reveal reveal-delay-1">
+        <div class="controls-row">
+          <div class="filter-bar" id="column-filters" role="tablist" aria-label="專欄分類">
+            <button type="button" class="filter-pill is-active" data-cat="全部">全部</button><button type="button" class="filter-pill" data-cat="AI 工作流實戰">AI 工作流實戰</button><button type="button" class="filter-pill" data-cat="演算法與內容">演算法與內容</button><button type="button" class="filter-pill" data-cat="AI 職場與轉型">AI 職場與轉型</button><button type="button" class="filter-pill" data-cat="AI 安全與系統">AI 安全與系統</button>
+          </div>
+          <a class="section-more" href="https://vocus.cc/salon/aigc" target="_blank" rel="noopener noreferrer">
+            <span>方格子專欄存檔</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </a>
+        </div>
+        <div class="bento-grid" id="column-grid">
+      <a class="card card-interactive news-card span-6" href="./articles/ai-workflow-chat-work-codex.html">
+        <div>
+          <div class="news-meta-row">
+            <span class="tag">AI 工作流實戰</span>
+            <span class="news-date">2026.12.14</span>
+          </div>
+          <h3 class="card-title" style="margin-top: 14px;">同樣是 AI，為什麼需要三種工作模式？一次分清 Chat、Work 與 Codex</h3>
+          <p class="card-desc">多數人用 AI 容易卡關，常是因為拿對話視窗硬跑系統開發，或拿開發代理做一次性的文書整理。先從「要交付什麼」出發，拆解 Chat、Work 與 Codex 的定位差異、實務案例與一人公司的分工結構。</p>
+        </div>
+        <div class="card-footer-split">
+          
+        <span class="card-author-chip">
+          <img class="author-avatar-sm" src="./author-zack.jpg" alt="Zachary Wu" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="author-chip-name">Zachary Wu<span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span></span>
+        </span>
+      
+          <span class="card-footer-link" style="padding-top: 0; margin-top: 0;">
+            <span>閱讀全文</span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive news-card span-6" href="./articles/ai-workflow-tool-integration.html">
+        <div>
+          <div class="news-meta-row">
+            <span class="tag">AI 工作流實戰</span>
+            <span class="news-date">2026.12.14</span>
+          </div>
+          <h3 class="card-title" style="margin-top: 14px;">讓 AI 學會操作工具：一次看懂 Plugins、CLI、API、MCP 與 GUI 的選擇與安全邊界</h3>
+          <p class="card-desc">AI 聽得懂你的需求，不代表它已經能動手修圖、整理雲端資料或輸出影片。用商品照批次處理、營運報告與影音製作案例，拆解五種工具操作途徑的差異、選用順序與授權風險。</p>
+        </div>
+        <div class="card-footer-split">
+          
+        <span class="card-author-chip">
+          <img class="author-avatar-sm" src="./author-zack.jpg" alt="Zachary Wu" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="author-chip-name">Zachary Wu<span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span></span>
+        </span>
+      
+          <span class="card-footer-link" style="padding-top: 0; margin-top: 0;">
+            <span>閱讀全文</span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive news-card span-6" href="./articles/ai-workflow-agent-skills.html">
+        <div>
+          <div class="news-meta-row">
+            <span class="tag">AI 工作流實戰</span>
+            <span class="news-date">2026.12.14</span>
+          </div>
+          <h3 class="card-title" style="margin-top: 14px;">將你的專業教給 AI：用 Agent Skills 把工作經驗變成可重複使用的標準方法</h3>
+          <p class="card-desc">會操作修圖軟體不等於懂商業修圖，真正拉開產出差距的是判斷標準與驗收界線。拆解 Agent Skills 的檔案架構、漸進式揭露機制、零程式起手式，以及正常與例外並行的測試方法。</p>
+        </div>
+        <div class="card-footer-split">
+          
+        <span class="card-author-chip">
+          <img class="author-avatar-sm" src="./author-zack.jpg" alt="Zachary Wu" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="author-chip-name">Zachary Wu<span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span></span>
+        </span>
+      
+          <span class="card-footer-link" style="padding-top: 0; margin-top: 0;">
+            <span>閱讀全文</span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive news-card span-6" href="./articles/social-algorithm-signals.html">
+        <div>
+          <div class="news-meta-row">
+            <span class="tag">演算法與內容</span>
+            <span class="news-date">2026.12.14</span>
+          </div>
+          <h3 class="card-title" style="margin-top: 14px;">別再只看按讚數：拆解 FB、IG、Threads 與 LinkedIn 演算法真正在算什麼</h3>
+          <p class="card-desc">主流社群平台已全面降低單純按讚的推薦權重，改以私訊轉發、對話深度與停留時間衡量內容價值。一次整理四大平台的折疊門檻、核心訊號與避雷規則。</p>
+        </div>
+        <div class="card-footer-split">
+          
+        <span class="card-author-chip">
+          <img class="author-avatar-sm" src="./author-zack.jpg" alt="Zachary Wu" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="author-chip-name">Zachary Wu<span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span></span>
+        </span>
+      
+          <span class="card-footer-link" style="padding-top: 0; margin-top: 0;">
+            <span>閱讀全文</span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive news-card span-6" href="./articles/content-atomization-workflow.html">
+        <div>
+          <div class="news-meta-row">
+            <span class="tag">演算法與內容</span>
+            <span class="news-date">2026.12.14</span>
+          </div>
+          <h3 class="card-title" style="margin-top: 14px;">一鍵同步只會一起被降權：用「內容原子化」跑通四大平台的實作規格</h3>
+          <p class="card-desc">同一份圖文直接複製貼上到各平台，常會遇到版面裁切、比例吃虧與語境錯置。整理直式尺寸規範、安全邊界，以及一套從核心素材拆解到四大平台的再製流程。</p>
+        </div>
+        <div class="card-footer-split">
+          
+        <span class="card-author-chip">
+          <img class="author-avatar-sm" src="./author-zack.jpg" alt="Zachary Wu" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="author-chip-name">Zachary Wu<span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span></span>
+        </span>
+      
+          <span class="card-footer-link" style="padding-top: 0; margin-top: 0;">
+            <span>閱讀全文</span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive news-card span-6" href="./articles/taiwan-digital-anxiety-ai.html">
+        <div>
+          <div class="news-meta-row">
+            <span class="tag">AI 職場與轉型</span>
+            <span class="news-date">2026.12.14</span>
+          </div>
+          <h3 class="card-title" style="margin-top: 14px;">滑不完的手機與學不完的 AI：從 PTT、Dcard 到 Threads 看台灣人的數位焦慮</h3>
+          <p class="card-desc">每天平均解鎖手機 89 次、超過七成是無意識檢查，加上社群演算法不斷推送 AI 淘汰倒數標題，讓許多上班族陷入「瘋狂收藏教學卻看不下去」的認知耗損迴圈。</p>
+        </div>
+        <div class="card-footer-split">
+          
+        <span class="card-author-chip">
+          <img class="author-avatar-sm" src="./author-zack.jpg" alt="Zachary Wu" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="author-chip-name">Zachary Wu<span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span></span>
+        </span>
+      
+          <span class="card-footer-link" style="padding-top: 0; margin-top: 0;">
+            <span>閱讀全文</span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive news-card span-6" href="./articles/industry-gap-and-digital-detox.html">
+        <div>
+          <div class="news-meta-row">
+            <span class="tag">AI 職場與轉型</span>
+            <span class="news-date">2026.12.14</span>
+          </div>
+          <h3 class="card-title" style="margin-top: 14px;">當演算法放大了產業薪資落差：從相對剝奪感到奪回大腦主導權</h3>
+          <p class="card-desc">台灣的科技業與非科技業薪資斷裂、服務業的缺工與自動化夾擊，原本就存在；社群演算法只是把這些落差每天直接推送到眼前。整理現場處境與可落地的自救節奏。</p>
+        </div>
+        <div class="card-footer-split">
+          
+        <span class="card-author-chip">
+          <img class="author-avatar-sm" src="./author-zack.jpg" alt="Zachary Wu" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="author-chip-name">Zachary Wu<span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span></span>
+        </span>
+      
+          <span class="card-footer-link" style="padding-top: 0; margin-top: 0;">
+            <span>閱讀全文</span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive news-card span-6" href="./articles/matthew-effect-algorithms-governance.html">
+        <div>
+          <div class="news-meta-row">
+            <span class="tag">演算法與內容</span>
+            <span class="news-date">2026.12.14</span>
+          </div>
+          <h3 class="card-title" style="margin-top: 14px;">強者恆強的底層數學：從科學界的馬太效應，看懂推薦演算法與治理難題</h3>
+          <p class="card-desc">為什麼早期一點微小優勢，最後會滾成巨大的資源與流量差距？從默頓的社會學觀察、普萊斯的冪律網絡，一路拆解到現代演算法的流行度偏誤與制度防禦設計。</p>
+        </div>
+        <div class="card-footer-split">
+          
+        <span class="card-author-chip">
+          <img class="author-avatar-sm" src="./author-zack.jpg" alt="Zachary Wu" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="author-chip-name">Zachary Wu<span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span></span>
+        </span>
+      
+          <span class="card-footer-link" style="padding-top: 0; margin-top: 0;">
+            <span>閱讀全文</span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive news-card span-6" href="./articles/agent-swarm-contamination.html">
+        <div>
+          <div class="news-meta-row">
+            <span class="tag">AI 安全與系統</span>
+            <span class="news-date">2026.12.14</span>
+          </div>
+          <h3 class="card-title" style="margin-top: 14px;">比超級 AI 更近的風險：當一群權限過寬的 AI 代理開始互相污染</h3>
+          <p class="card-desc">當大量低門檻 AI 代理接上網頁、信箱與 MCP 工具，又共用記憶與高權限帳號時，外部惡意內容就能跨過資料與指令的邊界，在沒有中央指揮的情況下演化成群體失控行為。</p>
+        </div>
+        <div class="card-footer-split">
+          
+        <span class="card-author-chip">
+          <img class="author-avatar-sm" src="./author-zack.jpg" alt="Zachary Wu" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="author-chip-name">Zachary Wu<span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span></span>
+        </span>
+      
+          <span class="card-footer-link" style="padding-top: 0; margin-top: 0;">
+            <span>閱讀全文</span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive news-card span-6" href="./articles/agent-zero-trust-defense.html">
+        <div>
+          <div class="news-meta-row">
+            <span class="tag">AI 安全與系統</span>
+            <span class="news-date">2026.12.14</span>
+          </div>
+          <h3 class="card-title" style="margin-top: 14px;">多代理系統怎麼防？從代理長鞭效應、OWASP 標準到零信任架構</h3>
+          <p class="card-desc">單靠模型訓練或靜態提示過濾，很難攔住跨節點放大的多代理連鎖故障。整理 OWASP Agentic Top 10、SPIFFE 短效身分驗證與台灣數發部政策，看清企業部署 AI 代理時必須補上的架構防線。</p>
+        </div>
+        <div class="card-footer-split">
+          
+        <span class="card-author-chip">
+          <img class="author-avatar-sm" src="./author-zack.jpg" alt="Zachary Wu" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="author-chip-name">Zachary Wu<span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span></span>
+        </span>
+      
+          <span class="card-footer-link" style="padding-top: 0; margin-top: 0;">
+            <span>閱讀全文</span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive news-card span-6" href="./articles/senior-layoffs-hidden-data.html">
+        <div>
+          <div class="news-meta-row">
+            <span class="tag">AI 職場與轉型</span>
+            <span class="news-date">2026.12.14</span>
+          </div>
+          <h3 class="card-title" style="margin-top: 14px;">台灣中高齡失業率只有 2.2%，為什麼現場感受完全相反？</h3>
+          <p class="card-desc">主計總處帳面上的低失業率，掩蓋了中高齡勞參率滑落、失業週數拉長到半年，以及美日台三地截然不同卻同樣嚴峻的資深人力精簡現實。</p>
+        </div>
+        <div class="card-footer-split">
+          
+        <span class="card-author-chip">
+          <img class="author-avatar-sm" src="./author-zack.jpg" alt="Zachary Wu" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="author-chip-name">Zachary Wu<span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span></span>
+        </span>
+      
+          <span class="card-footer-link" style="padding-top: 0; margin-top: 0;">
+            <span>閱讀全文</span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive news-card span-6" href="./articles/2027-workforce-and-ai-collaboration.html">
+        <div>
+          <div class="news-meta-row">
+            <span class="tag">AI 職場與轉型</span>
+            <span class="news-date">2026.12.14</span>
+          </div>
+          <h3 class="card-title" style="margin-top: 14px;">面向 2027 年的雙重夾擊：企業盲目換血的代價，與資深工作者的務實出路</h3>
+          <p class="card-desc">當 2027 年歐盟碳成本結算與 AI Agent 普及同時到來，中高齡人力盤整勢必加劇。從 Gartner 警訊、現行政策盲區到個人能力轉移，拆解企業與個人接下來可以怎麼做。</p>
+        </div>
+        <div class="card-footer-split">
+          
+        <span class="card-author-chip">
+          <img class="author-avatar-sm" src="./author-zack.jpg" alt="Zachary Wu" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="author-chip-name">Zachary Wu<span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span></span>
+        </span>
+      
+          <span class="card-footer-link" style="padding-top: 0; margin-top: 0;">
+            <span>閱讀全文</span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+    </div>
+        <div id="column-pagination">
+      <div class="pagination pagination-standalone" aria-label="頁碼導覽">
+        <span class="page-info">第 1 / 1 頁・共 12 項</span>
+        <div class="page-controls">
+          <button type="button" class="page-btn" data-nav="prev" aria-label="上一頁" title="上一頁" disabled>&laquo;</button>
+          <button type="button" class="page-btn is-active" data-page="1" aria-label="第 1 頁">1</button>
+          <button type="button" class="page-btn" data-nav="next" aria-label="下一頁" title="下一頁" disabled>&raquo;</button>
+        </div>
+      </div>
+    </div>
+      </section>
+      </div>
     </main>
 
-    <div class="site-footer-wrap" id="site-footer"></div>
+    <div class="site-footer-wrap" id="site-footer">
+<footer class="site-footer">
+        <p class="footer-copy">© 2026 ZANDCLASS 永續雅創｜lab.zandclass.org</p>
+        <span class="footer-brand">
+          <img class="footer-logo" src="./logo-bw.png" alt="ZANDCLASS Logo" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="footer-mark">ZANDCLASS</span>
+        </span>
+      </footer>
+    </div>
 
-    <script src="./config.js?v=20261214e"></script>
-    <script src="./app.js?v=20261214e"></script>
+    <script src="./config.js?v=20261215a"></script>
+    <script src="./app.js?v=20261215a"></script>
   </body>
 </html>

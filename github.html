@@ -4,22 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GitHub 專案探索｜ZANDCLASS</title>
-    <meta
-      name="description"
-      content="ZANDCLASS GitHub 專案探索 — 精選值得關注與實際導入工作流的開源專案，依自製開源、影音多媒體、AI Agent 與自動化工作流分類整理。"
-    />
-    <meta name="theme-color" content="#202426" />
+    <meta name="description" content="整理歷次研究、實測或評估導入工作流的 95 個開源 GitHub 專案與開放模型，依 8 個應用場景分類，點擊小卡直接前往原專案。" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#1b1f21" />
     <link rel="canonical" href="https://lab.zandclass.org/github.html" />
+    <link rel="alternate" type="text/plain" href="https://lab.zandclass.org/llms.txt" title="LLMs.txt — AI 網站導覽" />
 
+    <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://lab.zandclass.org/github.html" />
-    <meta property="og:site_name" content="ZANDCLASS" />
+    <meta property="og:site_name" content="ZANDCLASS | AI LAB" />
+    <meta property="og:locale" content="zh_TW" />
     <meta property="og:title" content="GitHub 專案探索｜ZANDCLASS" />
-    <meta
-      property="og:description"
-      content="精選值得關注與實際導入工作流的開源專案，依應用場景分類整理與即時檢索。"
-    />
+    <meta property="og:description" content="整理歷次研究、實測或評估導入工作流的 95 個開源 GitHub 專案與開放模型，依 8 個應用場景分類，點擊小卡直接前往原專案。" />
     <meta property="og:image" content="https://lab.zandclass.org/avatar.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="GitHub 專案探索｜ZANDCLASS" />
+    <meta name="twitter:description" content="整理歷次研究、實測或評估導入工作流的 95 個開源 GitHub 專案與開放模型，依 8 個應用場景分類，點擊小卡直接前往原專案。" />
+    <meta name="twitter:image" content="https://lab.zandclass.org/avatar.jpg" />
 
     <link rel="icon" type="image/png" href="./logo-bw.png" />
     <link rel="apple-touch-icon" href="./logo-bw.png" />
@@ -30,18 +32,1796 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=block"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261214e" />
+    <link rel="stylesheet" href="./styles.css?v=20261215a" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "url": "https://lab.zandclass.org/github.html",
+          "name": "GitHub 專案探索｜ZANDCLASS",
+          "description": "整理歷次研究、實測或評估導入工作流的 95 個開源 GitHub 專案與開放模型，依 8 個應用場景分類，點擊小卡直接前往原專案。",
+          "inLanguage": "zh-Hant"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首頁",
+              "item": "https://lab.zandclass.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "GitHub 專案探索",
+              "item": "https://lab.zandclass.org/github.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
   </head>
   <body data-page="github">
-    <header class="site-header" id="site-header"></header>
+    <header class="site-header" id="site-header">
+<div class="nav-inner">
+        <a class="brand-link" href="./index.html" aria-label="ZANDCLASS 首頁">
+          <img class="brand-logo" src="./logo-bw.png" alt="ZANDCLASS Logo" width="28" height="28" />
+          <span class="brand-name">ZANDCLASS</span>
+        </a>
+        <nav class="nav-links" aria-label="主導覽列"><a class="nav-link" href="./index.html">首頁</a><a class="nav-link" href="./column.html">AI 觀察專欄</a><a class="nav-link" href="./tools.html">免費工具箱</a><a class="nav-link is-active" href="./github.html" aria-current="page">GitHub 探索</a><a class="nav-link" href="./services.html">核心服務</a><a class="nav-link" href="./courses.html">課程</a><a class="nav-link" href="./contact.html">與我聯繫</a></nav>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="開啟選單"
+        ><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      </div>
+      <div class="mobile-drawer" id="mobile-drawer">
+        <nav class="mobile-nav-list" aria-label="行動版導覽列"><a class="mobile-nav-link" href="./index.html"><span>首頁</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="./column.html"><span>AI 觀察專欄</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="./tools.html"><span>免費工具箱</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link is-active" href="./github.html" aria-current="page"><span>GitHub 探索</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="./services.html"><span>核心服務</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="./courses.html"><span>課程</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="./contact.html"><span>與我聯繫</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></nav>
+      </div>
+    </header>
 
     <main class="page-shell">
-      <div class="page-stack" id="page-root"></div>
+      <div class="page-stack" id="page-root">
+<header class="page-hero reveal">
+        <span class="eyebrow">GITHUB EXPLORER</span>
+        <h1 class="page-title">GitHub 專案探索</h1>
+        <p class="page-lead">整理歷次研究、實測或評估導入工作流的 95 個開源 GitHub 專案與開放模型，依 8 個應用場景分類，點擊小卡直接前往原專案。</p>
+      </header>
+    
+      <section class="reveal reveal-delay-1">
+        <div class="controls-row">
+          <div class="filter-bar" id="repo-filters" role="tablist" aria-label="GitHub 細分分類">
+            <button type="button" class="filter-pill is-active" data-cat="all">全部分類</button><button type="button" class="filter-pill" data-cat="agent-skills">AI Agent 技能庫、設計系統與開發規範</button><button type="button" class="filter-pill" data-cat="video-production">AI 短劇、影片剪輯與工作台</button><button type="button" class="filter-pill" data-cat="code-video">程式碼影片、動效與 2D 動畫</button><button type="button" class="filter-pill" data-cat="mocap-3d-cad">動作捕捉、3D 建模、CAD 與空間視覺化</button><button type="button" class="filter-pill" data-cat="image-design">影像處理、去背、向量化與角色分層</button><button type="button" class="filter-pill" data-cat="audio-music">AI 音樂、歌聲合成、DAW 與音訊降噪</button><button type="button" class="filter-pill" data-cat="voice-tts">語音合成、有聲書、字幕與影音處理</button><button type="button" class="filter-pill" data-cat="open-models-tools">開源基礎模型與 Colab／自製效率工具</button>
+          </div>
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input
+              type="search"
+              id="repo-search"
+              class="search-input"
+              placeholder="搜尋專案名稱或關鍵字..."
+              aria-label="搜尋 GitHub 專案"
+            />
+          </div>
+        </div>
+        <div class="subcat-stack" id="repo-sections">
+            <div class="subcat-block">
+              <div class="subcat-header">
+                <h2 class="subcat-title">AI Agent 技能庫、設計系統與開發規範</h2>
+                <p class="subcat-desc">MCP 瀏覽器控制、DESIGN.md、SOP 規範、劇本與互動書生成技能</p>
+              </div>
+              <div class="bento-grid">
+                
+      <a class="card card-interactive repo-card span-6" href="https://github.com/DozenTwelve/Papermorph" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              JavaScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">DozenTwelve/Papermorph</h3>
+          <p class="card-desc">將書籍與教材轉化為帶旁白、動畫與互動體驗網頁的 AI Agent 技能，極適合數位課程與互動式教材開發。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">互動教材</span><span class="tag tag-subtle">AI 教育</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Markdown
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">VoltAgent/awesome-design-md</h3>
+          <p class="card-desc">超過 140k Stars 的知名品牌設計系統 DESIGN.md 精選庫，放進專案就能讓 AI 編程代理精準還原指定美學風格。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">DESIGN.md</span><span class="tag tag-subtle">140k+ Stars</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/hooosberg/SOP.md" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">hooosberg/SOP.md</h3>
+          <p class="card-desc">面向多步驟 AI Agent 作業的純文字標準作業流程契約（Workflow Contract）與時間衰減路由規範。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">SOP 規範</span><span class="tag tag-subtle">Agent 工作流</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/alchaincyf/huashu-design" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              HTML
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">alchaincyf/huashu-design</h3>
+          <p class="card-desc">內建 92 種帶樣張風格庫的 HTML-native 設計技能（32.2k+ Stars），一句話產出網頁、App 原型、資訊圖與可編輯 PPTX。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">92 種風格</span><span class="tag tag-subtle">32k+ Stars</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/eternityspring/shuohao-skills" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              JavaScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">eternityspring/shuohao-skills</h3>
+          <p class="card-desc">AI 短劇製作專用 Agent Skills 集合（7.7k+ Stars）：涵蓋角色設定、改編大綱、美術道具聖經、劇本撰寫與分鏡拆解。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">短劇編導</span><span class="tag tag-subtle">Agent Skills</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/Narcooo/inkos" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              TypeScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">Narcooo/inkos</h3>
+          <p class="card-desc">專為小說、短劇劇本、翻譯、互動遊戲與 IP 內容打造的長篇故事創作 AI Agent（11.7k+ Stars）。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">故事創作</span><span class="tag tag-subtle">劇本 Agent</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/alchaincyf/huashu-chrome" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              TypeScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">alchaincyf/huashu-chrome</h3>
+          <p class="card-desc">讓支援 MCP 的 AI Agent（Claude Code、Cursor、Codex、Gemini CLI 等 20+ 客戶端）直接操控本機 Chrome 瀏覽器完成網頁自動化。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">MCP</span><span class="tag tag-subtle">瀏覽器控制</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/google-gemini/demolab" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Skills
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">google-gemini/demolab</h3>
+          <p class="card-desc">Google Gemini 團隊開源的 Agent Skills 函式庫（Apache-2.0），收錄多項官方展示級工作流與多模態應用技能。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">Google</span><span class="tag tag-subtle">Agent Skills</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Skills
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">nextlevelbuilder/ui-ux-pro-max-skill</h3>
+          <p class="card-desc">累積 155k+ Stars 的 UI/UX 設計系統與版面美學技能包（MIT），協助 AI Agent 穩定產出高質感商業前端介面。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">UI/UX</span><span class="tag tag-subtle">155k+ Stars</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/google/skills" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Skills
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">google/skills</h3>
+          <p class="card-desc">Google 官方維護的 Agent Skills 集中式倉庫，遵循 agentskills.io 開放規範，提供跨平台標準化技能。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">Google 官方</span><span class="tag tag-subtle">開放規範</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/Panniantong/agent-reach" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">Panniantong/agent-reach</h3>
+          <p class="card-desc">超過 115k Stars 的開源 Agent 外部觸達套件（MIT），賦予 AI 代理跨平台讀取網頁、社群與多源資訊的能力。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">跨平台讀取</span><span class="tag tag-subtle">115k+ Stars</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python / Skills
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">mvanhorn/last30days-skill</h3>
+          <p class="card-desc">給 AI Agent 使用的「近 30 天跨平台即時研究」技能引擎（77k+ Stars），快速蒐集社群與科技圈最新一手討論。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">趨勢研究</span><span class="tag tag-subtle">77k+ Stars</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/obra/superpowers" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Skills
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">obra/superpowers</h3>
+          <p class="card-desc">由 Jesse Vincent 打造的 AI 編程代理技能框架與嚴謹開發方法論（329k+ Stars），將規格規劃、測試與除錯流程化。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">開發方法論</span><span class="tag tag-subtle">329k+ Stars</span>
+        </div>
+      </a>
+    
+              </div>
+            </div>
+          
+            <div class="subcat-block">
+              <div class="subcat-header">
+                <h2 class="subcat-title">AI 短劇、影片剪輯與工作台</h2>
+                <p class="subcat-desc">開源 AI 短劇漫劇工作台、對話式剪輯器、Previs 與全模態影音推論</p>
+              </div>
+              <div class="bento-grid">
+                
+      <a class="card card-interactive repo-card span-6" href="https://github.com/FX-FeiHou/H3-tela-Studio" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              JavaScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">FX-FeiHou/H3-tela-Studio</h3>
+          <p class="card-desc">專為 tela（MiniMax-H3）打造的 Windows 桌面本地工作台，提供圖形化操作介面與線上更新。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">MiniMax-H3</span><span class="tag tag-subtle">Windows GUI</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/storytold/artcraft" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Rust
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">storytold/artcraft</h3>
+          <p class="card-desc">為藝術家、設計師與電影創作者打造的精準創作引擎（43.6k+ Stars），整合 3D 場景與可控 AI 圖像／影片生成。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">電影創作</span><span class="tag tag-subtle">43k+ Stars</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/HaD0Yun/CozyClay" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              JavaScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">HaD0Yun/CozyClay</h3>
+          <p class="card-desc">瀏覽器端開源 3D 動態預演（Previs）軟體：先擺設場景、角色姿勢與運鏡剪輯，再交由 AI 影片模型精準生成。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">3D Previs</span><span class="tag tag-subtle">運鏡控制</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/HBAI-Ltd/Toonflow-app" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              TypeScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">HBAI-Ltd/Toonflow-app</h3>
+          <p class="card-desc">開源 AI 短劇與漫劇創作平台（24.4k+ Stars），融合無限畫布、劇本分鏡、角色資產管理、AI Agent 與 MCP 擴充。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">短劇漫劇</span><span class="tag tag-subtle">無限畫布</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/xuanyustudio/LocalMiniDrama" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              JavaScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">xuanyustudio/LocalMiniDrama</h3>
+          <p class="card-desc">本地離線優先的開源 AI 短劇與漫劇製作工作流平台，從故事到分鏡成片一站式完成且資料不出本機。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">本地短劇</span><span class="tag tag-subtle">隱私離線</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/0xsline/OpenChatCut" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              TypeScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">0xsline/OpenChatCut</h3>
+          <p class="card-desc">本地優先的開源對話式 AI 影片剪輯器，結合專業多軌時間軸、Agent Skills、MCP 整合與 Remotion 算繪。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">對話式剪輯</span><span class="tag tag-subtle">MCP / Remotion</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/ArcReel/ArcReel" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">ArcReel/ArcReel</h3>
+          <p class="card-desc">AI Agent 驅動的可自部署影片工作台（7.5k+ Stars），將小說劇本轉為角色道具資產、跨鏡頭一致分鏡與剪映草稿。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">剪映草稿</span><span class="tag tag-subtle">跨鏡一致</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/jub0t/Concat" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Rust
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">jub0t/Concat</h3>
+          <p class="card-desc">內建 MCP 協定的開源剪映（CapCut）替代剪輯軟體（27.2k+ Stars），離線優先並支援 AI Agent 自動化剪輯。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">開源剪映</span><span class="tag tag-subtle">MCP 剪輯</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/sfumato-ai/tela" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              C++20 / CUDA
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">sfumato-ai/tela</h3>
+          <p class="card-desc">純 C++20 + CUDA 零 Python 單檔裸機推論引擎，專為 MiniMax-H3 音視頻與高清圖像模型打造，支援 Colab L4/G4 遠端高速運算。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">MiniMax-H3</span><span class="tag tag-subtle">CUDA 裸機</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/MiniMax-AI/MiniMax-H3" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">MiniMax-AI/MiniMax-H3</h3>
+          <p class="card-desc">MiniMax 官方開源全模態音視頻生成模型，採三段式系統架構，兼顧聲畫同步生成與精準鏡頭語言控制。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">音視頻模型</span><span class="tag tag-subtle">開源權重</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/NVlabs/motionbricks" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">NVlabs/motionbricks</h3>
+          <p class="card-desc">NVIDIA Labs 開源動態積木框架，將動作與鏡頭控制模組化，提升 AI 影片生成的可控性與一致性。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">NVIDIA</span><span class="tag tag-subtle">可控生片</span>
+        </div>
+      </a>
+    
+              </div>
+            </div>
+          
+            <div class="subcat-block">
+              <div class="subcat-header">
+                <h2 class="subcat-title">程式碼影片、動效與 2D 動畫</h2>
+                <p class="subcat-desc">Code-as-Video、火柴人動畫、像素特效、傳統 2D 動畫與動效詞庫</p>
+              </div>
+              <div class="bento-grid">
+                
+      <a class="card card-interactive repo-card span-6" href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">0x0funky/agent-sprite-forge</h3>
+          <p class="card-desc">給 AI Agent 使用的 2D 精靈圖與像素動畫生成技能（6.7k+ Stars），從文字提示直接產出透明 PNG 序列幀與 GIF。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">Sprite Sheet</span><span class="tag tag-subtle">Agent Skill</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/patch-gg/pixelfx" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              JavaScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">patch-gg/pixelfx</h3>
+          <p class="card-desc">內含 244 種輕量程式碼像素特效（12.7k+ Stars），並附帶 Claude Code 技能讓 Agent 客製專屬像素 VFX。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">像素特效</span><span class="tag tag-subtle">Canvas VFX</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/sarpstar/cinecode" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">sarpstar/cinecode</h3>
+          <p class="card-desc">用程式碼拍電影：由 AI Coding Agent 撰寫腳本、以程式逐幀建構畫面並設計音效，直接輸出成片 MP4。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">Code-as-Video</span><span class="tag tag-subtle">全自動出片</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/opentoonz/opentoonz" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              C++
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">opentoonz/opentoonz</h3>
+          <p class="card-desc">吉卜力工作室等業界曾採用的全功能開源專業 2D 動畫製作軟體（8.4k+ Stars），涵蓋掃描、上色、律表與特效合成。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">專業 2D 動畫</span><span class="tag tag-subtle">開源經典</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/kaomei/stickman-video-director" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">kaomei/stickman-video-director</h3>
+          <p class="card-desc">AI Agent 技能（11.6k+ Stars）：將任意腳本轉為 20+ 種風格的火柴人動畫影片，自動整合配音、字幕與音效，適合不露臉短影音。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">火柴人動畫</span><span class="tag tag-subtle">不露臉頻道</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/showheyohtaki/motion-prompt" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              TypeScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">showheyohtaki/motion-prompt</h3>
+          <p class="card-desc">系統化動態視覺與 Canvas 動效詞庫（Motion Prompt Catalog），方便 AI Coding Agent 精準挑選並套用高品質動效語彙。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">動效詞庫</span><span class="tag tag-subtle">Canvas</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/Vincentwei1021/video-shotcraft" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              TypeScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">Vincentwei1021/video-shotcraft</h3>
+          <p class="card-desc">「Code-as-Video」程式碼即影片生態系核心，以鏡頭語言驅動 AI 編程代理逐幀渲染穩定可控的專業影片。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">Code-as-Video</span><span class="tag tag-subtle">分鏡鏡頭</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/Vincentwei1021/video-talkcraft" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              TypeScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">Vincentwei1021/video-talkcraft</h3>
+          <p class="card-desc">專為知識口播與講解影片設計的程式碼影片工具，讓排版、字卡與節奏完全可控、告別生片抽卡不穩定。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">口播影片</span><span class="tag tag-subtle">程式化剪輯</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/Vincentwei1021/anything2explainer" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              TypeScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">Vincentwei1021/anything2explainer</h3>
+          <p class="card-desc">將文章、簡報或複雜概念自動轉換為結構化動態解說影片的 AI 編程工作流，適合知識型自媒體量產。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">解說影片</span><span class="tag tag-subtle">自動化</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/lemomo-ai/lemo-opuscar" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              TypeScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">lemomo-ai/lemo-opuscar</h3>
+          <p class="card-desc">面向程式化動態影像與多鏡頭編排的開源影音工具，適合與 AI 分鏡腳本結合打造高質感動態成片。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">多鏡頭編排</span><span class="tag tag-subtle">動態影像</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/nexu-io/openmotion" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              TypeScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">nexu-io/openmotion</h3>
+          <p class="card-desc">開源動態設計與轉場編排工具，便於整合進自動化影片製作與網頁動效輸出管線。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">動態設計</span><span class="tag tag-subtle">轉場</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/lovemage/xsheet-studio" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              TypeScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">lovemage/xsheet-studio</h3>
+          <p class="card-desc">不用 AI 抽卡生片的免費開源動畫工具：AI 只畫靜態分層原畫與配音，畫面動態交由傳統動畫律表（X-sheet）精準對嘴驅動。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">動畫律表</span><span class="tag tag-subtle">自動對嘴</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              TypeScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">heygen-com/hyperframes</h3>
+          <p class="card-desc">HeyGen 開源 HTML5 確定性影片合成框架，結合標準網頁技術、GSAP 與時間軸屬性渲染可重現的高質感動態影片。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">HTML5 影片</span><span class="tag tag-subtle">確定性算繪</span>
+        </div>
+      </a>
+    
+              </div>
+            </div>
+          
+            <div class="subcat-block">
+              <div class="subcat-header">
+                <h2 class="subcat-title">動作捕捉、3D 建模、CAD 與空間視覺化</h2>
+                <p class="subcat-desc">單目影片動捕、純 Rust 3D 引擎、Text-to-CAD、Scan-to-BIM、3DGS 與互動地理空間</p>
+              </div>
+              <div class="bento-grid">
+                
+      <a class="card card-interactive repo-card span-6" href="https://github.com/bilawalsidhu/gods-eye-view" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              JavaScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">bilawalsidhu/gods-eye-view</h3>
+          <p class="card-desc">瀏覽器端寫實 3D 地球即時空間情報模擬器（69.2k+ Stars），整合真實公開衛星與地理空間資料於互動式 3D 地球。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">3D 地球</span><span class="tag tag-subtle">69k+ Stars</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/DeanChensj/jiangshan-map" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              JavaScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">DeanChensj/jiangshan-map</h3>
+          <p class="card-desc">《江山時序》中國歷史互動地圖時間軸（10.5k+ Stars），跨越西元前 403 年至今 18 個朝代、200+ 疆域快照、古今地名系譜與詩詞路線。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">互動歷史地圖</span><span class="tag tag-subtle">10k+ Stars</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/toyxyz/toyxyz_RGBMocap" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">toyxyz/toyxyz_RGBMocap</h3>
+          <p class="card-desc">原生 Windows 單目影片動作捕捉工具（5.2k+ Stars），內建足部接觸修正、人形骨骼重定向並支援匯出 FBX / VMD。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">Windows 動捕</span><span class="tag tag-subtle">FBX / VMD</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/JiazhiShu/mobius-code" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Research
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">JiazhiShu/mobius-code</h3>
+          <p class="card-desc">Möbius 統一動作語言模型（Motion-Language Model），橋接人體動作理解與生成兩大任務。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">動作語言模型</span><span class="tag tag-subtle">3D 動作</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/NVIDIA-Omniverse/usd-brep" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              C++
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">NVIDIA-Omniverse/usd-brep</h3>
+          <p class="card-desc">NVIDIA Omniverse 開源 C++ 與 Python 函式庫，專為 OpenUSD 提供基於 NURBS 的 B-Rep 實體建模能力。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">NVIDIA</span><span class="tag tag-subtle">OpenUSD / CAD</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/awv-informatik/smlibpy" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              TypeScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">awv-informatik/smlibpy</h3>
+          <p class="card-desc">面向幾何與 CAD 實體建模流程的程式化函式庫工具，適合搭配參數化 3D 模型生成研究。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">CAD 幾何</span><span class="tag tag-subtle">參數化建模</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/flowhmr/flowhmr" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">flowhmr/flowhmr</h3>
+          <p class="card-desc">FlowHMR 官方實作：從單目影片生成符合物理合理性的 3D 人體動作捕捉模型。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">單目動捕</span><span class="tag tag-subtle">物理約束</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/xiaoerofficial021-collab/FlowHMR-Windows" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">xiaoerofficial021-collab/FlowHMR-Windows</h3>
+          <p class="card-desc">FlowHMR 的 Windows 專用整合版，提供影片動作捕捉、即時 3D 預覽與動作檔一鍵匯出。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">Windows</span><span class="tag tag-subtle">3D 預覽</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Rust
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">wrong-nebula/sculta</h3>
+          <p class="card-desc">僅 1.2 MB 的純 Rust AI Agent 專用 3D 建模引擎（24.4k+ Stars），支援 B-Rep、CLI 與 MCP，可獨立替代無頭 Blender。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">Rust 3D</span><span class="tag tag-subtle">MCP / CAD</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/louis-e/arnis" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Rust
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">louis-e/arnis</h3>
+          <p class="card-desc">透過 OpenStreetMap 真實地理資料，將全球任何城市街景高細節程序化生成為 Minecraft 3D 世界（19k+ Stars）。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">OSM 地圖</span><span class="tag tag-subtle">程序化 3D</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/pascalorg/editor" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              TypeScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">pascalorg/editor</h3>
+          <p class="card-desc">瀏覽器優先、對 AI Agent 友善的開源 3D 建築與 Scan-to-BIM 軟體（26.2k+ Stars），支援 WebGPU、MCP 與 CLI。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">Scan-to-BIM</span><span class="tag tag-subtle">建築 3D</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/img2threejs/img2threejs" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">img2threejs/img2threejs</h3>
+          <p class="card-desc">將參考圖片重建為純程式碼、可動畫化的程序化 Three.js 3D 模型（23.1k+ Stars），大幅節省 Token 並具品質把關。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">Image-to-3D</span><span class="tag tag-subtle">Three.js</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/Sandflow-ai/sand3d" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">Sandflow-ai/sand3d</h3>
+          <p class="card-desc">專為大型語言模型（LLM）設計的 Python 程序化 3D 建模框架，可銜接 Blender、CAD 與 USD 資產流程。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">LLM 建模</span><span class="tag tag-subtle">Python 3D</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/ArthurBrussee/brush" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Rust
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">ArthurBrussee/brush</h3>
+          <p class="card-desc">跨平台純 Rust 實作的 3D Gaussian Splatting 重建與即時渲染引擎（5.4k+ Stars），無需複雜 CUDA 環境即可運行。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">3DGS 重建</span><span class="tag tag-subtle">Rust / WebGPU</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/microsoft/MoGe" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">microsoft/MoGe</h3>
+          <p class="card-desc">Microsoft CVPR 2025 Oral 論文開源實作：單張開放領域圖片的高精度單目深度與 3D 幾何估計模型。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">單目深度</span><span class="tag tag-subtle">Microsoft</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/earthtojake/text-to-cad" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">earthtojake/text-to-cad</h3>
+          <p class="card-desc">用文字與 AI Agent 設計實體工業產品（28.7k+ Stars），直接輸出標準 STEP / STL 機械工程 CAD 檔案。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">Text-to-CAD</span><span class="tag tag-subtle">28k+ Stars</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/gokayfem/shader-skills" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              GLSL / JS
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">gokayfem/shader-skills</h3>
+          <p class="card-desc">專為 AI Coding Agent 打造的 GLSL / Shadertoy / WebGL2 程式化視覺技能包，內建數學正確性驗證與渲染工程規範。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">WebGL2</span><span class="tag tag-subtle">Shader</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/ahujasid/mcp-for-blender" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">ahujasid/mcp-for-blender</h3>
+          <p class="card-desc">透過 MCP 協定讓 AI Agent 直接連結 Blender，以自然語言即時建立 3D 場景、調整光影材質並自動算圖。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">Blender</span><span class="tag tag-subtle">MCP</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/Robbyant/lingbot-map-v2" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">Robbyant/lingbot-map-v2</h3>
+          <p class="card-desc">螞蟻集團 Robbyant 團隊開源的單目 RGB 影像串流線上 3D 重建與空間建圖模型，適合空間計算與 3D 場景取景。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">3D 重建</span><span class="tag tag-subtle">空間感知</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/antimatter15/splat" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              JavaScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">antimatter15/splat</h3>
+          <p class="card-desc">經典輕量瀏覽器端 3D Gaussian Splatting（.splat）即時渲染器，適合點雲空間展示與互動視覺研究。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">3DGS</span><span class="tag tag-subtle">WebGL</span>
+        </div>
+      </a>
+    
+              </div>
+            </div>
+          
+            <div class="subcat-block">
+              <div class="subcat-header">
+                <h2 class="subcat-title">影像處理、去背、向量化與角色分層</h2>
+                <p class="subcat-desc">開源修圖與 RAW 暗房、AI 去背、點陣轉 SVG、角色網格動畫與 4K 超解析</p>
+              </div>
+              <div class="bento-grid">
+                
+      <a class="card card-interactive repo-card span-6" href="https://github.com/szTheory/exifcleaner" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              TypeScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">szTheory/exifcleaner</h3>
+          <p class="card-desc">跨平台開源桌面工具，拖曳即可批次清除照片、影片與 PDF 中的 EXIF 隱私與裝置中繼資料。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">隱私清理</span><span class="tag tag-subtle">EXIF</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/visioncortex/vtracer" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Rust
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">visioncortex/vtracer</h3>
+          <p class="card-desc">高速 Rust 開源點陣圖轉向量圖（SVG）引擎（7.7k+ Stars），支援彩色照片與插畫高保真向量化。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">SVG 向量化</span><span class="tag tag-subtle">Rust</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/darktable-org/darktable" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              C
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">darktable-org/darktable</h3>
+          <p class="card-desc">專業開源攝影工作流與 RAW 數位暗房軟體（13.6k+ Stars），功能對標 Lightroom 的免費開源替代方案。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">RAW 暗房</span><span class="tag tag-subtle">攝影工作流</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/danielgatis/rembg" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">danielgatis/rembg</h3>
+          <p class="card-desc">經典開源 AI 圖像去背工具（26k+ Stars），支援命令列、Python API 與多模型切換，適合批次處理素材。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">AI 去背</span><span class="tag tag-subtle">26k+ Stars</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/tannerhelland/PhotoDemon" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Visual Basic
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">tannerhelland/PhotoDemon</h3>
+          <p class="card-desc">免費免安裝的 Windows 專業級影像編輯器，輕巧高速且內建數百種修圖濾鏡與批次處理工具。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">免安裝修圖</span><span class="tag tag-subtle">Windows</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/shinshin86/mesh-avatar-studio" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              TypeScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">shinshin86/mesh-avatar-studio</h3>
+          <p class="card-desc">結合 AI Coding Agent 與本地 WebGL 編輯器，將單張插畫快速轉成具備網格變形動態的 2D 虛擬形象（VTuber）。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">2D 虛擬人</span><span class="tag tag-subtle">Mesh 變形</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/852wa/Anime2.5DRig" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              JavaScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">852wa/Anime2.5DRig</h3>
+          <p class="card-desc">動漫角色 2.5D 骨骼綁定與分層動態驅動工具，適合將靜態角色原畫快速轉為可操控的虛擬形象。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">2.5D 綁定</span><span class="tag tag-subtle">角色動畫</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/shitagaki-lab/see-through" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">shitagaki-lab/see-through</h3>
+          <p class="card-desc">AI 單圖自動分層拆解模型，可將平面插畫拆出透明背景與前景部件，大幅加速 Live2D 與 2.5D 動畫前製。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">自動分層</span><span class="tag tag-subtle">插畫拆件</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/xikhar/papercraft" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              TypeScript
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">xikhar/papercraft</h3>
+          <p class="card-desc">紙藝與立體材質風格的程式化視覺與互動實驗專案，為風格化影片與前端視覺提供參考範式。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">紙藝風格</span><span class="tag tag-subtle">視覺實驗</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/kandinskylab/kandinsky-image-sr" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">kandinskylab/kandinsky-image-sr</h3>
+          <p class="card-desc">Kandinsky 開源高解析圖像超解析度放大模型，適合在 Colab GPU 上將 AI 分鏡靜圖批次升級至 4K 畫質。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">4K 超解析</span><span class="tag tag-subtle">圖像增強</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/kandinskylab/kandinsky-video-sr" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">kandinskylab/kandinsky-video-sr</h3>
+          <p class="card-desc">Kandinsky 開源影片超解析度增強模型，維持幀間時間一致性的同時大幅提升 AI 生成影片細節清晰度。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">影片超解析</span><span class="tag tag-subtle">畫質修復</span>
+        </div>
+      </a>
+    
+              </div>
+            </div>
+          
+            <div class="subcat-block">
+              <div class="subcat-header">
+                <h2 class="subcat-title">AI 音樂、歌聲合成、DAW 與音訊降噪</h2>
+                <p class="subcat-desc">本機 AI 作曲模型、歌聲合成、音訊轉 MIDI、深度降噪與開源編曲打譜</p>
+              </div>
+              <div class="bento-grid">
+                
+      <a class="card card-interactive repo-card span-6" href="https://github.com/DamRsn/NeuralNote" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              C++
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">DamRsn/NeuralNote</h3>
+          <p class="card-desc">基於深度學習的開源 VST 音訊外掛，可直接將人聲或樂器錄音即時轉譯為可編輯的 MIDI 音符。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">Audio-to-MIDI</span><span class="tag tag-subtle">VST 外掛</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/openutau/OpenUtau" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              C#
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">openutau/OpenUtau</h3>
+          <p class="card-desc">現代化開源歌聲合成平台（4.7k+ Stars），承襲 UTAU 生態並支援 DiffSinger 等神經網路 AI 歌聲引擎。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">歌聲合成</span><span class="tag tag-subtle">DiffSinger</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/surge-synthesizer/surge" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              C++
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">surge-synthesizer/surge</h3>
+          <p class="card-desc">免費開源的專業混合式軟體合成器（VST3 / AU），音色設計彈性極高，適合配樂與音效創作。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">合成器</span><span class="tag tag-subtle">VST3</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/Rikorose/DeepFilterNet" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python / Rust
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">Rikorose/DeepFilterNet</h3>
+          <p class="card-desc">低延遲深度濾波語音降噪引擎（5.2k+ Stars），可高速消除訪談、Podcast 與外景收音環境雜訊。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">AI 降噪</span><span class="tag tag-subtle">人聲淨化</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/LMMS/lmms" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              C++
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">LMMS/lmms</h3>
+          <p class="card-desc">跨平台免費開源數位音樂工作站（DAW，10.8k+ Stars），支援 MIDI 編曲、取樣器與各式合成器外掛。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">開源 DAW</span><span class="tag tag-subtle">MIDI 編曲</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/sonic-pi-net/sonic-pi" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              C++ / Ruby
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">sonic-pi-net/sonic-pi</h3>
+          <p class="card-desc">以即時程式碼現場作曲與演奏的開源音樂合成環境（12.3k+ Stars），適合演算法配樂與音樂程式教學。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">Live Coding</span><span class="tag tag-subtle">程式作曲</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/ACE-Music/ACE-Step-1.5" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">ACE-Music/ACE-Step-1.5</h3>
+          <p class="card-desc">強大的本機開源 AI 音樂生成模型（15.9k+ Stars），支援 Mac、AMD、Intel 與 CUDA 裝置，品質直逼商業平台。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">本機 AI 音樂</span><span class="tag tag-subtle">15k+ Stars</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/musescore/MuseScore" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              C++
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">musescore/MuseScore</h3>
+          <p class="card-desc">全球最受歡迎的免費開源樂譜排版與打譜軟體（15.5k+ Stars），支援 MusicXML、MIDI 匯入與高品質試聽。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">開源打譜</span><span class="tag tag-subtle">MusicXML</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/multimodal-art-projection/YuE" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">multimodal-art-projection/YuE</h3>
+          <p class="card-desc">前沿開源全曲 AI 音樂生成基礎模型（14k+ Stars），支援結構化編曲規劃、零樣本翻唱與 Agentic 音樂編輯。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">全曲生成</span><span class="tag tag-subtle">零樣本翻唱</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/Leonxlnx/earshot" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">Leonxlnx/earshot</h3>
+          <p class="card-desc">專為 AI Coding Agent 打造的純 CPU 開源音效生成與音訊分析工具，解決 Agent 剪片與寫程式時「聽不見聲音」的痛點。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">純 CPU 音效</span><span class="tag tag-subtle">音訊分析</span>
+        </div>
+      </a>
+    
+              </div>
+            </div>
+          
+            <div class="subcat-block">
+              <div class="subcat-header">
+                <h2 class="subcat-title">語音合成、有聲書、字幕與影音處理</h2>
+                <p class="subcat-desc">極速 CPU 語音合成與聲音克隆、電子書轉有聲書、本機 Whisper 與 FFmpeg</p>
+              </div>
+              <div class="bento-grid">
+                
+      <a class="card card-interactive repo-card span-6" href="https://github.com/DrewThomasson/ebook2audiobook" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">DrewThomasson/ebook2audiobook</h3>
+          <p class="card-desc">電子書一鍵轉有聲書開源工具（20.8k+ Stars），整合 50+ 款 TTS 引擎、聲音克隆與多語系朗讀支援。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">有聲書</span><span class="tag tag-subtle">聲音克隆</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/OpenMOSS/MOSS-TTS-Nano" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">OpenMOSS/MOSS-TTS-Nano</h3>
+          <p class="card-desc">僅 100M 參數的多語系輕量 TTS 模型，支援純 CPU 即時推論、聲音克隆與 48 kHz 高解析立體聲音訊生成。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">CPU 即時 TTS</span><span class="tag tag-subtle">48kHz 克隆</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/OHF-Voice/piper1-gpl" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              C++
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">OHF-Voice/piper1-gpl</h3>
+          <p class="card-desc">高速本機端神經網路文字轉語音（TTS）引擎（6.6k+ Stars），資源占用極低、離線即可流暢發音。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">本機 TTS</span><span class="tag tag-subtle">極速離線</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/denizsafak/abogen" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">denizsafak/abogen</h3>
+          <p class="card-desc">將 EPUB、PDF 與純文字一鍵轉成有聲書並自動產出同步字幕的開源工具（6.3k+ Stars），內建 Kokoro TTS。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">有聲書＋字幕</span><span class="tag tag-subtle">Kokoro TTS</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/kajisho5/ffmpeg-skill" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Shell / Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">kajisho5/ffmpeg-skill</h3>
+          <p class="card-desc">專為 AI Coding Agent 打造的本機影片與音訊剪輯引擎技能包，精準駕馭 FFmpeg 轉碼、剪輯、混音與字幕壓制。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">FFmpeg</span><span class="tag tag-subtle">自動剪輯</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/microsoft/VibeVoice" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">microsoft/VibeVoice</h3>
+          <p class="card-desc">Microsoft Research 開源語音 AI 模型家族（57k+ Stars），同時涵蓋高精準度 ASR 語音辨識與自然度極高的 TTS 配音。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">Microsoft</span><span class="tag tag-subtle">ASR / TTS</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              C / C++
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">ggml-org/whisper.cpp</h3>
+          <p class="card-desc">極速本機端語音轉文字引擎，支援 NVIDIA CUDA 加速與繁體中文 SRT 字幕批次產出，訪談與 Podcast 後製必備。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">CUDA 加速</span><span class="tag tag-subtle">繁中字幕</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">yt-dlp/yt-dlp</h3>
+          <p class="card-desc">功能強大的影音與音軌擷取命令列工具，常與本機 Whisper 串接建立自動化逐字稿與內容摘要工作流。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">影音擷取</span><span class="tag tag-subtle">CLI</span>
+        </div>
+      </a>
+    
+              </div>
+            </div>
+          
+            <div class="subcat-block">
+              <div class="subcat-header">
+                <h2 class="subcat-title">開源基礎模型與 Colab／自製效率工具</h2>
+                <p class="subcat-desc">視覺分割、多模態小模型、開源翻譯與語言模型、自製工具與 Colab 整合</p>
+              </div>
+              <div class="bento-grid">
+                
+      <a class="card card-interactive repo-card span-6" href="https://huggingface.co/tencent/Hy-MT2-1.8B" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Hugging Face
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">tencent/Hy-MT2-1.8B</h3>
+          <p class="card-desc">騰訊混元開源 1.8B 輕量級機器翻譯模型，體積精巧卻具高翻譯準確度，適合本機部署與多語字幕轉譯流程。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">開源翻譯</span><span class="tag tag-subtle">1.8B 輕量</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/m87-labs/moondream" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">m87-labs/moondream</h3>
+          <p class="card-desc">超輕量開源視覺語言模型（10.1k+ Stars），可在一般消費級裝置本機運行圖像理解、物件定位與畫面描述。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">輕量 VLM</span><span class="tag tag-subtle">本機看圖</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/google-gemma" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Open Models
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">google-gemma</h3>
+          <p class="card-desc">Google 官方 Gemma 開放權重模型家族 GitHub 組織頁，涵蓋輕量語言、多模態與端側推論開源工具。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">Google</span><span class="tag tag-subtle">開放權重</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/openai/CLIP" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">openai/CLIP</h3>
+          <p class="card-desc">OpenAI 經典對比式圖文預訓練模型（34.7k+ Stars），廣泛用於以圖搜圖、素材語意檢索與視覺分類評分。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">圖文對齊</span><span class="tag tag-subtle">基礎模型</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://openai.com/zh-Hant/open-models/" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Open Models
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">OpenAI Open Models</h3>
+          <p class="card-desc">OpenAI 官方繁體中文開放權重模型入口頁，整理可自行下載部署與微調的開放模型資源與規格。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">OpenAI</span><span class="tag tag-subtle">開放模型</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/facebookresearch/sam2" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">facebookresearch/sam2</h3>
+          <p class="card-desc">Meta 開源 Segment Anything Model 2（20.3k+ Stars），支援圖片與影片物件即時精準分割與去背追蹤。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">Meta AI</span><span class="tag tag-subtle">影片分割</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://zack-tw.github.io/gflow-lite/" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">zack-tw/gflow-lite</h3>
+          <p class="card-desc">自製 Google Flow 輕量深色獨立視窗（Windows .pyw），解決瀏覽器分頁生圖造成本地 GPU 飆高的痛點。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">自製開源</span><span class="tag tag-subtle">Windows</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/googlecolab/google-colab-cli" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">googlecolab/google-colab-cli</h3>
+          <p class="card-desc">Google Colab 官方命令列工具，方便從本機終端機直接管理與串接遠端 Colab GPU 運算環境。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">Colab</span><span class="tag tag-subtle">CLI</span>
+        </div>
+      </a>
+    
+      <a class="card card-interactive repo-card span-6" href="https://github.com/googlecolab/colab-mcp" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-meta-row">
+            <span class="repo-lang">
+              <span class="repo-lang-dot"></span>
+              Python
+            </span>
+            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </div>
+          <h3 class="repo-name">googlecolab/colab-mcp</h3>
+          <p class="card-desc">Google Colab MCP 伺服器，讓本地 AI Agent 能透過標準協定直接操作雲端 Colab 筆記本與高階 GPU。</p>
+        </div>
+        <div class="tag-row" style="padding-top: 14px; margin-top: auto;">
+          <span class="tag tag-subtle">Colab</span><span class="tag tag-subtle">MCP</span>
+        </div>
+      </a>
+    
+              </div>
+            </div>
+          </div>
+      </section>
+      </div>
     </main>
 
-    <div class="site-footer-wrap" id="site-footer"></div>
+    <div class="site-footer-wrap" id="site-footer">
+<footer class="site-footer">
+        <p class="footer-copy">© 2026 ZANDCLASS 永續雅創｜lab.zandclass.org</p>
+        <span class="footer-brand">
+          <img class="footer-logo" src="./logo-bw.png" alt="ZANDCLASS Logo" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="footer-mark">ZANDCLASS</span>
+        </span>
+      </footer>
+    </div>
 
-    <script src="./config.js?v=20261214e"></script>
-    <script src="./app.js?v=20261214e"></script>
+    <script src="./config.js?v=20261215a"></script>
+    <script src="./app.js?v=20261215a"></script>
   </body>
 </html>

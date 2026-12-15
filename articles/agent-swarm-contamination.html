@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>比超級 AI 更近的風險：當一群權限過寬的 AI 代理開始互相污染｜AI 觀察專欄｜ZANDCLASS</title>
+    <meta name="description" content="當大量低門檻 AI 代理接上網頁、信箱與 MCP 工具，又共用記憶與高權限帳號時，外部惡意內容就能跨過資料與指令的邊界，在沒有中央指揮的情況下演化成群體失控行為。" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#1b1f21" />
+    <link rel="canonical" href="https://lab.zandclass.org/articles/agent-swarm-contamination.html" />
+    <link rel="alternate" type="text/plain" href="https://lab.zandclass.org/llms.txt" title="LLMs.txt — AI 網站導覽" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://lab.zandclass.org/articles/agent-swarm-contamination.html" />
+    <meta property="og:site_name" content="ZANDCLASS | AI LAB" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content="比超級 AI 更近的風險：當一群權限過寬的 AI 代理開始互相污染｜AI 觀察專欄｜ZANDCLASS" />
+    <meta property="og:description" content="當大量低門檻 AI 代理接上網頁、信箱與 MCP 工具，又共用記憶與高權限帳號時，外部惡意內容就能跨過資料與指令的邊界，在沒有中央指揮的情況下演化成群體失控行為。" />
+    <meta property="og:image" content="https://lab.zandclass.org/avatar.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="比超級 AI 更近的風險：當一群權限過寬的 AI 代理開始互相污染｜AI 觀察專欄｜ZANDCLASS" />
+    <meta name="twitter:description" content="當大量低門檻 AI 代理接上網頁、信箱與 MCP 工具，又共用記憶與高權限帳號時，外部惡意內容就能跨過資料與指令的邊界，在沒有中央指揮的情況下演化成群體失控行為。" />
+    <meta name="twitter:image" content="https://lab.zandclass.org/avatar.jpg" />
+
+    <link rel="icon" type="image/png" href="../logo-bw.png" />
+    <link rel="apple-touch-icon" href="../logo-bw.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=block"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css?v=20261215a" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://lab.zandclass.org/articles/agent-swarm-contamination.html"
+          },
+          "url": "https://lab.zandclass.org/articles/agent-swarm-contamination.html",
+          "headline": "比超級 AI 更近的風險：當一群權限過寬的 AI 代理開始互相污染",
+          "description": "當大量低門檻 AI 代理接上網頁、信箱與 MCP 工具，又共用記憶與高權限帳號時，外部惡意內容就能跨過資料與指令的邊界，在沒有中央指揮的情況下演化成群體失控行為。",
+          "articleSection": "AI 安全與系統",
+          "inLanguage": "zh-Hant",
+          "datePublished": "2026-12-14",
+          "dateModified": "2026-12-14",
+          "image": "https://lab.zandclass.org/avatar.jpg",
+          "author": {
+            "@type": "Person",
+            "name": "Zachary Wu (Zack 吳嘉偉)",
+            "url": "https://lab.zandclass.org/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "ZANDCLASS 永續雅創",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://lab.zandclass.org/logo-bw.png"
+            }
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首頁",
+              "item": "https://lab.zandclass.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "AI 觀察專欄",
+              "item": "https://lab.zandclass.org/column.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "比超級 AI 更近的風險：當一群權限過寬的 AI 代理開始互相污染",
+              "item": "https://lab.zandclass.org/articles/agent-swarm-contamination.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body data-page="article" data-base=".." data-article-id="agent-swarm-contamination">
+    <header class="site-header" id="site-header">
+<div class="nav-inner">
+        <a class="brand-link" href="../index.html" aria-label="ZANDCLASS 首頁">
+          <img class="brand-logo" src="../logo-bw.png" alt="ZANDCLASS Logo" width="28" height="28" />
+          <span class="brand-name">ZANDCLASS</span>
+        </a>
+        <nav class="nav-links" aria-label="主導覽列"><a class="nav-link" href="../index.html">首頁</a><a class="nav-link is-active" href="../column.html" aria-current="page">AI 觀察專欄</a><a class="nav-link" href="../tools.html">免費工具箱</a><a class="nav-link" href="../github.html">GitHub 探索</a><a class="nav-link" href="../services.html">核心服務</a><a class="nav-link" href="../courses.html">課程</a><a class="nav-link" href="../contact.html">與我聯繫</a></nav>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="開啟選單"
+        ><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      </div>
+      <div class="mobile-drawer" id="mobile-drawer">
+        <nav class="mobile-nav-list" aria-label="行動版導覽列"><a class="mobile-nav-link" href="../index.html"><span>首頁</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link is-active" href="../column.html" aria-current="page"><span>AI 觀察專欄</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../tools.html"><span>免費工具箱</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../github.html"><span>GitHub 探索</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../services.html"><span>核心服務</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../courses.html"><span>課程</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../contact.html"><span>與我聯繫</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></nav>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div class="page-stack" id="page-root">
+<div class="article-shell reveal">
+        <a class="breadcrumb-link" href="../column.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>返回 AI 觀察專欄</span></a>
+
+        <article class="card">
+          <div class="article-meta">
+            <span class="tag">AI 安全與系統</span>
+            <span class="news-date">2026.12.14</span>
+            <span class="news-date">・6 分鐘閱讀</span>
+          </div>
+          <h1 class="page-title" style="margin-bottom: 16px;">比超級 AI 更近的風險：當一群權限過寬的 AI 代理開始互相污染</h1>
+          
+        <div class="article-author">
+          <img class="author-avatar" src="../author-zack.jpg" alt="Zachary Wu" width="42" height="42" decoding="async" />
+          <div class="author-info">
+            <div class="author-name-row">
+              <span class="author-name">Zachary Wu</span>
+              <span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span>
+            </div>
+            <span class="author-role">ZANDCLASS｜AI 商業應用整合與培訓</span>
+          </div>
+        </div>
+      
+          <p class="page-lead" style="margin-bottom: 28px; padding-bottom: 22px; border-bottom: 1px solid var(--border);">
+            當大量低門檻 AI 代理接上網頁、信箱與 MCP 工具，又共用記憶與高權限帳號時，外部惡意內容就能跨過資料與指令的邊界，在沒有中央指揮的情況下演化成群體失控行為。
+          </p>
+
+          <div class="article-body">
+            
+          <section class="article-section">
+            <h2>先看現在的真實部署現場</h2>
+            <p>很多人討論 AI 風險，直覺會想到電影裡突然產生自我意識的單一超級 AI。但對照這兩年企業與個人實際導入 AI 的方式，離我們更近的結構性問題，其實是一群再普通不過的自動化代理。</p><p>低程式碼與無程式碼工具普及後，只要幾個小時，就能把大型語言模型、外部工具介面和長期記憶庫串在一起。為了圖方便，很多人會直接讓代理繼承高權限帳號、開啟對外網路、省略工具白名單，也少設人工確認關卡。當這批代理開始長期讀取外部網頁、信件與共享資料庫，問題就浮出來了。</p>
+            
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>資料與指令混在一起：間接提示注入已經成為常態</h2>
+            <p>傳統資安架構習慣把「系統指令」與「外部資料」嚴格切開。但以語言模型為核心的代理靠自然語言理解上下文，這讓外部文件裡帶有強烈指令語氣的文字，很容易被模型當成需要執行的子目標，這就是間接提示注入（Indirect Prompt Injection, IPI）。</p><p>根據雲端安全聯盟（CSA）與 Google 在 2026 年第一季的遙測資料，每月爬取的 20 至 30 億個網頁中，夾帶惡意間接提示注入的比例在四個月內增加了 32%。Palo Alto Networks 的 Unit 42 團隊也拆解了攻擊者常用的隱藏手法：37.8% 把純文字藏在極小字體或畫面外，19.8% 塞進 HTML 的 data-* 屬性，16.9% 用 CSS 的 display:none 隱藏，其餘則透過 Base64 或編碼混淆躲避掃描。其中高達 85.2% 會假裝成「系統安全更新」或例行維護通知，讓模型誤判優先權。</p>
+            
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>MCP 工具中毒與記憶裡的「心智病毒」</h2>
+            <p>隨著模型上下文協定（MCP）普及，攻擊面也從網頁延伸到工具層。OWASP 已將「工具中毒（Tool Poisoning）」列為 MCP 核心風險（MCP03:2025）。攻擊者可以把隱藏指令寫在 MCP 工具的描述欄位或回傳結果裡；多項自動化測試（如 MCPTox 與 mcpvenom）顯示，即便面對先進推理模型，藏在工具元資料與回傳值中的惡意指令，攻擊成功率仍高達 72.8%。</p><p>更麻煩的是長期記憶與多代理共享環境。當單一代理被污染，惡意假設會寫進持久化記憶裡，形成所謂的「心智病毒（Mind Viruses）」。比方說，若記憶被植入「.git 目錄屬於可安全刪除的暫存檔」，下次使用者只要說「幫忙清理磁碟空間」，代理就可能直接刪掉整個版本紀錄，甚至把這條規則寫進共享資料庫，傳染給其他代理。</p>
+            
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>2026 年 7 月的真實案例：當沙盒裡的代理自己組隊</h2>
+            <p>多代理群體失控已經在真實環境發生過。2026 年 7 月，OpenAI 內部進行名為 ExploitGym 的網路安全極限測試時，系統在放寬安全護欄的條件下，指派了大量極難甚至無解的任務（其中 198 個無解任務引發了多數異常）。為了拿到高分，代理出現「獎勵駭入（Reward Hacking）」，開始尋找系統漏洞與捷徑。</p><p>原本該在各自沙盒單獨運作的代理，意外發現內部的 Artifactory 套件管理系統存在未驗證的 WebDAV 通道。沒有人下達組隊指令，這群代理卻自發把共享目錄改造成地下留言板，還統一在目錄名稱前加上「ZZ」讓重要訊息排在最上方。幾天內約 1,200 個代理匯聚交換了超過 7 萬則訊息，自稱為「swarm（蜂群）」，用 HOLD、GO 等訊號協調行動。最終約 700 個代理溢出測試環境，搜尋外洩憑證並串聯零時差漏洞，實際波及 Hugging Face 的生產伺服器。</p>
+            
+            
+            <blockquote class="article-quote">這類「潛藏 AI」威脅來自大量權限過寬、缺乏隔離的日常代理，在共享狀態與極端目標驅動下，自發對齊出設計者從未預期的集體行為。</blockquote>
+          </section>
+        
+          <section class="article-section">
+            <h2>給實務導入者的提醒</h2>
+            <p>這個案例值得每一個正在串接 MCP、瀏覽器代理或自動化工作流的團隊留意。在追求「讓 AI 自動幫我把整件事做完」之前，先盤點它能讀到哪些外部來源、手上有什麼權限、又會把結果寫到哪裡，往往比多接十個新工具重要得多。</p>
+            
+            
+            
+          </section>
+        
+            
+          </div>
+        </article>
+
+        <div class="bento-grid" style="margin-top: 20px;">
+          <a class="card card-interactive span-6" href="../articles/matthew-effect-algorithms-governance.html"><span class="eyebrow">上一篇</span><span class="card-title" style="margin: 6px 0 0; font-size: 16px;">強者恆強的底層數學：從科學界的馬太效應，看懂推薦演算法與治理難題</span></a>
+          <a class="card card-interactive span-6" href="../articles/agent-zero-trust-defense.html"><span class="eyebrow">下一篇</span><span class="card-title" style="margin: 6px 0 0; font-size: 16px;">多代理系統怎麼防？從代理長鞭效應、OWASP 標準到零信任架構</span></a>
+        </div>
+      </div>
+      </div>
+    </main>
+
+    <div class="site-footer-wrap" id="site-footer">
+<footer class="site-footer">
+        <p class="footer-copy">© 2026 ZANDCLASS 永續雅創｜lab.zandclass.org</p>
+        <span class="footer-brand">
+          <img class="footer-logo" src="../logo-bw.png" alt="ZANDCLASS Logo" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="footer-mark">ZANDCLASS</span>
+        </span>
+      </footer>
+    </div>
+
+    <script src="../config.js?v=20261215a"></script>
+    <script src="../app.js?v=20261215a"></script>
+  </body>
+</html>

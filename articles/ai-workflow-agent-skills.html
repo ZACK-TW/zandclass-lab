@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>將你的專業教給 AI：用 Agent Skills 把工作經驗變成可重複使用的標準方法｜AI 觀察專欄｜ZANDCLASS</title>
+    <meta name="description" content="會操作修圖軟體不等於懂商業修圖，真正拉開產出差距的是判斷標準與驗收界線。拆解 Agent Skills 的檔案架構、漸進式揭露機制、零程式起手式，以及正常與例外並行的測試方法。" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#1b1f21" />
+    <link rel="canonical" href="https://lab.zandclass.org/articles/ai-workflow-agent-skills.html" />
+    <link rel="alternate" type="text/plain" href="https://lab.zandclass.org/llms.txt" title="LLMs.txt — AI 網站導覽" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://lab.zandclass.org/articles/ai-workflow-agent-skills.html" />
+    <meta property="og:site_name" content="ZANDCLASS | AI LAB" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content="將你的專業教給 AI：用 Agent Skills 把工作經驗變成可重複使用的標準方法｜AI 觀察專欄｜ZANDCLASS" />
+    <meta property="og:description" content="會操作修圖軟體不等於懂商業修圖，真正拉開產出差距的是判斷標準與驗收界線。拆解 Agent Skills 的檔案架構、漸進式揭露機制、零程式起手式，以及正常與例外並行的測試方法。" />
+    <meta property="og:image" content="https://lab.zandclass.org/avatar.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="將你的專業教給 AI：用 Agent Skills 把工作經驗變成可重複使用的標準方法｜AI 觀察專欄｜ZANDCLASS" />
+    <meta name="twitter:description" content="會操作修圖軟體不等於懂商業修圖，真正拉開產出差距的是判斷標準與驗收界線。拆解 Agent Skills 的檔案架構、漸進式揭露機制、零程式起手式，以及正常與例外並行的測試方法。" />
+    <meta name="twitter:image" content="https://lab.zandclass.org/avatar.jpg" />
+
+    <link rel="icon" type="image/png" href="../logo-bw.png" />
+    <link rel="apple-touch-icon" href="../logo-bw.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=block"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css?v=20261215a" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://lab.zandclass.org/articles/ai-workflow-agent-skills.html"
+          },
+          "url": "https://lab.zandclass.org/articles/ai-workflow-agent-skills.html",
+          "headline": "將你的專業教給 AI：用 Agent Skills 把工作經驗變成可重複使用的標準方法",
+          "description": "會操作修圖軟體不等於懂商業修圖，真正拉開產出差距的是判斷標準與驗收界線。拆解 Agent Skills 的檔案架構、漸進式揭露機制、零程式起手式，以及正常與例外並行的測試方法。",
+          "articleSection": "AI 工作流實戰",
+          "inLanguage": "zh-Hant",
+          "datePublished": "2026-12-14",
+          "dateModified": "2026-12-14",
+          "image": "https://lab.zandclass.org/avatar.jpg",
+          "author": {
+            "@type": "Person",
+            "name": "Zachary Wu (Zack 吳嘉偉)",
+            "url": "https://lab.zandclass.org/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "ZANDCLASS 永續雅創",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://lab.zandclass.org/logo-bw.png"
+            }
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首頁",
+              "item": "https://lab.zandclass.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "AI 觀察專欄",
+              "item": "https://lab.zandclass.org/column.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "將你的專業教給 AI：用 Agent Skills 把工作經驗變成可重複使用的標準方法",
+              "item": "https://lab.zandclass.org/articles/ai-workflow-agent-skills.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body data-page="article" data-base=".." data-article-id="ai-workflow-agent-skills">
+    <header class="site-header" id="site-header">
+<div class="nav-inner">
+        <a class="brand-link" href="../index.html" aria-label="ZANDCLASS 首頁">
+          <img class="brand-logo" src="../logo-bw.png" alt="ZANDCLASS Logo" width="28" height="28" />
+          <span class="brand-name">ZANDCLASS</span>
+        </a>
+        <nav class="nav-links" aria-label="主導覽列"><a class="nav-link" href="../index.html">首頁</a><a class="nav-link is-active" href="../column.html" aria-current="page">AI 觀察專欄</a><a class="nav-link" href="../tools.html">免費工具箱</a><a class="nav-link" href="../github.html">GitHub 探索</a><a class="nav-link" href="../services.html">核心服務</a><a class="nav-link" href="../courses.html">課程</a><a class="nav-link" href="../contact.html">與我聯繫</a></nav>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="開啟選單"
+        ><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      </div>
+      <div class="mobile-drawer" id="mobile-drawer">
+        <nav class="mobile-nav-list" aria-label="行動版導覽列"><a class="mobile-nav-link" href="../index.html"><span>首頁</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link is-active" href="../column.html" aria-current="page"><span>AI 觀察專欄</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../tools.html"><span>免費工具箱</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../github.html"><span>GitHub 探索</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../services.html"><span>核心服務</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../courses.html"><span>課程</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../contact.html"><span>與我聯繫</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></nav>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div class="page-stack" id="page-root">
+<div class="article-shell reveal">
+        <a class="breadcrumb-link" href="../column.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>返回 AI 觀察專欄</span></a>
+
+        <article class="card">
+          <div class="article-meta">
+            <span class="tag">AI 工作流實戰</span>
+            <span class="news-date">2026.12.14</span>
+            <span class="news-date">・7 分鐘閱讀</span>
+          </div>
+          <h1 class="page-title" style="margin-bottom: 16px;">將你的專業教給 AI：用 Agent Skills 把工作經驗變成可重複使用的標準方法</h1>
+          
+        <div class="article-author">
+          <img class="author-avatar" src="../author-zack.jpg" alt="Zachary Wu" width="42" height="42" decoding="async" />
+          <div class="author-info">
+            <div class="author-name-row">
+              <span class="author-name">Zachary Wu</span>
+              <span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span>
+            </div>
+            <span class="author-role">ZANDCLASS｜AI 商業應用整合與培訓</span>
+          </div>
+        </div>
+      
+          <p class="page-lead" style="margin-bottom: 28px; padding-bottom: 22px; border-bottom: 1px solid var(--border);">
+            會操作修圖軟體不等於懂商業修圖，真正拉開產出差距的是判斷標準與驗收界線。拆解 Agent Skills 的檔案架構、漸進式揭露機制、零程式起手式，以及正常與例外並行的測試方法。
+          </p>
+
+          <div class="article-body">
+            
+          <section class="article-section">
+            <h2>會操作軟體，就會專業修圖嗎？</h2>
+            <p>AI 學會呼叫工具後，確實能幫你裁切、去背與輸出，但成品常還是差一口氣。Agent Skills（代理技能）保存的就是你的工作方法、判斷標準與品質界線——它是一份可重複使用的工作手冊加資源包，不會重新訓練模型，也不會自動授予工具權限。</p>
+            
+            <div class="article-cards cols-2">
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">TOOL CAPABILITY</span>
+                  <strong class="article-mini-title">工具能力</strong>
+                  <p class="article-mini-desc">AI 能操作軟體完成裁切、去背、調色與批次輸出。</p>
+                </div>
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">DOMAIN EXPERTISE</span>
+                  <strong class="article-mini-title">專業能力（Skill 所保存的）</strong>
+                  <p class="article-mini-desc">知道何時該修、修到什麼程度、如何保留真實膚色與產品細節，以及什麼才算合格。</p>
+                </div>
+              
+            </div>
+          
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <caption>實務中常混淆的五個概念一次分清</caption>
+                <thead>
+                  <tr>
+                    <th>名詞</th><th>核心用途</th><th>白話比喻（帶新同事）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td class="is-lead">Prompt（提示詞）</td><td>交代這一次的具體任務</td><td>今天早上交代他的待辦事項</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">Rules（規則）</td><td>持續適用的共同要求</td><td>整間公司共同遵守的準則</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">Memory（記憶）</td><td>保留過往互動的相關資訊</td><td>他記得你上次提過的偏好</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">Agent Skills（代理技能）</td><td>保存特定專項的操作方法與資源包</td><td>某項業務專屬的 SOP 工作手冊</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">Workflow（工作流程）</td><td>描述完成任務的先後步驟</td><td>寫在手冊裡的標準執行流程</td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+          
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>從最終成果回推，把模糊品味寫成明確規則</h2>
+            <p>設計 Skill 最穩的做法，是先釘死最終要交付什麼，再往回盤點素材、步驟與驗收項目。最容易失準的地方，是把人類彼此默契的形容詞直接丟給 AI。</p>
+            
+            <div class="article-cards cols-2">
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">AVOID｜模糊要求</span>
+                  <strong class="article-mini-title">照片要好看、有質感、符合品牌</strong>
+                  <p class="article-mini-desc">每個人理解都不同，AI 只能靠猜，產出品質容易飄忽不定。</p>
+                </div>
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">BETTER｜明確可驗收規則</span>
+                  <strong class="article-mini-title">保留原色、不裁主體、輸出 1080 × 1350</strong>
+                  <p class="article-mini-desc">加上「無法符合時標記待確認」，AI 就有明確依據可以執行與自檢。</p>
+                </div>
+              
+            </div>
+          
+            <ul class="article-bullets">
+              
+                <li>
+                  <strong class="article-bullet-term">一份完整 Skill 的五要素：</strong>
+                  <span>① 名稱與用途描述（讓 AI 知道何時適用）→ ② 輸入與輸出規格 → ③ 執行流程 → ④ 判斷與例外處理 → ⑤ 驗收清單。</span>
+                </li>
+              
+            </ul>
+          
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <caption>案例示範：從「100 張社群商品照」往回拆解</caption>
+                <thead>
+                  <tr>
+                    <th>思考問題</th><th>修圖案例拆解</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td class="is-lead">最終成果是什麼？</td><td>100 張可直接發布的社群商品照片</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">需要哪些素材？</td><td>原始照片、品牌視覺規範、品牌標誌（Logo）</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">要走哪些步驟？</td><td>原圖檢查 → 構圖裁切 → 色調調整 → 規格輸出</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">交件前如何驗收？</td><td>像素尺寸、色調一致性、主體完整不裁切、檔名規則</td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+          
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>SKILL.md 架構、漸進式揭露與零程式起手式</h2>
+            <p>實作上以固定檔名 `SKILL.md` 作為主文件，搭配可選的參考資料夾。AI 會透過「漸進式揭露（Progressive Disclosure）」先看各技能的 `name` 與 `description`，確認符合當前任務才載入全文，不會每次對話都塞爆上下文；你也可以直接點名指定技能。</p>
+            
+            <div class="article-cards cols-2">
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">GLOBAL / USER</span>
+                  <strong class="article-mini-title">全域技能（個人跨專案共用）</strong>
+                  <p class="article-mini-desc">適合個人寫作語氣、簡報架構或通用報告規範，帶到任何專案都能用。</p>
+                </div>
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">WORKSPACE / PROJECT</span>
+                  <strong class="article-mini-title">專案技能（單一客戶／專案專屬）</strong>
+                  <p class="article-mini-desc">適合特定客戶的品牌規範與特殊格式，避免把甲公司的規則誤套到乙公司。</p>
+                </div>
+              
+            </div>
+          
+          <div class="article-callout">
+            <span class="article-callout-label">零程式起手式｜讓 AI 訪談你建立第一份 Skill</span>
+            <strong class="article-callout-title">標準目錄結構與一句話建立指令</strong>
+            
+            <pre class="article-callout-code"><code>meeting-notes/
+├── SKILL.md        # 核心說明（檔頭 name + description、流程、例外、驗收）
+├── references/     # 選用：品牌規範或參考文件
+├── assets/         # 選用：範本與固定素材
+└── scripts/        # 選用：可重複執行的腳本
+
+【直接貼給 AI 的起手指令】
+「請訪問我，了解我每週整理會議紀錄的方法。釐清輸入、輸出、步驟、例外與驗收標準，再建立 meeting-notes/SKILL.md。先不要執行外部操作，完成後讓我審閱。」</code></pre>
+          </div>
+        
+            <p>Skills 也不一定需要連接外部軟體。像文章編輯技能（定義語氣、禁用句型與查核方式）或課程設計技能（定義受眾與練習題標準），純文字任務就能直接大幅提升穩定度。</p>
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>正常與例外並行測試，並守住安全與現實邊界</h2>
+            <p>第一版手冊很少一次到位。先用三份狀況不同的樣本實測、對照規範抓出誤判、補齊例外規則再重測，確認沒有破壞既有合格成果。驗收時務必同時測試「正常」與「故意不完整」的情境。</p>
+            
+            <ul class="article-bullets">
+              
+                <li>
+                  <strong class="article-bullet-term">第三方 Skills 先審再裝：</strong>
+                  <span>下載開源或外部技能前，務必打開檢查來源、SKILL.md 指示、附帶腳本與權限，先拿非敏感資料測試，避免藏有惡意指令或對外傳檔。</span>
+                </li>
+              
+                <li>
+                  <strong class="article-bullet-term">四項現實限制要心裡有數：</strong>
+                  <span>① 無法保證每次產出 100% 一致，仍須保留人工審核；② 過多過長會佔用 Context Window 甚至被截斷；③ 缺少工具或授權仍跑不動；④ 跨平台的目錄與腳本未必能直接無痛移植。</span>
+                </li>
+              
+            </ul>
+          
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <caption>會議紀錄 Skill 驗收測試表</caption>
+                <thead>
+                  <tr>
+                    <th>測試情境</th><th>合格的應有結果</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td class="is-lead">正常會議紀錄</td><td>完整列出摘要、決議、待辦事項與負責人</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">缺少負責人</td><td>主動標記「待確認」，不自行猜測指派</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">沒有會議內容</td><td>要求補齊資料，不憑空虛構紀錄</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">無關的任務</td><td>不應誤觸套用會議紀錄技能</td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+          
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>從一件每週重複的事開始，建立自己的技能庫</h2>
+            <p>跑通第一份技能後，就可以把每週反覆出現的工作逐一沉澱下來，建立屬於自己或團隊的技能書架。</p>
+            
+            <div class="article-cards cols-2">
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">PERSONAL</span>
+                  <strong class="article-mini-title">個人技能庫</strong>
+                  <p class="article-mini-desc">寫作、簡報、商業攝影、影音製作、客戶溝通。</p>
+                </div>
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">ENTERPRISE</span>
+                  <strong class="article-mini-title">企業技能庫</strong>
+                  <p class="article-mini-desc">共用 SOP、報價邏輯、品質驗收規範、資料處理與交付流程。</p>
+                </div>
+              
+            </div>
+          
+            <p>長期維護只有兩條鐵律：隨業務調整定期更新版本，以及永遠不要把密碼、API 金鑰或敏感客戶資料寫進任何 Skill 檔案裡。</p>
+            <blockquote class="article-quote">工具決定 AI 能做什麼，Skill 決定 AI 能不能做到你的專業標準。挑一件每週都在重複的工作，先把成果、判斷規則與驗收條件寫下來，你就踏出了建立個人 AI 技能庫的第一步。</blockquote>
+          </section>
+        
+            
+          </div>
+        </article>
+
+        <div class="bento-grid" style="margin-top: 20px;">
+          <a class="card card-interactive span-6" href="../articles/ai-workflow-tool-integration.html"><span class="eyebrow">上一篇</span><span class="card-title" style="margin: 6px 0 0; font-size: 16px;">讓 AI 學會操作工具：一次看懂 Plugins、CLI、API、MCP 與 GUI 的選擇與安全邊界</span></a>
+          <a class="card card-interactive span-6" href="../articles/social-algorithm-signals.html"><span class="eyebrow">下一篇</span><span class="card-title" style="margin: 6px 0 0; font-size: 16px;">別再只看按讚數：拆解 FB、IG、Threads 與 LinkedIn 演算法真正在算什麼</span></a>
+        </div>
+      </div>
+      </div>
+    </main>
+
+    <div class="site-footer-wrap" id="site-footer">
+<footer class="site-footer">
+        <p class="footer-copy">© 2026 ZANDCLASS 永續雅創｜lab.zandclass.org</p>
+        <span class="footer-brand">
+          <img class="footer-logo" src="../logo-bw.png" alt="ZANDCLASS Logo" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="footer-mark">ZANDCLASS</span>
+        </span>
+      </footer>
+    </div>
+
+    <script src="../config.js?v=20261215a"></script>
+    <script src="../app.js?v=20261215a"></script>
+  </body>
+</html>

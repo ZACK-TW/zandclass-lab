@@ -3,17 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>專欄文章｜AI 觀察專欄｜ZANDCLASS</title>
-    <meta
-      name="description"
-      content="ZANDCLASS AI 觀察專欄文章 — 深入拆解 AI 實戰工作流、商業影音落地與一人工作室效率觀察。"
-    />
-    <meta name="theme-color" content="#202426" />
+    <title>同樣是 AI，為什麼需要三種工作模式？一次分清 Chat、Work 與 Codex｜AI 觀察專欄｜ZANDCLASS</title>
+    <meta name="description" content="多數人用 AI 容易卡關，常是因為拿對話視窗硬跑系統開發，或拿開發代理做一次性的文書整理。先從「要交付什麼」出發，拆解 Chat、Work 與 Codex 的定位差異、實務案例與一人公司的分工結構。" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#1b1f21" />
+    <link rel="canonical" href="https://lab.zandclass.org/articles/ai-workflow-chat-work-codex.html" />
+    <link rel="alternate" type="text/plain" href="https://lab.zandclass.org/llms.txt" title="LLMs.txt — AI 網站導覽" />
 
+    <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="ZANDCLASS" />
-    <meta property="og:title" content="AI 觀察專欄｜ZANDCLASS" />
+    <meta property="og:url" content="https://lab.zandclass.org/articles/ai-workflow-chat-work-codex.html" />
+    <meta property="og:site_name" content="ZANDCLASS | AI LAB" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content="同樣是 AI，為什麼需要三種工作模式？一次分清 Chat、Work 與 Codex｜AI 觀察專欄｜ZANDCLASS" />
+    <meta property="og:description" content="多數人用 AI 容易卡關，常是因為拿對話視窗硬跑系統開發，或拿開發代理做一次性的文書整理。先從「要交付什麼」出發，拆解 Chat、Work 與 Codex 的定位差異、實務案例與一人公司的分工結構。" />
     <meta property="og:image" content="https://lab.zandclass.org/avatar.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="同樣是 AI，為什麼需要三種工作模式？一次分清 Chat、Work 與 Codex｜AI 觀察專欄｜ZANDCLASS" />
+    <meta name="twitter:description" content="多數人用 AI 容易卡關，常是因為拿對話視窗硬跑系統開發，或拿開發代理做一次性的文書整理。先從「要交付什麼」出發，拆解 Chat、Work 與 Codex 的定位差異、實務案例與一人公司的分工結構。" />
+    <meta name="twitter:image" content="https://lab.zandclass.org/avatar.jpg" />
 
     <link rel="icon" type="image/png" href="./logo-bw.png" />
     <link rel="apple-touch-icon" href="./logo-bw.png" />
@@ -24,18 +32,243 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=block"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261214e" />
+    <link rel="stylesheet" href="./styles.css?v=20261215a" />
   </head>
   <body data-page="article">
-    <header class="site-header" id="site-header"></header>
+    <header class="site-header" id="site-header">
+<div class="nav-inner">
+        <a class="brand-link" href="./index.html" aria-label="ZANDCLASS 首頁">
+          <img class="brand-logo" src="./logo-bw.png" alt="ZANDCLASS Logo" width="28" height="28" />
+          <span class="brand-name">ZANDCLASS</span>
+        </a>
+        <nav class="nav-links" aria-label="主導覽列"><a class="nav-link" href="./index.html">首頁</a><a class="nav-link is-active" href="./column.html" aria-current="page">AI 觀察專欄</a><a class="nav-link" href="./tools.html">免費工具箱</a><a class="nav-link" href="./github.html">GitHub 探索</a><a class="nav-link" href="./services.html">核心服務</a><a class="nav-link" href="./courses.html">課程</a><a class="nav-link" href="./contact.html">與我聯繫</a></nav>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="開啟選單"
+        ><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      </div>
+      <div class="mobile-drawer" id="mobile-drawer">
+        <nav class="mobile-nav-list" aria-label="行動版導覽列"><a class="mobile-nav-link" href="./index.html"><span>首頁</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link is-active" href="./column.html" aria-current="page"><span>AI 觀察專欄</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="./tools.html"><span>免費工具箱</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="./github.html"><span>GitHub 探索</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="./services.html"><span>核心服務</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="./courses.html"><span>課程</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="./contact.html"><span>與我聯繫</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></nav>
+      </div>
+    </header>
 
     <main class="page-shell">
-      <div class="page-stack" id="page-root"></div>
+      <div class="page-stack" id="page-root">
+<div class="article-shell reveal">
+        <a class="breadcrumb-link" href="./column.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>返回 AI 觀察專欄</span></a>
+
+        <article class="card">
+          <div class="article-meta">
+            <span class="tag">AI 工作流實戰</span>
+            <span class="news-date">2026.12.14</span>
+            <span class="news-date">・6 分鐘閱讀</span>
+          </div>
+          <h1 class="page-title" style="margin-bottom: 16px;">同樣是 AI，為什麼需要三種工作模式？一次分清 Chat、Work 與 Codex</h1>
+          
+        <div class="article-author">
+          <img class="author-avatar" src="./author-zack.jpg" alt="Zachary Wu" width="42" height="42" decoding="async" />
+          <div class="author-info">
+            <div class="author-name-row">
+              <span class="author-name">Zachary Wu</span>
+              <span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span>
+            </div>
+            <span class="author-role">ZANDCLASS｜AI 商業應用整合與培訓</span>
+          </div>
+        </div>
+      
+          <p class="page-lead" style="margin-bottom: 28px; padding-bottom: 22px; border-bottom: 1px solid var(--border);">
+            多數人用 AI 容易卡關，常是因為拿對話視窗硬跑系統開發，或拿開發代理做一次性的文書整理。先從「要交付什麼」出發，拆解 Chat、Work 與 Codex 的定位差異、實務案例與一人公司的分工結構。
+          </p>
+
+          <div class="article-body">
+            
+          <section class="article-section">
+            <h2>先看你要交付什麼，再決定開哪個模式</h2>
+            <p>底層 AI 模型同樣具備理解、推理、規劃與寫程式的能力，之所以拆成 Chat、Work 與 Codex 三種模式，關鍵在於「這次要交付什麼成果」以及「各自所處的工作環境」。</p>
+            
+            <div class="article-cards cols-3">
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">01 / CHAT</span>
+                  <strong class="article-mini-title">思考與創作夥伴</strong>
+                  <p class="article-mini-desc">討論問題、推演想法、釐清需求與產生內容草稿。</p>
+                </div>
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">02 / WORK</span>
+                  <strong class="article-mini-title">通用工作代理</strong>
+                  <p class="article-mini-desc">接收明確工作目標，跨文件、瀏覽器與授權應用執行並交付成果。</p>
+                </div>
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">03 / CODEX</span>
+                  <strong class="article-mini-title">技術開發代理</strong>
+                  <p class="article-mini-desc">直接操作程式專案、終端機、測試與版本控制，實作並維護系統。</p>
+                </div>
+              
+            </div>
+          
+            <p>簡單記法：Work 面向的是文件、瀏覽器與日常應用程式；Codex 面向的是程式碼儲存庫、終端機與自動化測試流程。</p>
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>把工作做完，與把系統建好</h2>
+            <p>區分 Work 和 Codex 最直覺的方式，是看「程式」在這件任務裡扮演什麼角色。Work 把一件業務交給 AI 完成（例如更新教材並輸出新版簡報與講師手冊），程式只是過程中的輔助工具；Codex 則是把技術需求變成可持續運行的軟體（例如教材管理系統），程式與系統本身就是交付成果。</p>
+            
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <caption>Work 與 Codex 能力重疊與專長對照</caption>
+                <thead>
+                  <tr>
+                    <th>項目</th><th>WORK（通用工作代理）</th><th>CODEX（技術開發代理）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td class="is-lead">多步驟任務</td><td>支援</td><td>支援</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">文件與資料分析</td><td>主要優勢</td><td>可以處理</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">跨應用操作</td><td>主要優勢</td><td>依環境</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">程式編寫與執行</td><td>依環境</td><td>主要優勢</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">Git、測試、除錯</td><td>依工具</td><td>專用開發流程</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">長期程式維護</td><td>可協助</td><td>優先選擇</td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+          
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>三個真實現場對照：影片、營運與數據</h2>
+            <p>把同樣的需求放進兩種工作模式，交付物的差異非常明確。只要一件事的重複頻率夠高，就值得從「單次任務」升級成「專用工具」。</p>
+            
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <caption>同一個目標，在 Work 與 Codex 的不同做法</caption>
+                <thead>
+                  <tr>
+                    <th>應用情境</th><th>WORK（交付單次成果）</th><th>CODEX（建立長期工具）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td class="is-lead">內容與影音製作</td><td>讀取講稿、整理素材、規劃分鏡，使用現有授權工具完成影片與發布文案。</td><td>開發 WebGL2 動畫引擎、時間軸、文字動效、FFmpeg 輸出與批次渲染管線。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">處理客戶需求</td><td>讀取客戶來信、整理重點、查詢報價資料，製作報價單與回覆草稿。</td><td>開發客戶管理系統、需求表單、報價計算邏輯與自動通知功能。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">AI 新聞與數據</td><td>研究新聞、查證來源、整理趨勢與數據，交付一次性的分析報告。</td><td>建立 RSS / API 蒐集程式、資料庫、分類機制與互動儀表板。</td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+          
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>分清雲端與本機邊界，跑出一人公司的三段分工</h2>
+            <p>導入前，務必把「雲端」與「本機」的執行環境分開理解，兩者並不會自動共享所有檔案與執行狀態。</p>
+            
+            <div class="article-cards cols-2">
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">CLOUD</span>
+                  <strong class="article-mini-title">雲端遠端環境</strong>
+                  <p class="article-mini-desc">在遠端容器執行，能讀取的檔案、依賴套件與外部工具受該遠端環境限制。</p>
+                </div>
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">LOCAL</span>
+                  <strong class="article-mini-title">本機桌面／開發環境</strong>
+                  <p class="article-mini-desc">透過支援的桌面或開發工具，依授權存取本機檔案與軟體；GPU、App 與網路權限需依實際產品設定確認。</p>
+                </div>
+              
+            </div>
+          
+            <ul class="article-bullets">
+              
+                <li>
+                  <strong class="article-bullet-term">第一步｜Chat 定標準：</strong>
+                  <span>先想清楚目標、受眾與品質標準，避免方向沒定就急著執行。</span>
+                </li>
+              
+                <li>
+                  <strong class="article-bullet-term">第二步｜Codex 建工具：</strong>
+                  <span>把重複性高的工作做成專用小工具與穩定的操作介面。</span>
+                </li>
+              
+                <li>
+                  <strong class="article-bullet-term">第三步｜Work 跑日常：</strong>
+                  <span>呼叫已建好的工具處理日常業務，而人專注在決策、審核與最終品質把關。</span>
+                </li>
+              
+            </ul>
+          
+          <div class="article-callout">
+            <span class="article-callout-label">實務提醒</span>
+            
+            <p class="article-callout-text">工具之間需要透過適當的 API、CLI、Skills 與權限配置才能串接，不會自動互通。另外，各模式的功能、模型與額度會隨方案更新變動，切換 Work 不應視為取得額外 Codex 額度的替代方式。</p>
+            
+          </div>
+        
+            
+            <blockquote class="article-quote">先把任務想清楚，再挑對應的 AI 工作模式：Chat 幫你釐清想法，Work 幫你把工作做完，Codex 幫你把系統建好。</blockquote>
+          </section>
+        
+            
+          </div>
+        </article>
+
+        <div class="bento-grid" style="margin-top: 20px;">
+          <div class="span-6"></div>
+          <a class="card card-interactive span-6" href="./articles/ai-workflow-tool-integration.html"><span class="eyebrow">下一篇</span><span class="card-title" style="margin: 6px 0 0; font-size: 16px;">讓 AI 學會操作工具：一次看懂 Plugins、CLI、API、MCP 與 GUI 的選擇與安全邊界</span></a>
+        </div>
+      </div>
+      </div>
     </main>
 
-    <div class="site-footer-wrap" id="site-footer"></div>
+    <div class="site-footer-wrap" id="site-footer">
+<footer class="site-footer">
+        <p class="footer-copy">© 2026 ZANDCLASS 永續雅創｜lab.zandclass.org</p>
+        <span class="footer-brand">
+          <img class="footer-logo" src="./logo-bw.png" alt="ZANDCLASS Logo" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="footer-mark">ZANDCLASS</span>
+        </span>
+      </footer>
+    </div>
 
-    <script src="./config.js?v=20261214e"></script>
-    <script src="./app.js?v=20261214e"></script>
+    <script src="./config.js?v=20261215a"></script>
+    <script src="./app.js?v=20261215a"></script>
   </body>
 </html>

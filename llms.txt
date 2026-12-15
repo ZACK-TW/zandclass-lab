@@ -1,0 +1,52 @@
+# ZANDCLASS | AI LAB — 沙漏時計‧永續雅創
+
+> 從人的需求與真實工作現場出發，把複雜的 AI 技術與知識，轉化為能理解、能學習、也能實際落地的方法。
+
+- 創辦人與作者：吳嘉偉（Zachary Wu / Zack）— Zack｜AI 商業應用整合與培訓｜影音製作人
+- 網站網址：https://lab.zandclass.org/
+- 完整純文字知識庫：https://lab.zandclass.org/llms-full.txt
+- 官方聯絡信箱：contact@zandclass.org
+- 品牌主站：https://zandclass.org/
+
+## 核心頁面
+
+- [首頁總覽](https://lab.zandclass.org/): 整合最新 AI 觀察專欄、免費工具箱、GitHub 專案探索、核心服務、課程與專書著作。
+- [AI 觀察專欄](https://lab.zandclass.org/column.html): 整理對 AI 系統安全、多代理架構、產業轉型與職場結構變化的長期研究與實務觀察。（共 12 篇）
+- [免費程式工具箱](https://lab.zandclass.org/tools.html): 為日常創作與 AI 工作流中遇到的具體痛點，自行開發整理的輕量小工具。點擊小卡可查看系統需求與使用說明。
+- [GitHub 專案探索](https://lab.zandclass.org/github.html): 精選 95 項開源 AI 與創作專案，涵蓋 8 大分類。
+- [核心服務與合作實績](https://lab.zandclass.org/services.html): 結合 AI 實務、教育培訓與影像製作經驗，協助企業將累積下來的專業知識轉化為可保存、可傳承的數位資產與影音內容。
+- [實戰課程與講座](https://lab.zandclass.org/courses.html): 以白話、任務導向與實際案例為主軸，協助職場工作者、講師與創作者理解 AI 工具的適用邊界，建立能長期自主學習的工作方法。
+- [與我聯繫](https://lab.zandclass.org/contact.html): 企業內訓邀約、專案合作洽詢與官方社群頻道。
+
+## AI 觀察專欄文章
+
+- [同樣是 AI，為什麼需要三種工作模式？一次分清 Chat、Work 與 Codex](https://lab.zandclass.org/articles/ai-workflow-chat-work-codex.html) (AI 工作流實戰｜2026.12.14): 多數人用 AI 容易卡關，常是因為拿對話視窗硬跑系統開發，或拿開發代理做一次性的文書整理。先從「要交付什麼」出發，拆解 Chat、Work 與 Codex 的定位差異、實務案例與一人公司的分工結構。
+- [讓 AI 學會操作工具：一次看懂 Plugins、CLI、API、MCP 與 GUI 的選擇與安全邊界](https://lab.zandclass.org/articles/ai-workflow-tool-integration.html) (AI 工作流實戰｜2026.12.14): AI 聽得懂你的需求，不代表它已經能動手修圖、整理雲端資料或輸出影片。用商品照批次處理、營運報告與影音製作案例，拆解五種工具操作途徑的差異、選用順序與授權風險。
+- [將你的專業教給 AI：用 Agent Skills 把工作經驗變成可重複使用的標準方法](https://lab.zandclass.org/articles/ai-workflow-agent-skills.html) (AI 工作流實戰｜2026.12.14): 會操作修圖軟體不等於懂商業修圖，真正拉開產出差距的是判斷標準與驗收界線。拆解 Agent Skills 的檔案架構、漸進式揭露機制、零程式起手式，以及正常與例外並行的測試方法。
+- [別再只看按讚數：拆解 FB、IG、Threads 與 LinkedIn 演算法真正在算什麼](https://lab.zandclass.org/articles/social-algorithm-signals.html) (演算法與內容｜2026.12.14): 主流社群平台已全面降低單純按讚的推薦權重，改以私訊轉發、對話深度與停留時間衡量內容價值。一次整理四大平台的折疊門檻、核心訊號與避雷規則。
+- [一鍵同步只會一起被降權：用「內容原子化」跑通四大平台的實作規格](https://lab.zandclass.org/articles/content-atomization-workflow.html) (演算法與內容｜2026.12.14): 同一份圖文直接複製貼上到各平台，常會遇到版面裁切、比例吃虧與語境錯置。整理直式尺寸規範、安全邊界，以及一套從核心素材拆解到四大平台的再製流程。
+- [滑不完的手機與學不完的 AI：從 PTT、Dcard 到 Threads 看台灣人的數位焦慮](https://lab.zandclass.org/articles/taiwan-digital-anxiety-ai.html) (AI 職場與轉型｜2026.12.14): 每天平均解鎖手機 89 次、超過七成是無意識檢查，加上社群演算法不斷推送 AI 淘汰倒數標題，讓許多上班族陷入「瘋狂收藏教學卻看不下去」的認知耗損迴圈。
+- [當演算法放大了產業薪資落差：從相對剝奪感到奪回大腦主導權](https://lab.zandclass.org/articles/industry-gap-and-digital-detox.html) (AI 職場與轉型｜2026.12.14): 台灣的科技業與非科技業薪資斷裂、服務業的缺工與自動化夾擊，原本就存在；社群演算法只是把這些落差每天直接推送到眼前。整理現場處境與可落地的自救節奏。
+- [強者恆強的底層數學：從科學界的馬太效應，看懂推薦演算法與治理難題](https://lab.zandclass.org/articles/matthew-effect-algorithms-governance.html) (演算法與內容｜2026.12.14): 為什麼早期一點微小優勢，最後會滾成巨大的資源與流量差距？從默頓的社會學觀察、普萊斯的冪律網絡，一路拆解到現代演算法的流行度偏誤與制度防禦設計。
+- [比超級 AI 更近的風險：當一群權限過寬的 AI 代理開始互相污染](https://lab.zandclass.org/articles/agent-swarm-contamination.html) (AI 安全與系統｜2026.12.14): 當大量低門檻 AI 代理接上網頁、信箱與 MCP 工具，又共用記憶與高權限帳號時，外部惡意內容就能跨過資料與指令的邊界，在沒有中央指揮的情況下演化成群體失控行為。
+- [多代理系統怎麼防？從代理長鞭效應、OWASP 標準到零信任架構](https://lab.zandclass.org/articles/agent-zero-trust-defense.html) (AI 安全與系統｜2026.12.14): 單靠模型訓練或靜態提示過濾，很難攔住跨節點放大的多代理連鎖故障。整理 OWASP Agentic Top 10、SPIFFE 短效身分驗證與台灣數發部政策，看清企業部署 AI 代理時必須補上的架構防線。
+- [台灣中高齡失業率只有 2.2%，為什麼現場感受完全相反？](https://lab.zandclass.org/articles/senior-layoffs-hidden-data.html) (AI 職場與轉型｜2026.12.14): 主計總處帳面上的低失業率，掩蓋了中高齡勞參率滑落、失業週數拉長到半年，以及美日台三地截然不同卻同樣嚴峻的資深人力精簡現實。
+- [面向 2027 年的雙重夾擊：企業盲目換血的代價，與資深工作者的務實出路](https://lab.zandclass.org/articles/2027-workforce-and-ai-collaboration.html) (AI 職場與轉型｜2026.12.14): 當 2027 年歐盟碳成本結算與 AI Agent 普及同時到來，中高齡人力盤整勢必加劇。從 Gartner 警訊、現行政策盲區到個人能力轉移，拆解企業與個人接下來可以怎麼做。
+
+## 免費程式工具箱
+
+- [Google Flow 輕量深色獨立視窗（gflow-lite）](https://lab.zandclass.org/tool-guides/gflow-lite.html): 解決 Google Flow 生圖時本地 GPU 飆高問題，一鍵下載 Windows .pyw 獨立視窗。
+
+## 核心服務項目
+
+- **AI 商業影音多語系**：結合 AI 影音製作與人工術語校對、字幕調校，協助企業將既有中文品牌片與教學影片轉製為跨國多語版本。
+- **企業知識數位化**：協助企業將內部講師經驗、核心技能與培訓內容系統化整理，轉製成可重複使用的線上教材與知識庫，降低人才流動造成的經驗斷層。
+- **專業攝影與影片製作**：涵蓋商業攝影、企業與個人形象照、活動紀錄、品牌訪談影片與研討會多機直播，依實際傳播目的規劃拍攝與後製。
+- **企業 AI 應用內訓與工作流導入**：依企業部門（行銷、企劃、影音、行政營運）的日常任務設計實作工作坊，協助團隊建立可持續運作的 AI 工作方式。
+
+## 實戰課程與著作
+
+- [AI 實戰線上課程！現代職場必備 AI 工作術](https://m.sce.pccu.edu.tw/search_list?query=%E5%90%B3%E5%98%89%E5%81%89)（中國文化大學推廣教育部合開）：整合 ChatGPT、Gemini、Gamma、Canva、Suno、HeyGen 等常見工具，以「一天一個核心任務」的節奏，練習簡報、企劃、視覺與日常職場作業整合。
+- [AVATAR 虛擬人實戰！AI 線上課程](https://m.sce.pccu.edu.tw/search_list?query=%E5%90%B3%E5%98%89%E5%81%89)（中國文化大學推廣教育部合開）：面向講師、創作者與企業主，示範如何運用 AI 建立虛擬分身，並串聯文案、圖像、語音與影片製作，打造穩定的知識型內容產出流程。
+- [聲音懂我：用 AI 音樂開啟情緒理解與陪伴](https://m.sce.pccu.edu.tw/search_list?query=%E5%90%B3%E5%98%89%E5%81%89)（中國文化大學推廣教育部）：專為沒有樂理背景的學員設計，練習運用 Suno 等 AI 音樂工具創作原創配樂，實際應用於短影音、簡報、Podcast 與情緒陪伴。
+- **著作《智能轉型：AI 在商業世界的實踐指南》**（徐竹先 Steve × 吳嘉偉 Zachary × 宇智愛 Uchi Ai 合著）：從商業現場的導入問題出發，拆解 AI 在組織流程、內容產製與日常工作中的實踐方法與案例，適合企業管理者與希望建立系統觀念的職場工作者閱讀。

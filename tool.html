@@ -3,17 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>工具使用說明｜免費程式工具箱｜ZANDCLASS</title>
-    <meta
-      name="description"
-      content="ZANDCLASS 免費程式工具箱使用說明 — 安裝步驟、系統需求、功能亮點與下載連結。"
-    />
-    <meta name="theme-color" content="#202426" />
+    <title>Google Flow 輕量深色獨立視窗（gflow-lite） — 使用說明｜ZANDCLASS</title>
+    <meta name="description" content="專為重度使用 Google Flow 生圖的創作者與設計工作者打造，以輕量深色獨立視窗運行，避免與主力瀏覽器分頁及影音剪輯軟體互搶 GPU 與記憶體資源。" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#1b1f21" />
+    <link rel="canonical" href="https://lab.zandclass.org/tool-guides/gflow-lite.html" />
+    <link rel="alternate" type="text/plain" href="https://lab.zandclass.org/llms.txt" title="LLMs.txt — AI 網站導覽" />
 
+    <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="ZANDCLASS" />
-    <meta property="og:title" content="工具使用說明｜ZANDCLASS" />
+    <meta property="og:url" content="https://lab.zandclass.org/tool-guides/gflow-lite.html" />
+    <meta property="og:site_name" content="ZANDCLASS | AI LAB" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content="Google Flow 輕量深色獨立視窗（gflow-lite） — 使用說明｜ZANDCLASS" />
+    <meta property="og:description" content="專為重度使用 Google Flow 生圖的創作者與設計工作者打造，以輕量深色獨立視窗運行，避免與主力瀏覽器分頁及影音剪輯軟體互搶 GPU 與記憶體資源。" />
     <meta property="og:image" content="https://lab.zandclass.org/avatar.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Google Flow 輕量深色獨立視窗（gflow-lite） — 使用說明｜ZANDCLASS" />
+    <meta name="twitter:description" content="專為重度使用 Google Flow 生圖的創作者與設計工作者打造，以輕量深色獨立視窗運行，避免與主力瀏覽器分頁及影音剪輯軟體互搶 GPU 與記憶體資源。" />
+    <meta name="twitter:image" content="https://lab.zandclass.org/avatar.jpg" />
 
     <link rel="icon" type="image/png" href="./logo-bw.png" />
     <link rel="apple-touch-icon" href="./logo-bw.png" />
@@ -24,18 +32,91 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=block"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261214e" />
+    <link rel="stylesheet" href="./styles.css?v=20261215a" />
   </head>
   <body data-page="tool">
-    <header class="site-header" id="site-header"></header>
+    <header class="site-header" id="site-header">
+<div class="nav-inner">
+        <a class="brand-link" href="./index.html" aria-label="ZANDCLASS 首頁">
+          <img class="brand-logo" src="./logo-bw.png" alt="ZANDCLASS Logo" width="28" height="28" />
+          <span class="brand-name">ZANDCLASS</span>
+        </a>
+        <nav class="nav-links" aria-label="主導覽列"><a class="nav-link" href="./index.html">首頁</a><a class="nav-link" href="./column.html">AI 觀察專欄</a><a class="nav-link is-active" href="./tools.html" aria-current="page">免費工具箱</a><a class="nav-link" href="./github.html">GitHub 探索</a><a class="nav-link" href="./services.html">核心服務</a><a class="nav-link" href="./courses.html">課程</a><a class="nav-link" href="./contact.html">與我聯繫</a></nav>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="開啟選單"
+        ><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      </div>
+      <div class="mobile-drawer" id="mobile-drawer">
+        <nav class="mobile-nav-list" aria-label="行動版導覽列"><a class="mobile-nav-link" href="./index.html"><span>首頁</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="./column.html"><span>AI 觀察專欄</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link is-active" href="./tools.html" aria-current="page"><span>免費工具箱</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="./github.html"><span>GitHub 探索</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="./services.html"><span>核心服務</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="./courses.html"><span>課程</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="./contact.html"><span>與我聯繫</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></nav>
+      </div>
+    </header>
 
     <main class="page-shell">
-      <div class="page-stack" id="page-root"></div>
+      <div class="page-stack" id="page-root">
+<div class="article-shell reveal">
+        <a class="breadcrumb-link" href="./tools.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>返回免費程式工具箱</span></a>
+
+        <article class="card">
+          <div class="article-meta">
+            <span class="tag">免費工具</span><span class="tag tag-bronze">Windows</span><span class="tag tag-bronze">Python</span>
+            <span class="news-date">v1.0</span>
+          </div>
+          <h1 class="page-title" style="margin-bottom: 12px;">Google Flow 輕量深色獨立視窗（gflow-lite）</h1>
+          <p class="page-lead" style="margin-bottom: 24px;">專為重度使用 Google Flow 生圖的創作者與設計工作者打造，以輕量深色獨立視窗運行，避免與主力瀏覽器分頁及影音剪輯軟體互搶 GPU 與記憶體資源。</p>
+
+          <div class="card-actions-row" style="padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 24px;">
+            <a class="btn btn-primary" href="https://zack-tw.github.io/gflow-lite/" target="_blank" rel="noopener noreferrer">前往 gflow-lite 下載與專案頁<svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+          </div>
+
+          <div class="article-body">
+            
+                  <section class="article-section">
+                    <h2>主要特色</h2>
+                    <ul class="feature-list">
+                      <li>獨立深色極簡視窗，有效降低多開瀏覽器造成的本地 GPU 飆高問題</li><li>單檔 `.pyw` 輕量啟動，不佔背景資源、介面乾淨無干擾</li><li>完全免費開源，持續依實戰回饋更新</li>
+                    </ul>
+                  </section>
+                
+
+            
+                  <section class="article-section">
+                    <h2>系統需求</h2>
+                    <ul class="feature-list">
+                      <li>Windows 10 / 11 作業系統</li><li>已安裝 Python 3.10+（或直接依專案頁說明使用免環境設定方式）</li><li>穩定的網路連線與 Google 帳號</li>
+                    </ul>
+                  </section>
+                
+
+            
+                  <section class="article-section">
+                    <h2>安裝與使用步驟</h2>
+                    <ol class="steps-list">
+                      <li>點擊下方按鈕前往 gflow-lite 專屬專案頁並下載最新 `.pyw` 檔案。</li><li>將下載後的 `.pyw` 檔案放置於常用資料夾或桌面。</li><li>雙擊檔案即可啟動極簡深色獨立視窗（不顯示黑色終端機視窗）。</li><li>登入 Google 帳號後即可開始流暢生圖，不影響主瀏覽器其他工作。</li>
+                    </ol>
+                  </section>
+                
+          </div>
+        </article>
+      </div>
+      </div>
     </main>
 
-    <div class="site-footer-wrap" id="site-footer"></div>
+    <div class="site-footer-wrap" id="site-footer">
+<footer class="site-footer">
+        <p class="footer-copy">© 2026 ZANDCLASS 永續雅創｜lab.zandclass.org</p>
+        <span class="footer-brand">
+          <img class="footer-logo" src="./logo-bw.png" alt="ZANDCLASS Logo" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="footer-mark">ZANDCLASS</span>
+        </span>
+      </footer>
+    </div>
 
-    <script src="./config.js?v=20261214e"></script>
-    <script src="./app.js?v=20261214e"></script>
+    <script src="./config.js?v=20261215a"></script>
+    <script src="./app.js?v=20261215a"></script>
   </body>
 </html>
