@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>製作成本砍掉九成，為何 98.7% 的 AI 微短劇卻在賠錢？看懂生成式內容的「兩階段洗牌」與跨區時間差｜AI 觀察專欄｜ZANDCLASS</title>
+    <meta name="description" content="2026 年前十個月中國上線近 55 萬部微短劇，超過九成由 AI 生成，萬播收益卻暴跌近九成、抖音端 98.7% 無法在半年內回本。從中國極端壓力測試到歐美日韓的工會與法規高牆，拆解生成式內容必經的兩階段結構洗牌。" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#1b1f21" />
+    <link rel="canonical" href="https://lab.zandclass.org/articles/ai-microdrama-two-stage-shakeout.html" />
+    <link rel="alternate" type="text/plain" href="https://lab.zandclass.org/llms.txt" title="LLMs.txt — AI 網站導覽" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://lab.zandclass.org/articles/ai-microdrama-two-stage-shakeout.html" />
+    <meta property="og:site_name" content="ZANDCLASS | AI LAB" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content="製作成本砍掉九成，為何 98.7% 的 AI 微短劇卻在賠錢？看懂生成式內容的「兩階段洗牌」與跨區時間差｜AI 觀察專欄｜ZANDCLASS" />
+    <meta property="og:description" content="2026 年前十個月中國上線近 55 萬部微短劇，超過九成由 AI 生成，萬播收益卻暴跌近九成、抖音端 98.7% 無法在半年內回本。從中國極端壓力測試到歐美日韓的工會與法規高牆，拆解生成式內容必經的兩階段結構洗牌。" />
+    <meta property="og:image" content="https://lab.zandclass.org/avatar.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="製作成本砍掉九成，為何 98.7% 的 AI 微短劇卻在賠錢？看懂生成式內容的「兩階段洗牌」與跨區時間差｜AI 觀察專欄｜ZANDCLASS" />
+    <meta name="twitter:description" content="2026 年前十個月中國上線近 55 萬部微短劇，超過九成由 AI 生成，萬播收益卻暴跌近九成、抖音端 98.7% 無法在半年內回本。從中國極端壓力測試到歐美日韓的工會與法規高牆，拆解生成式內容必經的兩階段結構洗牌。" />
+    <meta name="twitter:image" content="https://lab.zandclass.org/avatar.jpg" />
+
+    <link rel="icon" type="image/png" href="../logo-bw.png" />
+    <link rel="apple-touch-icon" href="../logo-bw.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=block"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css?v=20261216b" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://lab.zandclass.org/articles/ai-microdrama-two-stage-shakeout.html"
+          },
+          "url": "https://lab.zandclass.org/articles/ai-microdrama-two-stage-shakeout.html",
+          "headline": "製作成本砍掉九成，為何 98.7% 的 AI 微短劇卻在賠錢？看懂生成式內容的「兩階段洗牌」與跨區時間差",
+          "description": "2026 年前十個月中國上線近 55 萬部微短劇，超過九成由 AI 生成，萬播收益卻暴跌近九成、抖音端 98.7% 無法在半年內回本。從中國極端壓力測試到歐美日韓的工會與法規高牆，拆解生成式內容必經的兩階段結構洗牌。",
+          "articleSection": "演算法與內容",
+          "inLanguage": "zh-Hant",
+          "datePublished": "2026-12-16",
+          "dateModified": "2026-12-16",
+          "image": "https://lab.zandclass.org/avatar.jpg",
+          "author": {
+            "@type": "Person",
+            "name": "Zachary Wu (Zack 吳嘉偉)",
+            "url": "https://lab.zandclass.org/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "ZANDCLASS 永續雅創",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://lab.zandclass.org/logo-bw.png"
+            }
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首頁",
+              "item": "https://lab.zandclass.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "AI 觀察專欄",
+              "item": "https://lab.zandclass.org/column.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "製作成本砍掉九成，為何 98.7% 的 AI 微短劇卻在賠錢？看懂生成式內容的「兩階段洗牌」與跨區時間差",
+              "item": "https://lab.zandclass.org/articles/ai-microdrama-two-stage-shakeout.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body data-page="article" data-base=".." data-article-id="ai-microdrama-two-stage-shakeout">
+    <header class="site-header" id="site-header">
+<div class="nav-inner">
+        <a class="brand-link" href="../index.html" aria-label="ZANDCLASS 首頁">
+          <img class="brand-logo" src="../logo-bw.png" alt="ZANDCLASS Logo" width="28" height="28" />
+          <span class="brand-name">ZANDCLASS</span>
+        </a>
+        <nav class="nav-links" aria-label="主導覽列"><a class="nav-link" href="../index.html">首頁</a><a class="nav-link is-active" href="../column.html" aria-current="page">AI 觀察專欄</a><a class="nav-link" href="../tools.html">免費工具箱</a><a class="nav-link" href="../github.html">GitHub 探索</a><a class="nav-link" href="../services.html">核心服務</a><a class="nav-link" href="../courses.html">課程</a><a class="nav-link" href="../contact.html">與我聯繫</a></nav>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="開啟選單"
+        ><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      </div>
+      <div class="mobile-drawer" id="mobile-drawer">
+        <nav class="mobile-nav-list" aria-label="行動版導覽列"><a class="mobile-nav-link" href="../index.html"><span>首頁</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link is-active" href="../column.html" aria-current="page"><span>AI 觀察專欄</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../tools.html"><span>免費工具箱</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../github.html"><span>GitHub 探索</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../services.html"><span>核心服務</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../courses.html"><span>課程</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../contact.html"><span>與我聯繫</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></nav>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div class="page-stack" id="page-root">
+<div class="article-shell reveal">
+        <a class="breadcrumb-link" href="../column.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>返回 AI 觀察專欄</span></a>
+
+        <article class="card">
+          <div class="article-meta">
+            <span class="tag">演算法與內容</span>
+            <span class="news-date">2026.12.16</span>
+            <span class="news-date">・7 分鐘閱讀</span>
+          </div>
+          <h1 class="page-title" style="margin-bottom: 16px;">製作成本砍掉九成，為何 98.7% 的 AI 微短劇卻在賠錢？看懂生成式內容的「兩階段洗牌」與跨區時間差</h1>
+          
+        <div class="article-author">
+          <img class="author-avatar" src="../author-zack.jpg" alt="Zachary Wu" width="42" height="42" decoding="async" />
+          <div class="author-info">
+            <div class="author-name-row">
+              <span class="author-name">Zachary Wu</span>
+              <span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span>
+            </div>
+            <span class="author-role">ZANDCLASS｜AI 商業應用整合與培訓</span>
+          </div>
+        </div>
+      
+          <p class="page-lead" style="margin-bottom: 28px; padding-bottom: 22px; border-bottom: 1px solid var(--border);">
+            2026 年前十個月中國上線近 55 萬部微短劇，超過九成由 AI 生成，萬播收益卻暴跌近九成、抖音端 98.7% 無法在半年內回本。從中國極端壓力測試到歐美日韓的工會與法規高牆，拆解生成式內容必經的兩階段結構洗牌。
+          </p>
+
+          <div class="article-body">
+            
+          <section class="article-section">
+            <h2>一年走完五年週期：從成本革命到產能通膨</h2>
+            <p>多數人談生成式 AI 對內容產業的影響，習慣停在第一層想像：「以前拍一部劇要兩百萬、養十五個人，現在三個人花兩萬塊十天就做出來，利潤空間一定大增。」這套直覺只看對了前半場。</p><p>實際發生在數位內容產業的是一場「兩階段結構洗牌」。第一階段（替代期），AI 將單點執行成本壓到傳統實拍的 2% 至 10%，迅速擠出基層勞動力與標準化外包——2026 年底新聞報導即揭露，橫店真人短劇開鏡量銳減 75%，男演員接戲報價退回 13 年前水準。但不到一年，市場立刻撞進第二階段（過剩期）：當製作門檻趨近於零，人類每天能拿來看劇的注意力與付費總額卻有剛性上限，供給垂直井噴的結果就是嚴重的「產能通膨」。</p><p>中國 AI 微短劇在 2025 至 2026 年間率先跑完了這場極端壓力測試。根據中國國家廣電總局統計，2026 年前 10 個月全國上線微短劇近 55 萬部（為 2025 全年的近 17 倍），其中逾 94% 由 AI 生成；DataEye-ADX 監測亦顯示，僅抖音平台半年內就湧入 22.19 萬部 AI 劇與漫劇，高峰期平均每 20 秒誕生一部。然而變現端的數字卻全面崩跌。</p>
+            
+            <div class="article-stat-row cols-3">
+              
+                <div class="article-stat-box is-warn">
+                  <span class="article-stat-val">98.7%</span>
+                  <strong class="article-stat-label">抖音新上線 AI 劇半年未回本</strong>
+                  <span class="article-stat-note">僅 1.3% 跨過 5,000 萬播放盈虧線；破億率僅 0.48%（DataEye 2026）</span>
+                </div>
+              
+                <div class="article-stat-box is-warn">
+                  <span class="article-stat-val">-90%</span>
+                  <strong class="article-stat-label">萬播收益暴跌幅度</strong>
+                  <span class="article-stat-note">由 2025 下半年 RMB 30–100 元跌至 2026 年僅剩 5–10 元</span>
+                </div>
+              
+                <div class="article-stat-box is-accent">
+                  <span class="article-stat-val">20%</span>
+                  <strong class="article-stat-label">AI 劇占中國微短劇總營收比重</strong>
+                  <span class="article-stat-note">雖占新發產量約九成，八成營收仍由少數非 AI 真人劇拿走（MPA）</span>
+                </div>
+              
+            </div>
+          
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>九成產量只換到兩成營收：觀眾對「無靈魂量產」投下反對票</h2>
+            <p>最值得內容創作者深思的，是「供給占比」與「真實吸金能力」的極端背離。快手於 2026 年 5 月磁力引擎大會披露，第一季國產微短劇產量中 AI 漫劇占比高達 95%，但真人短劇的總播放量依然是 AI 劇的約 25 倍。</p><p>Media Partners Asia（MPA）於 2026 年 11 月發布的報告也給出一致結論：AI 作品雖占中國 2026 年新發微短劇約九成，卻僅創造了 20% 的市場營收；占供給約一成的真人與非 AI 作品拿走了 80% 營收（均值推算單部非 AI 作品營收約為 AI 作品的 36 倍）。這促使紅果短劇在 2026 年重新編列超過人民幣 15 億元的真人短劇保底預算、單次處置逾萬部低質 AI 劇，廣電總局全年累計下線違規低俗微短劇亦達 19.5 萬部次。</p>
+            
+                <figure class="article-chart" role="group" aria-label="AI 撐起逾九成產量，真實營收與完播卻高度集中於真人作品">
+                  <div class="article-chart-head">
+                    <span class="article-chart-eyebrow">2026 中國微短劇市場供給 vs. 商業回報對照</span>
+                    <figcaption class="article-chart-title">AI 撐起逾九成產量，真實營收與完播卻高度集中於真人作品</figcaption>
+                    <p class="article-chart-sub">最早靠接單代工 AI 短劇賺差價的團隊，已有約九成在價格戰與分潤坍縮後退出接單市場。</p>
+                  </div>
+                  <div class="article-bars">
+                    
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">2026 前 10 月新上線微短劇中 AI 生成占比（廣電總局）</span>
+                              <span class="article-bar-val is-muted">&gt;94%</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-muted" style="width: 94.0%;"></div>
+                            </div>
+                            
+                          </div>
+                        
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">非 AI／真人作品占整體微短劇市場營收比重（MPA 2026.11）</span>
+                              <span class="article-bar-val is-accent">80%</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-accent" style="width: 80.0%;"></div>
+                            </div>
+                            <span class="article-bar-note">僅約一成供給量，卻貢獻八成實質商業變現</span>
+                          </div>
+                        
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">AI 生成作品占整體微短劇市場營收比重（MPA 2026.11）</span>
+                              <span class="article-bar-val is-warn">20%</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-warn" style="width: 20.0%;"></div>
+                            </div>
+                            
+                          </div>
+                        
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">抖音 AI 劇半年內跨過 5,000 萬播放盈虧線比例（DataEye）</span>
+                              <span class="article-bar-val is-warn">1.3%</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-warn" style="width: 2.0%;"></div>
+                            </div>
+                            <span class="article-bar-note">全網 AI 漫劇跑出率更低於 0.1%</span>
+                          </div>
+                        
+                  </div>
+                  <div class="article-chart-source">資料來源：中國國家廣電總局、Media Partners Asia《The Micro-Drama Economy 2026》、DataEye-ADX</div>
+                </figure>
+              
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>海外並非零門檻印鈔機：五大區域的買量高牆與 9–18 個月時間差</h2>
+            <p>當國內陷入紅海，許多團隊把目光轉向海外。MPA 估算 2026 年中國以外專用微短劇 App 與網頁端總營收將年增約三分之一至 48.7 億美元（若計入 TikTok／YouTube 分潤等廣義口徑，DataEye 估逾 60 億美元，惟不同統計口徑不可直接相加），目前由 ReelShort（市占約 29%）、DramaBox（21%）、DramaWave（13%）等出海平台主導。</p><p>但 MPA 執行長 Vivek Couto 於 2026 年 11 月直言：中國以外的微短劇業務至今尚未證明具備穩定獲利能力。核心阻力在於海外平均有 56% 營收被行銷買量直接吞噬，頭部平台用戶流失率近 60%，每月僅約十二分之一用戶付費；雖海外直式劇發行中的 AI 占比在 2026 年第三季已攀升至約三分之二，普通出海機構的萬播收益也已跌至約 1 美元上下。</p><p>更重要的是，北美、日韓、東南亞與歐洲各自築起了工會契約、版權法制與文化審美防線，使海外市場相較中國保有了約 9 至 18 個月的緩衝時間差：</p>
+            
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <caption>2026 全球五大區域 AI 微短劇發展階段、在地阻力與監管紅線對照</caption>
+                <thead>
+                  <tr>
+                    <th>區域市場</th><th>2026 發展階段與規模</th><th>受眾接受度與商業摩擦</th><th>工會、版權與法規紅線</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td class="is-lead">中國</td><td>第二階段（極端過剩與清出期）；前 10 月上新近 55 萬部。</td><td>AI 劇 98.7% 未回本；平台重砸 15 億人民幣保底回防真人精品劇。</td><td>2026.09《微短劇發展管理辦法》要求逐集標示 AI 並禁沉迷演算法；全年下線 19.5 萬部次。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">北美（美國）</td><td>第一階段末期；專用 App 營收約 17.1 億美元（年減 2%，成長遇瓶頸）。</td><td>五大平台 Top 50 仍由真人實拍占絕對多數；買量吞噬 55%–56% 營收。</td><td>SAG-AFTRA《直式微短劇協議》強制數位分身同意與付費；美版權局拒保純 AI 影像（難過 E&amp;O 保險）；YouTube 單波封禁 16 個模板化 AI 大頻道。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">日韓</td><td>第一階段（高 ARPU 精品與 IP 混合）；日本 BUMP、韓國 Vigloo 代表。</td><td>依賴網漫美學與聲優文化，對粗糙譯制爽劇容忍度低，重視深度文化調適。</td><td>東京法院判例確立人類聲優聲音受法律保護；日韓鬆綁 App 商店抽成，推升網頁直付空間。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">東南亞</td><td>第一階段（下載井噴與免費廣告 AVOD 轉型）；累計下載破 5.18 億次。</td><td>付費深度淺，廣告主年增 132%；本土自製劇占比升至 46%（轉化率 8%–10% 優於譯制劇）。</td><td>監管較歐美寬鬆，新加坡 IMDA 採扶植合作、Mediacorp 推可購物短劇；須配合各國內容審查。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">歐洲</td><td>早期試水溫與高合規篩選期；烏克蘭 Holywater（My Muse）測試全流程 AI。</td><td>多語種破碎推高本地化成本，歐洲影視圈與觀眾對工業化低質內容排斥感強。</td><td>歐盟《AI 法案》第 50 條於 2026.08.02 適用：強制嵌入機器可讀標記（如 C2PA）與深偽揭露，最高罰 1,500 萬歐元或全球營收 3%。</td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+          
+            
+            <blockquote class="article-quote">當技術把「拍出一部片」的成本砍掉九成，真正稀缺的資源立刻從製作能力轉移到觀眾有限的注意力與真實情感共鳴。越貼近表演細節與人性溫度的戲劇，粗放量產的 AI 越難留住觀眾的錢包。</blockquote>
+          </section>
+        
+            
+          </div>
+        </article>
+
+        <div class="bento-grid" style="margin-top: 20px;">
+          <div class="span-6"></div>
+          <a class="card card-interactive span-6" href="../articles/ai-video-value-chain-traffic-tax.html"><span class="eyebrow">下一篇</span><span class="card-title" style="margin: 6px 0 0; font-size: 16px;">賣鏟子不一定穩賺、省下的製作費全變成了流量稅：拆解 AI 影音產業鏈的真實利潤流向</span></a>
+        </div>
+      </div>
+      </div>
+    </main>
+
+    <div class="site-footer-wrap" id="site-footer">
+<footer class="site-footer">
+        <p class="footer-copy">© 2026 ZANDCLASS 永續雅創｜lab.zandclass.org</p>
+        <span class="footer-brand">
+          <img class="footer-logo" src="../logo-bw.png" alt="ZANDCLASS Logo" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="footer-mark">ZANDCLASS</span>
+        </span>
+      </footer>
+    </div>
+
+    <script src="../config.js?v=20261216b"></script>
+    <script src="../app.js?v=20261216b"></script>
+  </body>
+</html>

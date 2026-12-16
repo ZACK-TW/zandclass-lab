@@ -29,7 +29,7 @@ const path = require("path");
 const vm = require("vm");
 
 const ROOT = __dirname;
-const ASSET_VERSION = "20261216a";
+const ASSET_VERSION = "20261216b";
 
 const configSource = fs.readFileSync(path.join(ROOT, "config.js"), "utf8");
 const appSource = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
