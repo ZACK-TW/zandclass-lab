@@ -5,7 +5,7 @@
 - 主站：https://lab.zandclass.org/
 - 作者與講師：吳嘉偉（Zachary Wu / Zack）｜Zack｜AI 商業應用整合與培訓｜影音製作人
 - 聯絡信箱：contact@zandclass.org
-- 最後更新：2026-12-16
+- 最後更新：2026-12-18
 
 ---
 ## 核心服務與合作實績
@@ -1356,10 +1356,12 @@ OWASP 在 2026 年發布的《Top 10 for Agentic Applications》把多代理系�
 環境會持續變動，技術也會一直更新。把學習 AI 當成維持工作自主性的基本工具，早一點把自己的經驗轉成能帶著走的方法，遇到變局時才會有比較多選擇的餘地。
 
 ---
-## GitHub 專案探索（共 95 項精選開源專案）
+## 專案、模型與軟體探索（共 104 項精選專案、模型與軟體）
 
-### AI Agent 技能庫、設計系統與開發規範（13 項）
-MCP 瀏覽器控制、DESIGN.md、SOP 規範、劇本與互動書生成技能
+### AI Agent 技能庫、設計系統與開發規範（15 項）
+MCP 瀏覽器控制、DESIGN.md、SVG 圖表設計、SOP 規範、AI 影視製片與互動書生成技能
+- [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design)：主打編輯出版級單檔 HTML + Inline SVG 圖表的 Agent Skill 與驗證工具鏈（82.8k+ Stars、MIT），涵蓋 54 種圖表規範、4px 格線、繁體中文排版與 Python／Playwright 自動視覺自檢。
+- [Joey's AI Filmmaking Claude Skills](https://higgsfield.ai/@joeysnoisygroup/blogs/all-my-claude-skills-for-better-prompting)：實拍電影導演 Joey（@joeysnoisygroup）於 Higgsfield 公開的 8 份免費 AI 影視製片 Claude Skills（逾 230 KB 規範），串接 Story Bible、Castkit 鎖臉、Voicesheet 聲音卡、Scenecraft 場景板與 Shotcaller 鏡頭導演。
 - [DozenTwelve/Papermorph](https://github.com/DozenTwelve/Papermorph)：將書籍與教材轉化為帶旁白、動畫與互動體驗網頁的 AI Agent 技能，極適合數位課程與互動式教材開發。
 - [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)：超過 140k Stars 的知名品牌設計系統 DESIGN.md 精選庫，放進專案就能讓 AI 編程代理精準還原指定美學風格。
 - [hooosberg/SOP.md](https://github.com/hooosberg/SOP.md)：面向多步驟 AI Agent 作業的純文字標準作業流程契約（Workflow Contract）與時間衰減路由規範。
@@ -1374,8 +1376,10 @@ MCP 瀏覽器控制、DESIGN.md、SOP 規範、劇本與互動書生成技能
 - [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill)：給 AI Agent 使用的「近 30 天跨平台即時研究」技能引擎（77k+ Stars），快速蒐集社群與科技圈最新一手討論。
 - [obra/superpowers](https://github.com/obra/superpowers)：由 Jesse Vincent 打造的 AI 編程代理技能框架與嚴謹開發方法論（329k+ Stars），將規格規劃、測試與除錯流程化。
 
-### AI 短劇、影片剪輯與工作台（11 項）
-開源 AI 短劇漫劇工作台、對話式剪輯器、Previs 與全模態影音推論
+### AI 短劇、影片剪輯與工作台（13 項）
+Agent 端到端製片、低顯存全模態生成工作台、AI 短劇漫劇、對話式剪輯與 Previs
+- [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage)：首個開源 Agent-First 端到端影片製作系統（89.5k+ Stars、AGPL-3.0），無傳統編排程式碼、由 AI Coding Agent 依三層 Skills 驅動 181 個跨平台影音工具，貫穿調研、劇本、分鏡審圖到自動剪輯成片。
+- [deepbeepmeep/WanGP](https://github.com/deepbeepmeep/WanGP)：主打低顯存（GPU Poor）也能跑的一站式本地全模態生成式 AI 工作台（13.3k+ Stars），透過 mmgp 分層卸載與多精度量化支援 Wan 2.1/2.2、MiniMax H3、LTX-2.5、FLUX、語音 TTS、音樂與 3D。
 - [FX-FeiHou/H3-tela-Studio](https://github.com/FX-FeiHou/H3-tela-Studio)：專為 tela（MiniMax-H3）打造的 Windows 桌面本地工作台，提供圖形化操作介面與線上更新。
 - [storytold/artcraft](https://github.com/storytold/artcraft)：為藝術家、設計師與電影創作者打造的精準創作引擎（43.6k+ Stars），整合 3D 場景與可控 AI 圖像／影片生成。
 - [HaD0Yun/CozyClay](https://github.com/HaD0Yun/CozyClay)：瀏覽器端開源 3D 動態預演（Previs）軟體：先擺設場景、角色姿勢與運鏡剪輯，再交由 AI 影片模型精準生成。
@@ -1404,8 +1408,9 @@ Code-as-Video、火柴人動畫、像素特效、傳統 2D 動畫與動效詞庫
 - [lovemage/xsheet-studio](https://github.com/lovemage/xsheet-studio)：不用 AI 抽卡生片的免費開源動畫工具：AI 只畫靜態分層原畫與配音，畫面動態交由傳統動畫律表（X-sheet）精準對嘴驅動。
 - [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)：HeyGen 開源 HTML5 確定性影片合成框架，結合標準網頁技術、GSAP 與時間軸屬性渲染可重現的高質感動態影片。
 
-### 動作捕捉、3D 建模、CAD 與空間視覺化（20 項）
-單目影片動捕、純 Rust 3D 引擎、Text-to-CAD、Scan-to-BIM、3DGS 與互動地理空間
+### 動作捕捉、3D 建模、CAD 與空間視覺化（21 項）
+單目影片動捕、純 Rust 3D 引擎、單圖高精度 3D 生成、Text-to-CAD、Scan-to-BIM、3DGS 與互動地理空間
+- [wushuang98/Direct3D-V3](https://huggingface.co/wushuang98/Direct3D-V3)：三階段級聯（512／1024／1536³）單圖生成高精度 3D 白模與幾何精修模型（本體 MIT；預設前處理含非商用 Qwen 須留意授權），可直接產出高密度 .glb 網格資產。
 - [bilawalsidhu/gods-eye-view](https://github.com/bilawalsidhu/gods-eye-view)：瀏覽器端寫實 3D 地球即時空間情報模擬器（69.2k+ Stars），整合真實公開衛星與地理空間資料於互動式 3D 地球。
 - [DeanChensj/jiangshan-map](https://github.com/DeanChensj/jiangshan-map)：《江山時序》中國歷史互動地圖時間軸（10.5k+ Stars），跨越西元前 403 年至今 18 個朝代、200+ 疆域快照、古今地名系譜與詩詞路線。
 - [toyxyz/toyxyz_RGBMocap](https://github.com/toyxyz/toyxyz_RGBMocap)：原生 Windows 單目影片動作捕捉工具（5.2k+ Stars），內建足部接觸修正、人形骨骼重定向並支援匯出 FBX / VMD。
@@ -1427,8 +1432,9 @@ Code-as-Video、火柴人動畫、像素特效、傳統 2D 動畫與動效詞庫
 - [Robbyant/lingbot-map-v2](https://github.com/Robbyant/lingbot-map-v2)：螞蟻集團 Robbyant 團隊開源的單目 RGB 影像串流線上 3D 重建與空間建圖模型，適合空間計算與 3D 場景取景。
 - [antimatter15/splat](https://github.com/antimatter15/splat)：經典輕量瀏覽器端 3D Gaussian Splatting（.splat）即時渲染器，適合點雲空間展示與互動視覺研究。
 
-### 影像處理、去背、向量化與角色分層（11 項）
-開源修圖與 RAW 暗房、AI 去背、點陣轉 SVG、角色網格動畫與 4K 超解析
+### 影像處理、去背、向量化與角色分層（12 項）
+純 Rust 開源修圖與 RAW 暗房、AI 去背、點陣轉 SVG、角色網格動畫與 4K 超解析
+- [storytold/photocraft](https://github.com/storytold/photocraft)：Storytold / ArtCraft 團隊以純 Rust 從零重寫的開源跨平台影像編輯器（85k+ Stars、MIT／Apache-2.0），對標 Photoshop 圖層遮罩與 PSD 工作流，支援桌機、瀏覽器 WebAssembly 與繁體中文。
 - [szTheory/exifcleaner](https://github.com/szTheory/exifcleaner)：跨平台開源桌面工具，拖曳即可批次清除照片、影片與 PDF 中的 EXIF 隱私與裝置中繼資料。
 - [visioncortex/vtracer](https://github.com/visioncortex/vtracer)：高速 Rust 開源點陣圖轉向量圖（SVG）引擎（7.7k+ Stars），支援彩色照片與插畫高保真向量化。
 - [darktable-org/darktable](https://github.com/darktable-org/darktable)：專業開源攝影工作流與 RAW 數位暗房軟體（13.6k+ Stars），功能對標 Lightroom 的免費開源替代方案。
@@ -1454,8 +1460,9 @@ Code-as-Video、火柴人動畫、像素特效、傳統 2D 動畫與動效詞庫
 - [multimodal-art-projection/YuE](https://github.com/multimodal-art-projection/YuE)：前沿開源全曲 AI 音樂生成基礎模型（14k+ Stars），支援結構化編曲規劃、零樣本翻唱與 Agentic 音樂編輯。
 - [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot)：專為 AI Coding Agent 打造的純 CPU 開源音效生成與音訊分析工具，解決 Agent 剪片與寫程式時「聽不見聲音」的痛點。
 
-### 語音合成、有聲書、字幕與影音處理（8 項）
-極速 CPU 語音合成與聲音克隆、電子書轉有聲書、本機 Whisper 與 FFmpeg
+### 語音合成、有聲書、字幕與影音處理（9 項）
+極速語音合成與聲音克隆、開源 ASR 語音辨識與強制對齊、有聲書、本機 Whisper 與 FFmpeg
+- [CohereLabs/cohere-transcribe-2.0](https://huggingface.co/CohereLabs/cohere-transcribe-2.0)：Cohere Labs 開源 2.15B 語音辨識（ASR）模型（Apache 2.0，另有 450M Nano 版），支援中文普通話與多語轉錄、詞級時間戳與強制對齊，適合作為高精度字幕與逐字稿引擎。
 - [DrewThomasson/ebook2audiobook](https://github.com/DrewThomasson/ebook2audiobook)：電子書一鍵轉有聲書開源工具（20.8k+ Stars），整合 50+ 款 TTS 引擎、聲音克隆與多語系朗讀支援。
 - [OpenMOSS/MOSS-TTS-Nano](https://github.com/OpenMOSS/MOSS-TTS-Nano)：僅 100M 參數的多語系輕量 TTS 模型，支援純 CPU 即時推論、聲音克隆與 48 kHz 高解析立體聲音訊生成。
 - [OHF-Voice/piper1-gpl](https://github.com/OHF-Voice/piper1-gpl)：高速本機端神經網路文字轉語音（TTS）引擎（6.6k+ Stars），資源占用極低、離線即可流暢發音。
@@ -1465,8 +1472,10 @@ Code-as-Video、火柴人動畫、像素特效、傳統 2D 動畫與動效詞庫
 - [ggml-org/whisper.cpp](https://github.com/ggml-org/whisper.cpp)：極速本機端語音轉文字引擎，支援 NVIDIA CUDA 加速與繁體中文 SRT 字幕批次產出，訪談與 Podcast 後製必備。
 - [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp)：功能強大的影音與音軌擷取命令列工具，常與本機 Whisper 串接建立自動化逐字稿與內容摘要工作流。
 
-### 開源基礎模型與 Colab／自製效率工具（9 項）
-視覺分割、多模態小模型、開源翻譯與語言模型、自製工具與 Colab 整合
+### 開放模型、AI 開發環境與效率工具（11 項）
+邊緣多模態小模型、視覺分割、開源翻譯與語言模型、AI IDE、自製工具與 Colab 整合
+- [Cactus-Compute/mirage](https://huggingface.co/Cactus-Compute/mirage)：僅 21.6 MB（2-bit 量化、51.3M 參數、Apache 2.0）的超輕量邊緣端多任務視覺模型，單次推論同步輸出場景描述、開放詞彙物件偵測、實例分割與 OCR，可於手機與瀏覽器離線運行。
+- [Google Antigravity IDE](https://antigravity.google/product/antigravity-ide/)：Google Antigravity 推出的獨立桌面版 AI 原生編輯器（基於 VS Code），整合 Supercomplete 跨區預測補全、Tab-to-Jump、行內指令編輯、Agent 側邊面板、行內 Diff 審查與 MCP／Skills 擴充。
 - [tencent/Hy-MT2-1.8B](https://huggingface.co/tencent/Hy-MT2-1.8B)：騰訊混元開源 1.8B 輕量級機器翻譯模型，體積精巧卻具高翻譯準確度，適合本機部署與多語字幕轉譯流程。
 - [m87-labs/moondream](https://github.com/m87-labs/moondream)：超輕量開源視覺語言模型（10.1k+ Stars），可在一般消費級裝置本機運行圖像理解、物件定位與畫面描述。
 - [google-gemma](https://github.com/google-gemma)：Google 官方 Gemma 開放權重模型家族 GitHub 組織頁，涵蓋輕量語言、多模態與端側推論開源工具。

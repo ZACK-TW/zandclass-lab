@@ -29,7 +29,7 @@ const path = require("path");
 const vm = require("vm");
 
 const ROOT = __dirname;
-const ASSET_VERSION = "20261216b";
+const ASSET_VERSION = "20261219a";
 
 const configSource = fs.readFileSync(path.join(ROOT, "config.js"), "utf8");
 const appSource = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
@@ -642,7 +642,7 @@ function buildAllPages() {
       canonical: `${SITE_ORIGIN}/`,
       title: "ZANDCLASS | AI LAB — 沙漏時計・永續雅創",
       description:
-        "ZANDCLASS | AI LAB（Zack 吳嘉偉）— AI 商業應用整合與培訓、影音製作人。整合 AI 觀察專欄、免費程式工具箱、GitHub 專案探索、核心服務與實戰課程。",
+        `ZANDCLASS | AI LAB（Zack 吳嘉偉）— AI 商業應用整合與培訓、影音製作人。整合 AI 觀察專欄、免費程式工具箱、${CFG.githubExplore.title}、核心服務與實戰課程。`,
       includeIntro: true,
       jsonLd: homeJsonLd(),
       priority: "1.0",
@@ -951,10 +951,10 @@ function buildLlmsTxt() {
 
   lines.push("## 核心頁面");
   lines.push("");
-  lines.push(`- [首頁總覽](${SITE_ORIGIN}/): 整合最新 AI 觀察專欄、免費工具箱、GitHub 專案探索、核心服務、課程與專書著作。`);
+  lines.push(`- [首頁總覽](${SITE_ORIGIN}/): 整合最新 AI 觀察專欄、免費工具箱、${CFG.githubExplore.title}、核心服務、課程與專書著作。`);
   lines.push(`- [AI 觀察專欄](${SITE_ORIGIN}/column.html): ${CFG.column.lead}（共 ${CFG.column.items.length} 篇）`);
   lines.push(`- [免費程式工具箱](${SITE_ORIGIN}/tools.html): ${CFG.toolsSection.lead}`);
-  lines.push(`- [GitHub 專案探索](${SITE_ORIGIN}/github.html): 精選 ${CFG.githubExplore.items.length} 項開源 AI 與創作專案，涵蓋 ${CFG.githubExplore.categories.length} 大分類。`);
+  lines.push(`- [${CFG.githubExplore.title}](${SITE_ORIGIN}/github.html): 精選 ${CFG.githubExplore.items.length} 項開源專案、開放模型、Agent 技能與 AI 軟體，涵蓋 ${CFG.githubExplore.categories.length} 大分類。`);
   lines.push(`- [核心服務與合作實績](${SITE_ORIGIN}/services.html): ${CFG.servicesSection.lead}`);
   lines.push(`- [實戰課程與講座](${SITE_ORIGIN}/courses.html): ${CFG.coursesSection.lead}`);
   lines.push(`- [與我聯繫](${SITE_ORIGIN}/contact.html): 企業內訓邀約、專案合作洽詢與官方社群頻道。`);
@@ -1166,9 +1166,9 @@ function buildLlmsFullTxt() {
     }
   }
 
-  // GitHub Explorer categories summary
+  // Project, Model & Software Explorer categories summary
   lines.push("---");
-  lines.push(`## GitHub 專案探索（共 ${CFG.githubExplore.items.length} 項精選開源專案）`);
+  lines.push(`## ${CFG.githubExplore.title}（共 ${CFG.githubExplore.items.length} 項精選專案、模型與軟體）`);
   lines.push("");
   for (const cat of CFG.githubExplore.categories) {
     const repos = CFG.githubExplore.items.filter((r) => r.categoryId === cat.id);

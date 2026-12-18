@@ -1,7 +1,7 @@
 /**
  * ZANDCLASS — 多頁式靜態渲染引擎
  * 支援：首頁整合（含條列頁碼）、AI 觀察專欄與文章頁、
- * 免費工具箱與使用說明頁、GitHub 細分分類探索、核心服務、課程與聯繫頁。
+ * 免費工具箱與使用說明頁、專案／模型／軟體細分探索、核心服務、課程與聯繫頁。
  */
 
 (function () {
@@ -480,7 +480,7 @@
   }
 
   /**
-   * 綁定條列 + 智慧頁碼選單（首頁「AI 觀察專欄」、「免費程式工具箱」、「GitHub 專案探索」共用）
+   * 綁定條列 + 智慧頁碼選單（首頁「AI 觀察專欄」、「免費程式工具箱」、「專案、模型與軟體探索」共用）
    */
   function mountPaginatedList(containerId, initialItems, pageSize, renderRowFn) {
     const container = document.getElementById(containerId);
@@ -567,7 +567,7 @@
     });
 
     const githubFilterOptions = [
-      { value: "all", label: "全部", title: "全部專案" },
+      { value: "all", label: "全部", title: "全部項目" },
       ...cfg.githubExplore.categories.map((c) => ({
         value: c.id,
         label: c.shortName || c.name,
@@ -622,8 +622,10 @@
         <div class="card line-list-card" id="home-tools-list"></div>
       </section>
 
-      <!-- GitHub 專案探索（單行文字條列，最多 6 列 + 智慧頁碼） -->
-      <section class="reveal reveal-delay-2" aria-label="GitHub 專案探索">
+      <!-- 專案、模型與軟體探索（單行文字條列，最多 6 列 + 智慧頁碼） -->
+      <section class="reveal reveal-delay-2" aria-label="${esc(
+        cfg.githubExplore.title
+      )}">
         ${sectionHeaderHtml(
           cfg.githubExplore.eyebrow,
           cfg.githubExplore.title,
@@ -631,7 +633,7 @@
           "依分類探索全部",
           inlineFilterBarHtml(
             "home-github-filters",
-            "GitHub 專案探索小分類",
+            `${cfg.githubExplore.title}小分類`,
             githubFilterOptions
           )
         )}
@@ -792,7 +794,7 @@
       toolsList.setItems(filtered);
     });
 
-    // 掛載首頁「GitHub 專案探索」條列（最多 6 列 + 智慧頁碼 + 小分類篩選，點擊直達該專案）
+    // 掛載首頁「專案、模型與軟體探索」條列（最多 6 列 + 智慧頁碼 + 小分類篩選，點擊直達原連結）
     const githubList = mountPaginatedList(
       "home-github-list",
       cfg.githubExplore.items,
@@ -1525,7 +1527,7 @@
   }
 
   /* ========================================================================
-     Page 4: GitHub 專案探索（細分分類小卡 → 點擊直達原專案）
+     Page 4: 專案、模型與軟體探索（細分分類小卡 → 點擊直達原連結）
      ======================================================================== */
   function renderGithubPage(cfg, root) {
     let activeCatId = "all";
@@ -1544,7 +1546,7 @@
       )}
       <section class="reveal reveal-delay-1">
         <div class="controls-row">
-          <div class="filter-bar" id="repo-filters" role="tablist" aria-label="GitHub 細分分類">
+          <div class="filter-bar" id="repo-filters" role="tablist" aria-label="專案與軟體細分分類">
             ${filterButtons
               .map(
                 (cat) =>
@@ -1560,8 +1562,8 @@
               type="search"
               id="repo-search"
               class="search-input"
-              placeholder="搜尋專案名稱或關鍵字..."
-              aria-label="搜尋 GitHub 專案"
+              placeholder="搜尋專案、模型或軟體關鍵字..."
+              aria-label="搜尋專案、模型或軟體"
             />
           </div>
         </div>
@@ -1619,7 +1621,7 @@
         ? blocks.join("")
         : `<div class="empty-state">找不到符合「${esc(
             keyword
-          )}」的開源專案。</div>`;
+          )}」的專案、模型或軟體。</div>`;
     }
 
     filterBar.addEventListener("click", (e) => {

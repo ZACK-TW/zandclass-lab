@@ -2,7 +2,7 @@
  * ZANDCLASS (lab.zandclass.org) — 集中式全站內容與連結設定檔
  * ------------------------------------------------------------
  * 涵蓋：AI 觀察專欄（26 篇深度觀察文章）、免費程式工具箱（含使用說明頁）、
- * GitHub 專案探索（含 8 大細分分類、共 95 項開源專案）、
+ * 專案、模型與軟體探索（含 8 大細分分類、共 104 項研究專案、開放模型與軟體）、
  * 核心服務詳述、課程詳述、首頁著作與社群。
  */
 
@@ -33,7 +33,7 @@ window.SITE_CONFIG = {
     },
     {
       "id": "github",
-      "label": "GitHub 探索",
+      "label": "專案與軟體探索",
       "href": "./github.html"
     },
     {
@@ -3091,22 +3091,22 @@ window.SITE_CONFIG = {
     }
   },
   "githubExplore": {
-    "eyebrow": "GITHUB EXPLORER",
-    "title": "GitHub 專案探索",
-    "lead": "整理歷次研究、實測或評估導入工作流的 95 個開源 GitHub 專案與開放模型，依 8 個應用場景分類，點擊小卡直接前往原專案。",
+    "eyebrow": "PROJECT & SOFTWARE EXPLORER",
+    "title": "專案、模型與軟體探索",
+    "lead": "整理歷次研究、實測或評估導入工作流的 104 項 GitHub 開源專案、Hugging Face 模型、Agent 技能與 AI 軟體，依 8 個應用場景分類，點擊小卡直接前往原連結。",
     "homePageSize": 6,
     "categories": [
       {
         "id": "agent-skills",
         "shortName": "Agent 與規範",
         "name": "AI Agent 技能庫、設計系統與開發規範",
-        "desc": "MCP 瀏覽器控制、DESIGN.md、SOP 規範、劇本與互動書生成技能"
+        "desc": "MCP 瀏覽器控制、DESIGN.md、SVG 圖表設計、SOP 規範、AI 影視製片與互動書生成技能"
       },
       {
         "id": "video-production",
         "shortName": "AI 影音短劇",
         "name": "AI 短劇、影片剪輯與工作台",
-        "desc": "開源 AI 短劇漫劇工作台、對話式剪輯器、Previs 與全模態影音推論"
+        "desc": "Agent 端到端製片、低顯存全模態生成工作台、AI 短劇漫劇、對話式剪輯與 Previs"
       },
       {
         "id": "code-video",
@@ -3118,13 +3118,13 @@ window.SITE_CONFIG = {
         "id": "mocap-3d-cad",
         "shortName": "3D／動捕／CAD",
         "name": "動作捕捉、3D 建模、CAD 與空間視覺化",
-        "desc": "單目影片動捕、純 Rust 3D 引擎、Text-to-CAD、Scan-to-BIM、3DGS 與互動地理空間"
+        "desc": "單目影片動捕、純 Rust 3D 引擎、單圖高精度 3D 生成、Text-to-CAD、Scan-to-BIM、3DGS 與互動地理空間"
       },
       {
         "id": "image-design",
         "shortName": "影像與設計",
         "name": "影像處理、去背、向量化與角色分層",
-        "desc": "開源修圖與 RAW 暗房、AI 去背、點陣轉 SVG、角色網格動畫與 4K 超解析"
+        "desc": "純 Rust 開源修圖與 RAW 暗房、AI 去背、點陣轉 SVG、角色網格動畫與 4K 超解析"
       },
       {
         "id": "audio-music",
@@ -3136,16 +3136,142 @@ window.SITE_CONFIG = {
         "id": "voice-tts",
         "shortName": "語音與字幕",
         "name": "語音合成、有聲書、字幕與影音處理",
-        "desc": "極速 CPU 語音合成與聲音克隆、電子書轉有聲書、本機 Whisper 與 FFmpeg"
+        "desc": "極速語音合成與聲音克隆、開源 ASR 語音辨識與強制對齊、有聲書、本機 Whisper 與 FFmpeg"
       },
       {
         "id": "open-models-tools",
-        "shortName": "基礎模型與工具",
-        "name": "開源基礎模型與 Colab／自製效率工具",
-        "desc": "視覺分割、多模態小模型、開源翻譯與語言模型、自製工具與 Colab 整合"
+        "shortName": "模型與開發工具",
+        "name": "開放模型、AI 開發環境與效率工具",
+        "desc": "邊緣多模態小模型、視覺分割、開源翻譯與語言模型、AI IDE、自製工具與 Colab 整合"
       }
     ],
     "items": [
+      {
+        "id": "hf-mirage",
+        "date": "2026.12.19",
+        "name": "Cactus-Compute/mirage",
+        "categoryId": "open-models-tools",
+        "category": "開放模型、AI 開發環境與效率工具",
+        "language": "Hugging Face",
+        "summary": "僅 21.6 MB（2-bit 量化、51.3M 參數、Apache 2.0）的超輕量邊緣端多任務視覺模型，單次推論同步輸出場景描述、開放詞彙物件偵測、實例分割與 OCR，可於手機與瀏覽器離線運行。",
+        "href": "https://huggingface.co/Cactus-Compute/mirage",
+        "tags": [
+          "22MB 邊緣 VLM",
+          "Apache 2.0"
+        ]
+      },
+      {
+        "id": "hf-cohere-transcribe-2",
+        "date": "2026.12.19",
+        "name": "CohereLabs/cohere-transcribe-2.0",
+        "categoryId": "voice-tts",
+        "category": "語音合成、有聲書、字幕與影音處理",
+        "language": "Hugging Face",
+        "summary": "Cohere Labs 開源 2.15B 語音辨識（ASR）模型（Apache 2.0，另有 450M Nano 版），支援中文普通話與多語轉錄、詞級時間戳與強制對齊，適合作為高精度字幕與逐字稿引擎。",
+        "href": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+        "tags": [
+          "開源 ASR",
+          "詞級時間戳"
+        ]
+      },
+      {
+        "id": "hf-direct3d-v3",
+        "date": "2026.12.19",
+        "name": "wushuang98/Direct3D-V3",
+        "categoryId": "mocap-3d-cad",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
+        "language": "Hugging Face",
+        "summary": "三階段級聯（512／1024／1536³）單圖生成高精度 3D 白模與幾何精修模型（本體 MIT；預設前處理含非商用 Qwen 須留意授權），可直接產出高密度 .glb 網格資產。",
+        "href": "https://huggingface.co/wushuang98/Direct3D-V3",
+        "tags": [
+          "單圖生 3D",
+          "高精白模"
+        ]
+      },
+      {
+        "id": "app-antigravity-ide",
+        "date": "2026.12.19",
+        "name": "Google Antigravity IDE",
+        "categoryId": "open-models-tools",
+        "category": "開放模型、AI 開發環境與效率工具",
+        "language": "Desktop IDE",
+        "summary": "Google Antigravity 推出的獨立桌面版 AI 原生編輯器（基於 VS Code），整合 Supercomplete 跨區預測補全、Tab-to-Jump、行內指令編輯、Agent 側邊面板、行內 Diff 審查與 MCP／Skills 擴充。",
+        "href": "https://antigravity.google/product/antigravity-ide/",
+        "tags": [
+          "AI 原生 IDE",
+          "Google"
+        ]
+      },
+      {
+        "id": "repo-openmontage",
+        "date": "2026.12.19",
+        "name": "OpenMontageInc/OpenMontage",
+        "categoryId": "video-production",
+        "category": "AI 短劇、影片剪輯與工作台",
+        "language": "Python / Skills",
+        "summary": "首個開源 Agent-First 端到端影片製作系統（89.5k+ Stars、AGPL-3.0），無傳統編排程式碼、由 AI Coding Agent 依三層 Skills 驅動 181 個跨平台影音工具，貫穿調研、劇本、分鏡審圖到自動剪輯成片。",
+        "href": "https://github.com/OpenMontageInc/OpenMontage",
+        "tags": [
+          "Agent 製片",
+          "89k+ Stars"
+        ]
+      },
+      {
+        "id": "repo-diagram-design",
+        "date": "2026.12.19",
+        "name": "cathrynlavery/diagram-design",
+        "categoryId": "agent-skills",
+        "category": "AI Agent 技能庫、設計系統與開發規範",
+        "language": "Skills / Python",
+        "summary": "主打編輯出版級單檔 HTML + Inline SVG 圖表的 Agent Skill 與驗證工具鏈（82.8k+ Stars、MIT），涵蓋 54 種圖表規範、4px 格線、繁體中文排版與 Python／Playwright 自動視覺自檢。",
+        "href": "https://github.com/cathrynlavery/diagram-design",
+        "tags": [
+          "出版級 SVG",
+          "82k+ Stars"
+        ]
+      },
+      {
+        "id": "repo-photocraft",
+        "date": "2026.12.19",
+        "name": "storytold/photocraft",
+        "categoryId": "image-design",
+        "category": "影像處理、去背、向量化與角色分層",
+        "language": "Rust",
+        "summary": "Storytold / ArtCraft 團隊以純 Rust 從零重寫的開源跨平台影像編輯器（85k+ Stars、MIT／Apache-2.0），對標 Photoshop 圖層遮罩與 PSD 工作流，支援桌機、瀏覽器 WebAssembly 與繁體中文。",
+        "href": "https://github.com/storytold/photocraft",
+        "tags": [
+          "純 Rust 修圖",
+          "85k+ Stars"
+        ]
+      },
+      {
+        "id": "repo-wangp",
+        "date": "2026.12.19",
+        "name": "deepbeepmeep/WanGP",
+        "categoryId": "video-production",
+        "category": "AI 短劇、影片剪輯與工作台",
+        "language": "Python",
+        "summary": "主打低顯存（GPU Poor）也能跑的一站式本地全模態生成式 AI 工作台（13.3k+ Stars），透過 mmgp 分層卸載與多精度量化支援 Wan 2.1/2.2、MiniMax H3、LTX-2.5、FLUX、語音 TTS、音樂與 3D。",
+        "href": "https://github.com/deepbeepmeep/WanGP",
+        "tags": [
+          "低顯存生成",
+          "全模態工作台"
+        ]
+      },
+      {
+        "id": "skill-joey-claude-filmmaking",
+        "date": "2026.12.19",
+        "name": "Joey's AI Filmmaking Claude Skills",
+        "categoryId": "agent-skills",
+        "category": "AI Agent 技能庫、設計系統與開發規範",
+        "language": "Claude Skills",
+        "summary": "實拍電影導演 Joey（@joeysnoisygroup）於 Higgsfield 公開的 8 份免費 AI 影視製片 Claude Skills（逾 230 KB 規範），串接 Story Bible、Castkit 鎖臉、Voicesheet 聲音卡、Scenecraft 場景板與 Shotcaller 鏡頭導演。",
+        "href": "https://higgsfield.ai/@joeysnoisygroup/blogs/all-my-claude-skills-for-better-prompting",
+        "tags": [
+          "AI 影視製片",
+          "8 套 Claude Skills"
+        ]
+      },
       {
         "id": "repo-gods-eye-view",
         "date": "2026.12.14",
@@ -3711,7 +3837,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "tencent/Hy-MT2-1.8B",
         "categoryId": "open-models-tools",
-        "category": "開源基礎模型與 Colab／自製效率工具",
+        "category": "開放模型、AI 開發環境與效率工具",
         "language": "Hugging Face",
         "summary": "騰訊混元開源 1.8B 輕量級機器翻譯模型，體積精巧卻具高翻譯準確度，適合本機部署與多語字幕轉譯流程。",
         "href": "https://huggingface.co/tencent/Hy-MT2-1.8B",
@@ -3725,7 +3851,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "m87-labs/moondream",
         "categoryId": "open-models-tools",
-        "category": "開源基礎模型與 Colab／自製效率工具",
+        "category": "開放模型、AI 開發環境與效率工具",
         "language": "Python",
         "summary": "超輕量開源視覺語言模型（10.1k+ Stars），可在一般消費級裝置本機運行圖像理解、物件定位與畫面描述。",
         "href": "https://github.com/m87-labs/moondream",
@@ -3739,7 +3865,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "google-gemma",
         "categoryId": "open-models-tools",
-        "category": "開源基礎模型與 Colab／自製效率工具",
+        "category": "開放模型、AI 開發環境與效率工具",
         "language": "Open Models",
         "summary": "Google 官方 Gemma 開放權重模型家族 GitHub 組織頁，涵蓋輕量語言、多模態與端側推論開源工具。",
         "href": "https://github.com/google-gemma",
@@ -3753,7 +3879,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "openai/CLIP",
         "categoryId": "open-models-tools",
-        "category": "開源基礎模型與 Colab／自製效率工具",
+        "category": "開放模型、AI 開發環境與效率工具",
         "language": "Python",
         "summary": "OpenAI 經典對比式圖文預訓練模型（34.7k+ Stars），廣泛用於以圖搜圖、素材語意檢索與視覺分類評分。",
         "href": "https://github.com/openai/CLIP",
@@ -3767,7 +3893,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "OpenAI Open Models",
         "categoryId": "open-models-tools",
-        "category": "開源基礎模型與 Colab／自製效率工具",
+        "category": "開放模型、AI 開發環境與效率工具",
         "language": "Open Models",
         "summary": "OpenAI 官方繁體中文開放權重模型入口頁，整理可自行下載部署與微調的開放模型資源與規格。",
         "href": "https://openai.com/zh-Hant/open-models/",
@@ -3781,7 +3907,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "facebookresearch/sam2",
         "categoryId": "open-models-tools",
-        "category": "開源基礎模型與 Colab／自製效率工具",
+        "category": "開放模型、AI 開發環境與效率工具",
         "language": "Python",
         "summary": "Meta 開源 Segment Anything Model 2（20.3k+ Stars），支援圖片與影片物件即時精準分割與去背追蹤。",
         "href": "https://github.com/facebookresearch/sam2",
@@ -4131,7 +4257,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.06",
         "name": "zack-tw/gflow-lite",
         "categoryId": "open-models-tools",
-        "category": "開源基礎模型與 Colab／自製效率工具",
+        "category": "開放模型、AI 開發環境與效率工具",
         "language": "Python",
         "summary": "自製 Google Flow 輕量深色獨立視窗（Windows .pyw），解決瀏覽器分頁生圖造成本地 GPU 飆高的痛點。",
         "href": "https://zack-tw.github.io/gflow-lite/",
@@ -4145,7 +4271,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.06",
         "name": "googlecolab/google-colab-cli",
         "categoryId": "open-models-tools",
-        "category": "開源基礎模型與 Colab／自製效率工具",
+        "category": "開放模型、AI 開發環境與效率工具",
         "language": "Python",
         "summary": "Google Colab 官方命令列工具，方便從本機終端機直接管理與串接遠端 Colab GPU 運算環境。",
         "href": "https://github.com/googlecolab/google-colab-cli",
@@ -4159,7 +4285,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.06",
         "name": "googlecolab/colab-mcp",
         "categoryId": "open-models-tools",
-        "category": "開源基礎模型與 Colab／自製效率工具",
+        "category": "開放模型、AI 開發環境與效率工具",
         "language": "Python",
         "summary": "Google Colab MCP 伺服器，讓本地 AI Agent 能透過標準協定直接操作雲端 Colab 筆記本與高階 GPU。",
         "href": "https://github.com/googlecolab/colab-mcp",
