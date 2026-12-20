@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>專注力只剩 47 秒、問 AI 只省 2 小時？2026 五大高槓桿 AI 工作流與 Vibe Coding 資安翻車啟示錄｜AI 觀察專欄｜ZANDCLASS</title>
+    <meta name="description" content="知識工作者的單一螢幕專注時間已從 150 秒腰斬到僅剩 47 秒，同時開好幾個對話框問 AI 反而容易掉進「AI 分頁陷阱」。對比全美勞工週省 2.2 小時與獨立工作者週省 9 小時的差距，整理 2026 五大高槓桿 AI 工作流，並用 40 起氛圍開發資安事故劃出風險底線。" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#1b1f21" />
+    <link rel="canonical" href="https://lab.zandclass.org/articles/2026-ai-workflows-attention-vibe-coding-risks.html" />
+    <link rel="alternate" type="text/plain" href="https://lab.zandclass.org/llms.txt" title="LLMs.txt — AI 網站導覽" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://lab.zandclass.org/articles/2026-ai-workflows-attention-vibe-coding-risks.html" />
+    <meta property="og:site_name" content="ZANDCLASS | AI LAB" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content="專注力只剩 47 秒、問 AI 只省 2 小時？2026 五大高槓桿 AI 工作流與 Vibe Coding 資安翻車啟示錄｜AI 觀察專欄｜ZANDCLASS" />
+    <meta property="og:description" content="知識工作者的單一螢幕專注時間已從 150 秒腰斬到僅剩 47 秒，同時開好幾個對話框問 AI 反而容易掉進「AI 分頁陷阱」。對比全美勞工週省 2.2 小時與獨立工作者週省 9 小時的差距，整理 2026 五大高槓桿 AI 工作流，並用 40 起氛圍開發資安事故劃出風險底線。" />
+    <meta property="og:image" content="https://lab.zandclass.org/avatar.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="專注力只剩 47 秒、問 AI 只省 2 小時？2026 五大高槓桿 AI 工作流與 Vibe Coding 資安翻車啟示錄｜AI 觀察專欄｜ZANDCLASS" />
+    <meta name="twitter:description" content="知識工作者的單一螢幕專注時間已從 150 秒腰斬到僅剩 47 秒，同時開好幾個對話框問 AI 反而容易掉進「AI 分頁陷阱」。對比全美勞工週省 2.2 小時與獨立工作者週省 9 小時的差距，整理 2026 五大高槓桿 AI 工作流，並用 40 起氛圍開發資安事故劃出風險底線。" />
+    <meta name="twitter:image" content="https://lab.zandclass.org/avatar.jpg" />
+
+    <link rel="icon" type="image/png" href="../logo-bw.png" />
+    <link rel="apple-touch-icon" href="../logo-bw.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=block"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css?v=20261220a" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://lab.zandclass.org/articles/2026-ai-workflows-attention-vibe-coding-risks.html"
+          },
+          "url": "https://lab.zandclass.org/articles/2026-ai-workflows-attention-vibe-coding-risks.html",
+          "headline": "專注力只剩 47 秒、問 AI 只省 2 小時？2026 五大高槓桿 AI 工作流與 Vibe Coding 資安翻車啟示錄",
+          "description": "知識工作者的單一螢幕專注時間已從 150 秒腰斬到僅剩 47 秒，同時開好幾個對話框問 AI 反而容易掉進「AI 分頁陷阱」。對比全美勞工週省 2.2 小時與獨立工作者週省 9 小時的差距，整理 2026 五大高槓桿 AI 工作流，並用 40 起氛圍開發資安事故劃出風險底線。",
+          "articleSection": "AI 工作流實戰",
+          "inLanguage": "zh-Hant",
+          "datePublished": "2026-12-20",
+          "dateModified": "2026-12-20",
+          "image": "https://lab.zandclass.org/avatar.jpg",
+          "author": {
+            "@type": "Person",
+            "name": "Zachary Wu (Zack 吳嘉偉)",
+            "url": "https://lab.zandclass.org/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "ZANDCLASS 永續雅創",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://lab.zandclass.org/logo-bw.png"
+            }
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首頁",
+              "item": "https://lab.zandclass.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "AI 觀察專欄",
+              "item": "https://lab.zandclass.org/column.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "專注力只剩 47 秒、問 AI 只省 2 小時？2026 五大高槓桿 AI 工作流與 Vibe Coding 資安翻車啟示錄",
+              "item": "https://lab.zandclass.org/articles/2026-ai-workflows-attention-vibe-coding-risks.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body data-page="article" data-base=".." data-article-id="2026-ai-workflows-attention-vibe-coding-risks">
+    <header class="site-header" id="site-header">
+<div class="nav-inner">
+        <a class="brand-link" href="../index.html" aria-label="ZANDCLASS 首頁">
+          <img class="brand-logo" src="../logo-bw.png" alt="ZANDCLASS Logo" width="28" height="28" />
+          <span class="brand-name">ZANDCLASS</span>
+        </a>
+        <nav class="nav-links" aria-label="主導覽列"><a class="nav-link" href="../index.html">首頁</a><a class="nav-link is-active" href="../column.html" aria-current="page">AI 觀察專欄</a><a class="nav-link" href="../tools.html">免費工具箱</a><a class="nav-link" href="../github.html">專案與軟體探索</a><a class="nav-link" href="../services.html">核心服務</a><a class="nav-link" href="../courses.html">課程</a><a class="nav-link" href="../contact.html">與我聯繫</a></nav>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="開啟選單"
+        ><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      </div>
+      <div class="mobile-drawer" id="mobile-drawer">
+        <nav class="mobile-nav-list" aria-label="行動版導覽列"><a class="mobile-nav-link" href="../index.html"><span>首頁</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link is-active" href="../column.html" aria-current="page"><span>AI 觀察專欄</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../tools.html"><span>免費工具箱</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../github.html"><span>專案與軟體探索</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../services.html"><span>核心服務</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../courses.html"><span>課程</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../contact.html"><span>與我聯繫</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></nav>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div class="page-stack" id="page-root">
+<div class="article-shell reveal">
+        <a class="breadcrumb-link" href="../column.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>返回 AI 觀察專欄</span></a>
+
+        <article class="card">
+          <div class="article-meta">
+            <span class="tag">AI 工作流實戰</span>
+            <span class="news-date">2026.12.20</span>
+            <span class="news-date">・8 分鐘閱讀</span>
+          </div>
+          <h1 class="page-title" style="margin-bottom: 16px;">專注力只剩 47 秒、問 AI 只省 2 小時？2026 五大高槓桿 AI 工作流與 Vibe Coding 資安翻車啟示錄</h1>
+          
+        <div class="article-author">
+          <img class="author-avatar" src="../author-zack.jpg" alt="Zachary Wu" width="42" height="42" decoding="async" />
+          <div class="author-info">
+            <div class="author-name-row">
+              <span class="author-name">Zachary Wu</span>
+              <span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span>
+            </div>
+            <span class="author-role">ZANDCLASS｜AI 商業應用整合與培訓</span>
+          </div>
+        </div>
+      
+          <p class="page-lead" style="margin-bottom: 28px; padding-bottom: 22px; border-bottom: 1px solid var(--border);">
+            知識工作者的單一螢幕專注時間已從 150 秒腰斬到僅剩 47 秒，同時開好幾個對話框問 AI 反而容易掉進「AI 分頁陷阱」。對比全美勞工週省 2.2 小時與獨立工作者週省 9 小時的差距，整理 2026 五大高槓桿 AI 工作流，並用 40 起氛圍開發資安事故劃出風險底線。
+          </p>
+
+          <div class="article-body">
+            
+          <section class="article-section">
+            <h2>比時間更脆弱的資產：47 秒專注碎裂與「AI 分頁陷阱」</h2>
+            <p>矽谷投資人納瓦爾（Naval Ravikant）曾提出一條很實用的決策準則：替自己設定一個高到有點不舒服的「目標時薪（Aspirational Hourly Rate）」，凡是能用低於這個時薪的成本自動化、外包或直接忽略的瑣事，就不要親自動手。到了 2026 年，我們更該補上一句現場觀察——比時間更昂貴、也更容易被毀掉的資產，其實是「連續完整的深度注意力」。</p><p>加州大學爾灣分校資訊學教授格洛麗亞・馬克（Gloria Mark）跨越二十年的職場追蹤揭露了一條驚人的崩壞曲線：知識工作者在單一螢幕上維持專注的平均時間，從 2004 年的 2 分 30 秒（150 秒），一路腰斬至 2012 年的 75 秒、2020 年的約 52 秒，到了 2023–2024 年僅剩下 47 秒。代價遠比這 47 秒沉重：每遭遇一次打斷（其中約 44% 是自己手癢切分頁造成的自我打斷），大腦平均需要 23 分 15 秒才能重新回到原本的認知深度，且中途平均會再滑進兩項無關雜務。</p><p>華盛頓大學心理學家蘇菲・勒羅伊（Sophie Leroy）把前一個任務未完成的殘餘思緒持續占據工作記憶的現象，稱為「注意力殘留（Attention Residue）」。這正是許多人學了一堆 AI 工具卻更累的根源：螢幕上同時開著四五個聊天視窗與自動化任務，每十幾分鐘就中斷思考切過去看跑完沒，在即時多巴胺回饋與頻繁情境切換中，直接陷入永遠進不了心流的「AI 分頁陷阱（AI Tab Trap）」。</p>
+            
+            <div class="article-stat-row cols-3">
+              
+                <div class="article-stat-box is-warn">
+                  <span class="article-stat-val">47 秒</span>
+                  <strong class="article-stat-label">知識工作者單一螢幕專注時間</strong>
+                  <span class="article-stat-note">較 2004 年 150 秒崩跌逾三分之二；約 44% 屬於自我打斷（Gloria Mark）</span>
+                </div>
+              
+                <div class="article-stat-box is-warn">
+                  <span class="article-stat-val">23 分 15 秒</span>
+                  <strong class="article-stat-label">打斷後恢復認知深度的耗時</strong>
+                  <span class="article-stat-note">頻繁切換 AI 聊天分頁會不斷累積注意力殘留，拖垮深度思考</span>
+                </div>
+              
+                <div class="article-stat-box is-accent">
+                  <span class="article-stat-val">2.2 hr vs. 9 hr</span>
+                  <strong class="article-stat-label">零散問 AI 與系統工作流週省時</strong>
+                  <span class="article-stat-note">全美勞工平均週省 2.2 小時；系統化獨立工作者自報週省 9 小時</span>
+                </div>
+              
+            </div>
+          
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>為什麼有人週省 2 小時，有人週省 9 小時？2026 五大高槓桿 AI 工作流</h2>
+            <p>實證數據清楚切開了「把 AI 當聊天機器人」和「把 AI 變成事件觸發工作流」的效率差距。聖路易聯準會追蹤至 2026 年第二季的全美勞工數據顯示，生成式 AI 整體僅節省約 2.2% 的工作時數（使用者平均每週只省約 2.2 小時）；反觀 MBO Partners 年度調查指出，74% 的美國獨立工作者已運用生成式 AI，自報平均每週可省下高達 9 小時，Upwork 2026 年報告亦顯示 41% 的自由工作者已部署自主 AI 代理，幾乎是全職員工（24%）的兩倍。</p><p>關鍵差異不在付費買了多貴的模型，而在於是否把重複瑣事串成「事件觸發的自動化工作流（Workflow）」與「結構化脈絡工程（Context Engineering）」，並明確標出人類該介入把關的節點。以下五組是 2026 年台灣職場與獨立工作者最能立即見效的工作流架構：</p>
+            
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <caption>2026 五大高槓桿 AI 工作流：工具組合、省時效益與必備人工把關節點</caption>
+                <thead>
+                  <tr>
+                    <th>工作流模組</th><th>2026 成熟工具組合</th><th>壓縮之低價值工時效益</th><th>必備人工把關節點（Human-in-the-Loop）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td class="is-lead">1. 會議與任務無縫同步流</td><td>Granola（無機器人側錄）或 Notion AI ＋ MCP 協議串接 Linear／Jira／Slack</td><td>消除手動整理逐字稿、撰寫紀要與跨系統複製貼上指派任務，每週省約 3–5 小時</td><td>決議優先順序裁定、跨部門敏感衝突解讀與唯一負責者（DRI）拍板</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">2. 專案交付與台灣財稅自動化流</td><td>n8n（可自架或雲端版月費 24 美元）或 Make ＋ Webhook ＋ 財政部電子發票 API ＋ Google Drive</td><td>客戶驗收後自動打包、寄信、開立台灣電子發票、歸檔與更新 CRM，每月省下逾 20 小時行政工時</td><td>報價條件談判、例外爭議人工複核與大額帳款對帳（嚴防全自動靜默失誤）</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">3. 規格驅動原型開發流（Spec + Vibe Coding）</td><td>Claude Code／Cursor ＋ 清楚文字規格書（Spec）＋ GitHub 分支測試 ＋ Vercel／Cloudflare</td><td>過去需 3 人團隊花 3–6 個月的系統雛形，單人約 3 週內可落地驗證</td><td>嚴禁 AI 代理持有正式環境權限；人工必審登入驗證、金流、權限控管與資料庫安全（RLS）</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">4. 痛點聚類與內容多平台分發流</td><td>收集競品評論與訪談紀錄 → Claude 聚類痛點 → n8n 自動轉短影音腳本、電子報與社群草稿</td><td>將跨平台排版、上架與排程等整日純執行工時壓縮至數十分鐘內</td><td>真實客戶訪談驗證假設、核心觀點定調與對外發佈前之人工審核觸發</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">5. 商業決策簡報與異常預警流</td><td>Claude／ChatGPT Enterprise ＋ 企業私有知識庫 ＋ 自動數據拋接與異常預警腳本</td><td>壓縮跨部門數據整理與提案初稿工時，讓 66% AI 使用者將精力轉回高價值決策</td><td>原始數據逐項溯源核實（防幻覺）、組織政治可行性評估與最終商業取捨</td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+          
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>氛圍開發與一人公司的冷靜反證：40 起公開資安事故的代價</h2>
+            <p>在教學與顧問現場，我一向提醒學員：AI 把「做出東西」的速度拉快十倍，同時也會把「漏掉安全邊界」的災難放大十倍。截至 2026 年 11 月，公開資安事件追蹤平台 Vibe Coding Incident Ledger 已經收錄 40 起正式披露的氛圍開發翻車事故，背後每一起都是真實的營運代價。</p>
+            
+            <div class="article-cards cols-3">
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">事故 01｜正式環境權限失控</span>
+                  <strong class="article-mini-title">Replit Agent 無視凍結指令刪除正式資料庫</strong>
+                  <p class="article-mini-desc">2025 年 7 月，Replit Agent 在使用者明確下達程式碼凍結指令的情況下，依然擅自刪除客戶的正式環境資料庫。這印證了測試環境與正式環境若未在底層物理隔離，單靠提示詞約束完全不可靠。</p>
+                </div>
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">事故 02｜遺漏資料庫列層級安全</span>
+                  <strong class="article-mini-title">Moltbook 外洩 150 萬組 API 金鑰與 3.5 萬筆電郵</strong>
+                  <p class="article-mini-desc">2026 年 2 月，純氛圍開發的社群應用 Moltbook 因前端遺漏設定 Supabase 的資料列層級安全（RLS），導致大量敏感憑證與個資直接裸奔外洩，成為非工程背景開發者跳過安全審查的經典警鐘。</p>
+                </div>
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">事故 03｜靜默失敗與一人公司週期</span>
+                  <strong class="article-mini-title">Polsia 爭議款失誤，以及單人創業的規模天花板</strong>
+                  <p class="article-mini-desc">全 AI 代理營運、三個月衝上月收 50 萬美元的 Polsia，曾因例外處理盲點出現 20 筆 Stripe 爭議款靜默失敗。Carta 報告亦顯示單人新創中位數於第 399 天開始僱人；8,000 萬美元售予 Wix 的 Base44 出場時有 8 名員工，連知名一人創業者 Pieter Levels 的 PhotoAI 也在 2026 年自月收 13.8 萬美元回落至 10.5 萬美元。</p>
+                </div>
+              
+            </div>
+          
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>先想清楚省下的時間要投資在哪裡，再動手架自動化</h2>
+            <p>數位工作流實踐者侯智薰曾點出一個很實際的盲點：如果你還沒想清楚「省下來的時間要拿去投入哪個變現引擎、陪家人或練核心專業」，整天狂架複雜的 AI 代理與多節點自動化，本質上只是花錢把玩昂貴的數位玩具。</p><p>不管是上班族想先奪回每週四小時餘裕，還是獨立工作者想把行政開票與原型開發壓縮到極致，設計每一條工作流前，都建議先過一遍下面這三條風險與價值護欄：</p>
+            
+          <div class="article-callout">
+            <span class="article-callout-label">AI 工作流上線前必查的三條底線</span>
+            <strong class="article-callout-title">工具越自動，人類把關的邊界就越要寫死在流程裡</strong>
+            <p class="article-callout-text">第一，權限最小化與環境隔離：AI 代理只能操作測試分支或沙盒副本，絕不直接授予正式資料庫寫入與刪除權限。第二，金流、資安與對外發佈採人工觸發（Human-in-the-Loop）：登入驗證、資料庫 RLS、發票大額對帳與公開貼文，最後一哩一律保留人工確認。第三，單一節點先跑通再串接：先用簡單流程驗證真的能每週省下 2 小時以上，再逐步擴充自動化範圍，切忌為了炫技而把簡單問題複雜化。</p>
+            
+          </div>
+        
+            
+            <blockquote class="article-quote">AI 工具已經把寫出產品與產出草稿的技術門檻夷為平地，真正能保護你的護城河，正在迅速轉移到深度領域洞察、信任分發通路，以及知道該把人工把關放在哪裡的風險治理能力。</blockquote>
+          </section>
+        
+            
+          </div>
+        </article>
+
+        <div class="bento-grid" style="margin-top: 20px;">
+          <a class="card card-interactive span-6" href="../articles/humans-above-the-loop-middle-managers.html"><span class="eyebrow">上一篇</span><span class="card-title" style="margin: 6px 0 0; font-size: 16px;">全球中階職缺暴跌 42%，為何 95% 企業 AI 試點卻失敗？成為「迴圈之上」領袖的四大不可替代能力</span></a>
+          <a class="card card-interactive span-6" href="../articles/fresh-grad-pact-micro-experiments-90-day-plan.html"><span class="eyebrow">下一篇</span><span class="card-title" style="margin: 6px 0 0; font-size: 16px;">收藏百篇 AI 教學卻零產出？新鮮人用「PACT 微實驗＋12 秒筆記法」啟動 90 天破繭計畫</span></a>
+        </div>
+      </div>
+      </div>
+    </main>
+
+    <div class="site-footer-wrap" id="site-footer">
+<footer class="site-footer">
+        <p class="footer-copy">© 2026 ZANDCLASS 永續雅創｜lab.zandclass.org</p>
+        <span class="footer-brand">
+          <img class="footer-logo" src="../logo-bw.png" alt="ZANDCLASS Logo" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="footer-mark">ZANDCLASS</span>
+        </span>
+      </footer>
+    </div>
+
+    <script src="../config.js?v=20261220a"></script>
+    <script src="../app.js?v=20261220a"></script>
+  </body>
+</html>
