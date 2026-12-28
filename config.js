@@ -88,8 +88,6 @@ window.SITE_CONFIG = {
       "AI 安全與系統"
     ],
     "vocusUrl": "https://vocus.cc/salon/aigc",
-    "followItUrl": "https://follow.it/zandclass-ai-lab-ai?leanpub",
-    "rssUrl": "./rss.xml",
     "items": [
       {
         "id": "ai-era-taiwan-wealth-ladder-reshape",

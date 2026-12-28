@@ -4,7 +4,6 @@
 
 - 創辦人與作者：吳嘉偉（Zachary Wu / Zack）— Zack｜AI 商業應用整合與培訓｜影音製作人
 - 網站網址：https://lab.zandclass.org/
-- RSS 訂閱源（支援閱讀器與 Email 自動推播）：https://lab.zandclass.org/rss.xml
 - 完整純文字知識庫：https://lab.zandclass.org/llms-full.txt
 - 官方聯絡信箱：contact@zandclass.org
 - 品牌主站：https://zandclass.org/

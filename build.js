@@ -12,10 +12,9 @@
  *        ./tool-guides/<id>.html
  *   3. Rich Schema.org JSON-LD per page (Person, Organization, WebSite,
  *      Article, SoftwareApplication, Service, Course, BreadcrumbList, Book)
- *   4. AI Search, Syndication & Crawler discovery files:
+ *   4. AI Search & Crawler discovery files:
  *        ./robots.txt
  *        ./sitemap.xml
- *        ./rss.xml
  *        ./llms.txt
  *        ./llms-full.txt
  *
@@ -30,7 +29,7 @@ const path = require("path");
 const vm = require("vm");
 
 const ROOT = __dirname;
-const ASSET_VERSION = "20261228b";
+const ASSET_VERSION = "20261229a";
 
 const configSource = fs.readFileSync(path.join(ROOT, "config.js"), "utf8");
 const appSource = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
@@ -236,7 +235,6 @@ function buildHtmlDocument({
     <meta name="robots" content="${escHtml(robotsMeta)}" />
     <meta name="theme-color" content="#1b1f21" />
     <link rel="canonical" href="${escHtml(canonicalUrl)}" />
-    <link rel="alternate" type="application/rss+xml" href="${SITE_ORIGIN}/rss.xml" title="${escHtml(CFG.profile.title)} — ${escHtml(CFG.column.title)} RSS" />
     <link rel="alternate" type="text/plain" href="${SITE_ORIGIN}/llms.txt" title="LLMs.txt — AI 網站導覽" />
 
     <!-- Open Graph / Social Sharing -->
@@ -944,7 +942,6 @@ function buildLlmsTxt() {
   lines.push("");
   lines.push(`- 創辦人與作者：吳嘉偉（Zachary Wu / Zack）— ${CFG.profile.subtitle}`);
   lines.push(`- 網站網址：${SITE_ORIGIN}/`);
-  lines.push(`- RSS 訂閱源（支援閱讀器與 Email 自動推播）：${SITE_ORIGIN}/rss.xml`);
   lines.push(`- 完整純文字知識庫：${SITE_ORIGIN}/llms-full.txt`);
   lines.push(`- 官方聯絡信箱：${CFG.site.email}`);
   if (CFG.site.legacyWebsite) {
@@ -1186,137 +1183,14 @@ function buildLlmsFullTxt() {
   fs.writeFileSync(path.join(ROOT, "llms-full.txt"), lines.join("\n"), "utf8");
 }
 
-function renderArticleEmailSafeHtml(article, articleUrl) {
-  const parts = [];
-  if (article.summary) {
-    parts.push(
-      `<blockquote style="margin:0 0 18px 0;padding:12px 16px;background:#f6f5f1;border-left:4px solid #1b1f21;color:#333;line-height:1.7;"><strong>核心摘要：</strong>${escHtml(article.summary)}</blockquote>`
-    );
-  }
-
-  for (const sec of article.sections || []) {
-    if (sec.heading) {
-      parts.push(`<h2 style="margin:22px 0 10px 0;font-size:18px;color:#1b1f21;">${escHtml(sec.heading)}</h2>`);
-    }
-    for (const p of sec.paragraphs || []) {
-      parts.push(`<p style="margin:0 0 12px 0;line-height:1.8;color:#262626;">${escHtml(p)}</p>`);
-    }
-    if (sec.statRow && sec.statRow.length) {
-      parts.push(
-        `<ul style="margin:0 0 14px 0;padding-left:20px;line-height:1.75;color:#262626;">` +
-          sec.statRow
-            .map((st) => `<li><strong>${escHtml(st.value)}</strong> — ${escHtml(st.label)}${st.note ? `（${escHtml(st.note)}）` : ""}</li>`)
-            .join("") +
-          `</ul>`
-      );
-    }
-    if (sec.bullets && sec.bullets.length) {
-      parts.push(
-        `<ul style="margin:0 0 14px 0;padding-left:20px;line-height:1.75;color:#262626;">` +
-          sec.bullets
-            .map((b) => `<li>${b.term ? `<strong>${escHtml(b.term)}</strong> ` : ""}${escHtml(b.text)}</li>`)
-            .join("") +
-          `</ul>`
-      );
-    }
-    if (sec.cards && sec.cards.length) {
-      parts.push(
-        `<ul style="margin:0 0 14px 0;padding-left:20px;line-height:1.75;color:#262626;">` +
-          sec.cards
-            .map((c) => `<li><strong>${c.tag ? `[${escHtml(c.tag)}] ` : ""}${escHtml(c.title)}</strong>：${escHtml(c.desc)}</li>`)
-            .join("") +
-          `</ul>`
-      );
-    }
-    if (sec.callout && (sec.callout.title || sec.callout.text)) {
-      parts.push(
-        `<div style="margin:12px 0 14px 0;padding:12px 14px;background:#f8f9fa;border:1px solid #e2e5e9;border-radius:8px;line-height:1.7;">` +
-          (sec.callout.title ? `<div style="font-weight:700;margin-bottom:4px;">${escHtml(sec.callout.title)}</div>` : "") +
-          (sec.callout.text ? `<div>${escHtml(sec.callout.text)}</div>` : "") +
-          `</div>`
-      );
-    }
-    for (const p of sec.afterParagraphs || []) {
-      parts.push(`<p style="margin:0 0 12px 0;line-height:1.8;color:#262626;">${escHtml(p)}</p>`);
-    }
-    if (sec.quote) {
-      parts.push(
-        `<blockquote style="margin:12px 0 14px 0;padding:8px 14px;border-left:3px solid #999;color:#444;font-style:italic;">${escHtml(sec.quote)}</blockquote>`
-      );
-    }
-  }
-
-  parts.push(
-    `<p style="margin:24px 0 0 0;padding-top:14px;border-top:1px solid #e5e5e5;"><a href="${escHtml(articleUrl)}" style="color:#1d4ed8;font-weight:600;text-decoration:none;">前往 ZANDCLASS | AI LAB 閱讀完整互動圖表版本 →</a></p>`
-  );
-
-  return parts.join("\n").replace(/]]>/g, "]]]]><![CDATA[>");
-}
-
-function buildRssXml() {
-  const articles = [...(CFG.column.items || [])];
-  // Sort newest first by ISO date while keeping original order for same-day series
-  articles.sort((a, b) => toIsoDate(b.date).localeCompare(toIsoDate(a.date)));
-
-  const itemsXml = articles
-    .map((article, idx) => {
-      const url = `${SITE_ORIGIN}/articles/${encodeURIComponent(article.id)}.html`;
-      const iso = toIsoDate(article.date);
-      // Offset minutes slightly so same-day series articles keep distinct deterministic pubDates
-      const minutes = String(Math.max(0, 59 - (idx % 60))).padStart(2, "0");
-      const pubDate = new Date(`${iso}T09:${minutes}:00+08:00`).toUTCString();
-      const contentHtml = renderArticleEmailSafeHtml(article, url);
-      return `    <item>
-      <title>${escXml(article.title)}</title>
-      <link>${escXml(url)}</link>
-      <guid isPermaLink="true">${escXml(url)}</guid>
-      <pubDate>${escXml(pubDate)}</pubDate>
-      <dc:creator>${escXml("Zachary Wu (Zack 吳嘉偉)")}</dc:creator>
-      <category>${escXml(article.category || CFG.column.title)}</category>
-      <description>${escXml(article.summary || "")}</description>
-      <content:encoded><![CDATA[${contentHtml}]]></content:encoded>
-    </item>`;
-    })
-    .join("\n");
-
-  const newestDate = articles.length
-    ? new Date(`${toIsoDate(articles[0].date)}T09:59:00+08:00`).toUTCString()
-    : new Date().toUTCString();
-
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"
-  xmlns:atom="http://www.w3.org/2005/Atom"
-  xmlns:content="http://purl.org/rss/1.0/modules/content/"
-  xmlns:dc="http://purl.org/dc/elements/1.1/">
-  <channel>
-    <title>${escXml(`${CFG.profile.title} — ${CFG.column.title}`)}</title>
-    <link>${escXml(`${SITE_ORIGIN}/column.html`)}</link>
-    <description>${escXml(CFG.column.lead)}</description>
-    <language>zh-Hant-TW</language>
-    <lastBuildDate>${escXml(newestDate)}</lastBuildDate>
-    <atom:link href="${escXml(`${SITE_ORIGIN}/rss.xml`)}" rel="self" type="application/rss+xml" />
-    <image>
-      <url>${escXml(`${SITE_ORIGIN}/logo-bw.png`)}</url>
-      <title>${escXml(`${CFG.profile.title} — ${CFG.column.title}`)}</title>
-      <link>${escXml(`${SITE_ORIGIN}/`)}</link>
-    </image>
-${itemsXml}
-  </channel>
-</rss>
-`;
-  fs.writeFileSync(path.join(ROOT, "rss.xml"), xml, "utf8");
-  return articles.length;
-}
-
 /* ==========================================================================
    Run Build
    ========================================================================== */
 const sitemapEntries = buildAllPages();
 buildRobotsTxt();
 buildSitemapXml(sitemapEntries);
-const rssCount = buildRssXml();
 buildLlmsTxt();
 buildLlmsFullTxt();
 
 console.log(`Built ${sitemapEntries.length} canonical static HTML pages + legacy shells.`);
-console.log(`Generated robots.txt, sitemap.xml (${sitemapEntries.length} URLs), rss.xml (${rssCount} items), llms.txt, and llms-full.txt.`);
+console.log(`Generated robots.txt, sitemap.xml (${sitemapEntries.length} URLs), llms.txt, and llms-full.txt.`);

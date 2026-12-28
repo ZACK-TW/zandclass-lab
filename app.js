@@ -172,19 +172,10 @@
         )} Logo" width="22" height="22" loading="lazy" decoding="async" />`
       : "";
 
-    const followUrl = cfg.column && cfg.column.followItUrl;
-    const footerSubscribeHtml = followUrl
-      ? `<a class="footer-follow-link" ${linkAttrs(followUrl)} title="透過 Follow.it 免費訂閱新文章 Email 通知">
-           <img src="${esc(url("./followit-icon.png"))}" alt="Follow.it" width="16" height="16" loading="lazy" decoding="async" />
-           <span>訂閱新文章</span>
-         </a>`
-      : "";
-
     el.innerHTML = `
       <footer class="site-footer">
         <p class="footer-copy">${esc(cfg.site.copyright)}</p>
         <span class="footer-brand">
-          ${footerSubscribeHtml}
           ${logoHtml}
           <span class="footer-mark">${esc(cfg.site.name)}</span>
         </span>
@@ -857,19 +848,9 @@
               )
               .join("")}
           </div>
-          <div class="column-head-actions">
-            ${
-              cfg.column.followItUrl
-                ? `<a class="followit-pill-link" ${linkAttrs(cfg.column.followItUrl)} title="新文章發布時自動寄送到您的信箱">
-                    <img src="${esc(url("./followit-icon.png"))}" alt="Follow.it" width="18" height="18" decoding="async" />
-                    <span>免費 Email 訂閱</span>
-                  </a>`
-                : ""
-            }
-            <a class="section-more" ${linkAttrs(cfg.column.vocusUrl)}>
-              <span>方格子專欄存檔</span>${ICONS.arrowUpRight}
-            </a>
-          </div>
+          <a class="section-more" ${linkAttrs(cfg.column.vocusUrl)}>
+            <span>方格子專欄存檔</span>${ICONS.arrowUpRight}
+          </a>
         </div>
         <div class="bento-grid" id="column-grid"></div>
         <div id="column-pagination"></div>
@@ -1306,24 +1287,6 @@
       `
       : "";
 
-    const subscribeStripHtml = cfg.column.followItUrl
-      ? `
-        <div class="article-subscribe-strip">
-          <div class="article-subscribe-copy">
-            <img src="${esc(url("./followit-icon.png"))}" alt="Follow.it" width="26" height="26" loading="lazy" decoding="async" />
-            <div>
-              <strong>想在最新 AI 觀察發布時第一時間收到通知？</strong>
-              <span>輸入 Email 免費訂閱（透過 Follow.it 自動寄送，隨時可退訂）。</span>
-            </div>
-          </div>
-          <a class="followit-pill-link" ${linkAttrs(cfg.column.followItUrl)}>
-            <img src="${esc(url("./followit-icon.png"))}" alt="" width="16" height="16" aria-hidden="true" />
-            <span>免費訂閱通知</span>${ICONS.arrowUpRight}
-          </a>
-        </div>
-      `
-      : "";
-
     root.innerHTML = `
       <div class="article-shell reveal">
         <a class="breadcrumb-link" href="${esc(url("./column.html"))}">${ICONS.arrowLeft}<span>返回 AI 觀察專欄</span></a>
@@ -1349,7 +1312,6 @@
           <div class="article-body">
             ${sectionsHtml}
             ${extLinkHtml}
-            ${subscribeStripHtml}
           </div>
         </article>
 
