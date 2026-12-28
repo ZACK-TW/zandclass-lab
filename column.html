@@ -33,7 +33,7 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=block"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261228a" />
+    <link rel="stylesheet" href="./styles.css?v=20261228b" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -326,9 +326,15 @@
           <div class="filter-bar" id="column-filters" role="tablist" aria-label="專欄分類">
             <button type="button" class="filter-pill is-active" data-cat="全部">全部</button><button type="button" class="filter-pill" data-cat="AI 工作流實戰">AI 工作流實戰</button><button type="button" class="filter-pill" data-cat="演算法與內容">演算法與內容</button><button type="button" class="filter-pill" data-cat="AI 職場與轉型">AI 職場與轉型</button><button type="button" class="filter-pill" data-cat="AI 安全與系統">AI 安全與系統</button>
           </div>
-          <a class="section-more" href="https://vocus.cc/salon/aigc" target="_blank" rel="noopener noreferrer">
-            <span>方格子專欄存檔</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-          </a>
+          <div class="column-head-actions">
+            <a class="followit-pill-link" href="https://follow.it/zandclass-ai-lab-ai?leanpub" target="_blank" rel="noopener noreferrer" title="新文章發布時自動寄送到您的信箱">
+                    <img src="./followit-icon.png" alt="Follow.it" width="18" height="18" decoding="async" />
+                    <span>免費 Email 訂閱</span>
+                  </a>
+            <a class="section-more" href="https://vocus.cc/salon/aigc" target="_blank" rel="noopener noreferrer">
+              <span>方格子專欄存檔</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+          </div>
         </div>
         <div class="bento-grid" id="column-grid">
       <a class="card card-interactive news-card span-6" href="./articles/ai-era-taiwan-wealth-ladder-reshape.html">
@@ -1177,13 +1183,17 @@
 <footer class="site-footer">
         <p class="footer-copy">© 2026 ZANDCLASS 永續雅創｜lab.zandclass.org</p>
         <span class="footer-brand">
+          <a class="footer-follow-link" href="https://follow.it/zandclass-ai-lab-ai?leanpub" target="_blank" rel="noopener noreferrer" title="透過 Follow.it 免費訂閱新文章 Email 通知">
+           <img src="./followit-icon.png" alt="Follow.it" width="16" height="16" loading="lazy" decoding="async" />
+           <span>訂閱新文章</span>
+         </a>
           <img class="footer-logo" src="./logo-bw.png" alt="ZANDCLASS Logo" width="22" height="22" loading="lazy" decoding="async" />
           <span class="footer-mark">ZANDCLASS</span>
         </span>
       </footer>
     </div>
 
-    <script src="./config.js?v=20261228a"></script>
-    <script src="./app.js?v=20261228a"></script>
+    <script src="./config.js?v=20261228b"></script>
+    <script src="./app.js?v=20261228b"></script>
   </body>
 </html>
