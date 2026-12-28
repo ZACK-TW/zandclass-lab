@@ -2,7 +2,7 @@
  * ZANDCLASS (lab.zandclass.org) — 集中式全站內容與連結設定檔
  * ------------------------------------------------------------
  * 涵蓋：AI 觀察專欄（36 篇深度觀察文章）、免費程式工具箱（含使用說明頁）、
- * 專案、模型與軟體探索（含 8 大細分分類、共 104 項研究專案、開放模型與軟體）、
+ * 專案、模型與軟體探索（含 9 大細分分類、共 131 項研究專案、開放模型與軟體）、
  * 核心服務詳述、課程詳述、首頁著作與社群。
  */
 
@@ -4574,20 +4574,26 @@ window.SITE_CONFIG = {
   "githubExplore": {
     "eyebrow": "PROJECT & SOFTWARE EXPLORER",
     "title": "專案、模型與軟體探索",
-    "lead": "整理歷次研究、實測或評估導入工作流的 104 項 GitHub 開源專案、Hugging Face 模型、Agent 技能與 AI 軟體，依 8 個應用場景分類，點擊小卡直接前往原連結。",
+    "lead": "整理歷次研究、實測或評估導入工作流的 131 項 GitHub 開源專案、Hugging Face 模型、Agent 技能與 AI 軟體，依 9 個應用場景分類，點擊小卡直接前往原連結。",
     "homePageSize": 6,
     "categories": [
       {
         "id": "agent-skills",
         "shortName": "Agent 與規範",
         "name": "AI Agent 技能庫、設計系統與開發規範",
-        "desc": "MCP 瀏覽器控制、DESIGN.md、SVG 圖表設計、SOP 規範、AI 影視製片與互動書生成技能"
+        "desc": "MCP 瀏覽器控制、DESIGN.md、互動 SVG／狀態機圖解、Vibe Coding 護欄、Spec Kit 文件流與 AI 影視製片技能"
+      },
+      {
+        "id": "rag-knowledge",
+        "shortName": "RAG 與知識庫",
+        "name": "RAG 檢索、知識庫與文件管線",
+        "desc": "企業級 RAG 引擎、圖譜檢索、無向量編譯式 Markdown Wiki、本機混合搜尋、MCP 與文件批次抽取"
       },
       {
         "id": "video-production",
         "shortName": "AI 影音短劇",
         "name": "AI 短劇、影片剪輯與工作台",
-        "desc": "Agent 端到端製片、低顯存全模態生成工作台、AI 短劇漫劇、對話式剪輯與 Previs"
+        "desc": "Agent 端到端製片、即時串流數位人、低顯存全模態生成工作台、AI 短劇漫劇、對話式剪輯與 Previs"
       },
       {
         "id": "code-video",
@@ -4599,13 +4605,13 @@ window.SITE_CONFIG = {
         "id": "mocap-3d-cad",
         "shortName": "3D／動捕／CAD",
         "name": "動作捕捉、3D 建模、CAD 與空間視覺化",
-        "desc": "單目影片動捕、純 Rust 3D 引擎、單圖高精度 3D 生成、Text-to-CAD、Scan-to-BIM、3DGS 與互動地理空間"
+        "desc": "單目影片動捕、純 Rust 3D 引擎、單圖高精度 3D、3D 機械拆解與工廠模擬、Text-to-CAD、Scan-to-BIM 與 3DGS"
       },
       {
         "id": "image-design",
         "shortName": "影像與設計",
-        "name": "影像處理、去背、向量化與角色分層",
-        "desc": "純 Rust 開源修圖與 RAW 暗房、AI 去背、點陣轉 SVG、角色網格動畫與 4K 超解析"
+        "name": "影像處理、去背、向量化與開源字型",
+        "desc": "純 Rust 開源修圖與 RAW 暗房、AI 去背、點陣轉 SVG、角色網格動畫、4K 超解析與繁中開源商用字型"
       },
       {
         "id": "audio-music",
@@ -4617,7 +4623,7 @@ window.SITE_CONFIG = {
         "id": "voice-tts",
         "shortName": "語音與字幕",
         "name": "語音合成、有聲書、字幕與影音處理",
-        "desc": "極速語音合成與聲音克隆、開源 ASR 語音辨識與強制對齊、有聲書、本機 Whisper 與 FFmpeg"
+        "desc": "台灣口音與極速語音合成、聲音克隆、開源 ASR 語音辨識與強制對齊、有聲書、本機 Whisper 與 FFmpeg"
       },
       {
         "id": "open-models-tools",
@@ -4627,6 +4633,384 @@ window.SITE_CONFIG = {
       }
     ],
     "items": [
+      {
+        "id": "repo-ragflow",
+        "date": "2026.12.28",
+        "name": "infiniflow/ragflow",
+        "categoryId": "rag-knowledge",
+        "category": "RAG 檢索、知識庫與文件管線",
+        "language": "Go / Python",
+        "summary": "高人氣開源 Agent-Native RAG 引擎（95k+ Stars、Apache 2.0），核心強項為 DeepDoc 版面解析、依書本／法規／表格／手冊拆分的可解釋模板分片，以及視覺化原文引用定位。",
+        "href": "https://github.com/infiniflow/ragflow",
+        "tags": [
+          "企業級 RAG",
+          "95k+ Stars"
+        ]
+      },
+      {
+        "id": "repo-weknora",
+        "date": "2026.12.28",
+        "name": "Tencent/WeKnora",
+        "categoryId": "rag-knowledge",
+        "category": "RAG 檢索、知識庫與文件管線",
+        "language": "Go / Vue",
+        "summary": "騰訊開源 LLM 知識平台（40k+ Stars），整合 RAG、推理 Agent、自維護 Wiki 與內建 MCP Server，強調行號／字節級來源合規追溯，並提供 Lite 單檔輕量部署模式。",
+        "href": "https://github.com/Tencent/WeKnora",
+        "tags": [
+          "RAG＋MCP",
+          "40k+ Stars"
+        ]
+      },
+      {
+        "id": "repo-anything-llm",
+        "date": "2026.12.28",
+        "name": "Mintplex-Labs/anything-llm",
+        "categoryId": "rag-knowledge",
+        "category": "RAG 檢索、知識庫與文件管線",
+        "language": "JavaScript",
+        "summary": "免 Docker 桌面端與自架全功能 AI 知識工作台（69k+ Stars、MIT），支援部門 Workspace 權限隔離、內建 MCP Server 圖形管理介面與 Agent Skills 擴充。",
+        "href": "https://github.com/Mintplex-Labs/anything-llm",
+        "tags": [
+          "零 Docker 桌面",
+          "69k+ Stars"
+        ]
+      },
+      {
+        "id": "repo-openkb",
+        "date": "2026.12.28",
+        "name": "VectifyAI/OpenKB",
+        "categoryId": "rag-knowledge",
+        "category": "RAG 檢索、知識庫與文件管線",
+        "language": "Python",
+        "summary": "無向量庫編譯式 Markdown Wiki 知識庫引擎（5.1k+ Stars、Apache 2.0），支援 SHA-256 檔案指紋增量追蹤、短文 markitdown 與長 PDF PageIndex 樹狀索引、lint --fix 及 Skill Factory。",
+        "href": "https://github.com/VectifyAI/OpenKB",
+        "tags": [
+          "無向量 Wiki",
+          "PageIndex"
+        ]
+      },
+      {
+        "id": "repo-lightrag",
+        "date": "2026.12.28",
+        "name": "HKUDS/LightRAG",
+        "categoryId": "rag-knowledge",
+        "category": "RAG 檢索、知識庫與文件管線",
+        "language": "Python",
+        "summary": "EMNLP 2025 論文開源輕量知識圖譜 RAG（41k+ Stars、MIT），以 Local 實體細節＋Global 全域主題雙層檢索兼顧精準度與大局觀，並支援免整庫重建的增量圖譜合併。",
+        "href": "https://github.com/HKUDS/LightRAG",
+        "tags": [
+          "雙層圖譜 RAG",
+          "41k+ Stars"
+        ]
+      },
+      {
+        "id": "repo-dify",
+        "date": "2026.12.28",
+        "name": "langgenius/dify",
+        "categoryId": "rag-knowledge",
+        "category": "RAG 檢索、知識庫與文件管線",
+        "language": "Python",
+        "summary": "指標性開源 Agentic 工作流與知識庫平台（163k+ Stars），內建視覺化 Knowledge Pipeline、Parent-Child 父子分片、混合檢索＋Rerank 與 Metadata 前置硬過濾機制。",
+        "href": "https://github.com/langgenius/dify",
+        "tags": [
+          "知識管線平台",
+          "163k+ Stars"
+        ]
+      },
+      {
+        "id": "repo-qmd",
+        "date": "2026.12.28",
+        "name": "tobi/qmd",
+        "categoryId": "rag-knowledge",
+        "category": "RAG 檢索、知識庫與文件管線",
+        "language": "TypeScript",
+        "summary": "100% 本機離線混合搜尋 CLI（32k+ Stars、MIT），結合 SQLite FTS5 BM25、本地 GGUF 向量、RRF 與本地 Rerank，內建原生 qmd mcp 與非侵入式目錄樹語境掛載。",
+        "href": "https://github.com/tobi/qmd",
+        "tags": [
+          "本機混合搜尋",
+          "32k+ Stars"
+        ]
+      },
+      {
+        "id": "repo-markdown-kb",
+        "date": "2026.12.28",
+        "name": "jeff377/markdown-kb",
+        "categoryId": "rag-knowledge",
+        "category": "RAG 檢索、知識庫與文件管線",
+        "language": "C#",
+        "summary": "以 GitHub 倉庫作為儲存層的 .NET 10 Markdown 知識庫框架（MIT），結合 Push Webhook 自動重建 pgvector 混合搜尋索引，並原生支援 LINE Bot 與 GPT Actions 多通路查詢。",
+        "href": "https://github.com/jeff377/markdown-kb",
+        "tags": [
+          "GitHub 知識庫",
+          "LINE Bot 查詢"
+        ]
+      },
+      {
+        "id": "repo-knowledge-vault-starter",
+        "date": "2026.12.28",
+        "name": "chunchunl/knowledge-vault-starter",
+        "categoryId": "rag-knowledge",
+        "category": "RAG 檢索、知識庫與文件管線",
+        "language": "Python",
+        "summary": "Python 零依賴本機優先 Markdown 知識庫範本（MIT），嚴格禁止 Symlink 逃逸、內建雙向連結檢查與 unittest 測試，並輸出含起迄行號的段落級 index.jsonl 橋接 RAG。",
+        "href": "https://github.com/chunchunl/knowledge-vault-starter",
+        "tags": [
+          "零依賴 KB",
+          "行號 JSONL"
+        ]
+      },
+      {
+        "id": "repo-kele-ai-skills",
+        "date": "2026.12.23",
+        "name": "kuidream/kele-ai-skills",
+        "categoryId": "agent-skills",
+        "category": "AI Agent 技能庫、設計系統與開發規範",
+        "language": "Python / Skills",
+        "summary": "為 Vibe Coding 打造的專案初始化、架構梳理與工程護欄 Skill 庫（MIT），包含漸進式揭露規範、需求與程式碼行號對帳，以及 Cursor／Claude Code／Antigravity 跨宿主 Hook 適配。",
+        "href": "https://github.com/kuidream/kele-ai-skills",
+        "tags": [
+          "Vibe Coding 護欄",
+          "跨宿主 Hooks"
+        ]
+      },
+      {
+        "id": "repo-knowledge-app",
+        "date": "2026.12.23",
+        "name": "kuidream/Knowledge-App",
+        "categoryId": "agent-skills",
+        "category": "AI Agent 技能庫、設計系統與開發規範",
+        "language": "Markdown / Spec Kit",
+        "summary": "示範如何透過 Cursor＋GitHub Spec Kit 專案憲法（constitution.md）改寫寫程式流程，轉為純產出結構化中文 PRD 需求文件與 API 規格的 AI 工作流案例（無程式實作與授權，供流程參考）。",
+        "href": "https://github.com/kuidream/Knowledge-App",
+        "tags": [
+          "Spec Kit",
+          "AI 寫 PRD"
+        ]
+      },
+      {
+        "id": "repo-blackswan-ai-backend",
+        "date": "2026.12.23",
+        "name": "kuidream/blackSwan-AI-backend",
+        "categoryId": "open-models-tools",
+        "category": "開放模型、AI 開發環境與效率工具",
+        "language": "Go",
+        "summary": "Go（Gin＋WebSocket）＋PostgreSQL＋Redis 設計驅動 AI 演進式 RPG 後端原型，主打現實 IoT 映射與每日世界觀覆寫，含 SSOT Schema 與 AI 協作契約文件（早期原型、無授權）。",
+        "href": "https://github.com/kuidream/blackSwan-AI-backend",
+        "tags": [
+          "設計驅動原型",
+          "SSOT 契約"
+        ]
+      },
+      {
+        "id": "repo-docs-pythonfy-test",
+        "date": "2026.12.23",
+        "name": "kuidream/docs-pythonfy-test",
+        "categoryId": "rag-knowledge",
+        "category": "RAG 檢索、知識庫與文件管線",
+        "language": "Python",
+        "summary": "僅依賴 pdfplumber、requests 與 tqdm 的極簡 PDF 產品說明書批次參數抽取原型，經 LLM 轉出結構化 JSONL 與問答式 QA Markdown 知識庫（個人 PoC、無授權，供三段式前處理參考）。",
+        "href": "https://github.com/kuidream/docs-pythonfy-test",
+        "tags": [
+          "PDF 參數抽取",
+          "QA 知識庫 PoC"
+        ]
+      },
+      {
+        "id": "repo-reverse1999",
+        "date": "2026.12.23",
+        "name": "kuidream/reverse1999",
+        "categoryId": "code-video",
+        "category": "程式碼影片、動效與 2D 動畫",
+        "language": "TypeScript",
+        "summary": "致敬《重返未來：1999》暗黑橘金美學的 Remotion 4＋互動網頁原型雙工程範例，示範以連鎖時間軸與影格函式轉譯網頁動效並輸出 ProRes 4444 透明通道影片（UNLICENSED，僅供架構學習）。",
+        "href": "https://github.com/kuidream/reverse1999",
+        "tags": [
+          "Remotion 動效",
+          "透明通道輸出"
+        ]
+      },
+      {
+        "id": "repo-sensenova-realita",
+        "date": "2026.12.21",
+        "name": "OpenSenseNova/SenseNova-Realita",
+        "categoryId": "video-production",
+        "category": "AI 短劇、影片剪輯與工作台",
+        "language": "Python",
+        "summary": "商湯日日新基於 MiniMax-H3 蒸餾開源的即時串流音影同步數位人推論引擎，支援單圖輸入與 0.7 秒動作指令切換（24fps 串流；程式碼 Apache 2.0，權重受 MiniMax-H3 授權地區限制）。",
+        "href": "https://github.com/OpenSenseNova/SenseNova-Realita",
+        "tags": [
+          "即時串流數位人",
+          "MiniMax-H3 蒸餾"
+        ]
+      },
+      {
+        "id": "repo-anatomy",
+        "date": "2026.12.21",
+        "name": "wheresryan22/anatomy",
+        "categoryId": "agent-skills",
+        "category": "AI Agent 技能庫、設計系統與開發規範",
+        "language": "JavaScript / Skills",
+        "summary": "等角 SVG 互動圖解 Agent Skill 標竿（33k+ Stars、MIT、零 npm 依賴），將抽象演算法或機械原理具象為精密互動儀器，內建幾何防穿模稽核、WebGL 混合層並原生支援 Antigravity。",
+        "href": "https://github.com/wheresryan22/anatomy",
+        "tags": [
+          "等角互動圖解",
+          "33k+ Stars"
+        ]
+      },
+      {
+        "id": "repo-anima",
+        "date": "2026.12.21",
+        "name": "Garinmckayl/anima",
+        "categoryId": "agent-skills",
+        "category": "AI Agent 技能庫、設計系統與開發規範",
+        "language": "JavaScript / Skills",
+        "summary": "承襲 anatomy 引擎的生物、神經科學與藥理考據互動圖解 Skill（MIT、零執行期依賴），可直接抓取 RCSB／OPM 真實蛋白質 PDB 結構，強制引用來源並匯出 300／600 DPI 論文級圖檔。",
+        "href": "https://github.com/Garinmckayl/anima",
+        "tags": [
+          "生物藥理圖解",
+          "PDB 蛋白結構"
+        ]
+      },
+      {
+        "id": "repo-seecode",
+        "date": "2026.12.21",
+        "name": "Aryanutkarsh/SeeCode",
+        "categoryId": "agent-skills",
+        "category": "AI Agent 技能庫、設計系統與開發規範",
+        "language": "JavaScript / Skills",
+        "summary": "零依賴 JSON Spec 驅動的 45+ 種工程與商務動畫圖表引擎（1.3k+ Stars、MIT），大幅節省 Token、原生支援中日韓文換行與品牌色萃取，可匯入重繪 Mermaid、draw.io、SQL 與 OpenAPI。",
+        "href": "https://github.com/Aryanutkarsh/SeeCode",
+        "tags": [
+          "45+ 互動圖表",
+          "原生 CJK"
+        ]
+      },
+      {
+        "id": "repo-tinycharts",
+        "date": "2026.12.21",
+        "name": "tunglt1810/tinycharts",
+        "categoryId": "agent-skills",
+        "category": "AI Agent 技能庫、設計系統與開發規範",
+        "language": "JavaScript / Skills",
+        "summary": "28 種手繪奶油紙風格等角狀態機圖頁 Skill，每張圖綁定 Mermaid 狀態機並以窮舉與變異測試驗證流程邏輯（留意：採 PolyForm 非商用授權、綁定 Bun 且強制全英文）。",
+        "href": "https://github.com/tunglt1810/tinycharts",
+        "tags": [
+          "手繪狀態機",
+          "非商用授權"
+        ]
+      },
+      {
+        "id": "repo-teardown",
+        "date": "2026.12.21",
+        "name": "elvarofficial/teardown",
+        "categoryId": "mocap-3d-cad",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
+        "language": "JavaScript / Skills",
+        "summary": "3D 機械拆解模擬器與 60fps 影片 Agent Skill（5.5k+ Stars、MIT），以 Three.js＋esbuild 打包成 <1MB 離線互動 HTML，並內建純 Python 程式化機械音效合成與 -14 LUFS 自動混音。",
+        "href": "https://github.com/elvarofficial/teardown",
+        "tags": [
+          "3D 機械拆解",
+          "5.5k+ Stars"
+        ]
+      },
+      {
+        "id": "repo-machine-skill",
+        "date": "2026.12.21",
+        "name": "AirsupHQ/machine-skill",
+        "categoryId": "mocap-3d-cad",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
+        "language": "JavaScript / Skills",
+        "summary": "一句話生成 Three.js PBR 寫實物理機械互動模擬與 28 秒社群短片的 Agent Skill（MIT），內建熱力與流體求解器、Shader 即時實心剖面與「Break it」故障破壞模擬。",
+        "href": "https://github.com/AirsupHQ/machine-skill",
+        "tags": [
+          "PBR 物理模擬",
+          "即時剖面破壞"
+        ]
+      },
+      {
+        "id": "repo-factory-skill",
+        "date": "2026.12.21",
+        "name": "AirsupHQ/factory-skill",
+        "categoryId": "mocap-3d-cad",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
+        "language": "JavaScript / Skills",
+        "summary": "3D 移軸微縮工廠產線＋離散事件模擬（DES）Agent Skill（零依賴離線 HTML），內建 27 種實體比例機台與 29 種物料造型，支援即時增減機台與緩衝區做 What-if 產能瓶頸推演。",
+        "href": "https://github.com/AirsupHQ/factory-skill",
+        "tags": [
+          "3D 微縮工廠",
+          "DES 瓶頸模擬"
+        ]
+      },
+      {
+        "id": "repo-breezyvoice",
+        "date": "2026.12.21",
+        "name": "mtkresearch/BreezyVoice",
+        "categoryId": "voice-tts",
+        "category": "語音合成、有聲書、字幕與影音處理",
+        "language": "Python",
+        "summary": "聯發科研究院開源台灣國語與中英夾雜（Code-Switching）語音合成引擎（Apache 2.0），內建 g2pw 自動注音標註並支援行內手動指定破音字注音，適合台灣口音教學與口播製程。",
+        "href": "https://github.com/mtkresearch/BreezyVoice",
+        "tags": [
+          "台灣國語 TTS",
+          "破音字注音控制"
+        ]
+      },
+      {
+        "id": "repo-bakudaifont",
+        "date": "2026.12.21",
+        "name": "max32002/bakudaifont",
+        "categoryId": "image-design",
+        "category": "影像處理、去背、向量化與開源字型",
+        "language": "Open Font",
+        "summary": "「莫大毛筆字體」為青柳衡山毛筆字型的繁中補字版（SIL OFL 1.1 免費商用），補齊 24,896 字與教育部常用字，適合高張力書法大標與水墨視覺（建議優先取原筆畫 Regular 版）。",
+        "href": "https://github.com/max32002/bakudaifont",
+        "tags": [
+          "繁中毛筆字型",
+          "SIL OFL 1.1"
+        ]
+      },
+      {
+        "id": "repo-naikaifont",
+        "date": "2026.12.21",
+        "name": "max32002/naikaifont",
+        "categoryId": "image-design",
+        "category": "影像處理、去背、向量化與開源字型",
+        "language": "Open Font",
+        "summary": "「內海字體」為瀨戶字體繁體中文補字計畫（SIL OFL 1.1 免費商用），收錄高達 47,417 字元涵蓋台客粵語，圓潤活潑手寫筆觸清晰易讀，並另提供 4.45 MB 輕量 Lite 版與 WOFF2。",
+        "href": "https://github.com/max32002/naikaifont",
+        "tags": [
+          "圓潤手寫字型",
+          "SIL OFL 1.1"
+        ]
+      },
+      {
+        "id": "repo-jasonhandwriting",
+        "date": "2026.12.21",
+        "name": "jasonhandwriting/JasonHandwriting",
+        "categoryId": "image-design",
+        "category": "影像處理、去背、向量化與開源字型",
+        "language": "Open Font",
+        "summary": "「清松手寫體 1–9」台灣原生多風格免費商用手寫字型家族（SIL OFL 1.1），涵蓋圓潤、POP 海報粗字、行楷、Q 萌與文青等 9 種風格，並提供字距更自然的不等寬（p）版本。",
+        "href": "https://github.com/jasonhandwriting/JasonHandwriting",
+        "tags": [
+          "清松手寫 1–9",
+          "SIL OFL 1.1"
+        ]
+      },
+      {
+        "id": "repo-chenyuluoyan-thin",
+        "date": "2026.12.21",
+        "name": "Chenyu-otf/chenyuluoyan_thin",
+        "categoryId": "image-design",
+        "category": "影像處理、去背、向量化與開源字型",
+        "language": "Open Font",
+        "summary": "「辰宇落雁體 2.0」台灣人氣文青細手寫字型（2.5k+ Stars、SIL OFL 1.1 免費商用），2.0 版擴充至 9,000+ 字元符合 jf7000 標準與台客原住民族語羅馬字，適合大字級引言與留白排版。",
+        "href": "https://github.com/Chenyu-otf/chenyuluoyan_thin",
+        "tags": [
+          "文青細手寫體",
+          "SIL OFL 1.1"
+        ]
+      },
       {
         "id": "hf-mirage",
         "date": "2026.12.19",
@@ -4716,7 +5100,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.19",
         "name": "storytold/photocraft",
         "categoryId": "image-design",
-        "category": "影像處理、去背、向量化與角色分層",
+        "category": "影像處理、去背、向量化與開源字型",
         "language": "Rust",
         "summary": "Storytold / ArtCraft 團隊以純 Rust 從零重寫的開源跨平台影像編輯器（85k+ Stars、MIT／Apache-2.0），對標 Photoshop 圖層遮罩與 PSD 工作流，支援桌機、瀏覽器 WebAssembly 與繁體中文。",
         "href": "https://github.com/storytold/photocraft",
@@ -4786,7 +5170,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "toyxyz/toyxyz_RGBMocap",
         "categoryId": "mocap-3d-cad",
-        "category": "動作捕捉、3D 建模、CAD 與空間重建",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
         "language": "Python",
         "summary": "原生 Windows 單目影片動作捕捉工具（5.2k+ Stars），內建足部接觸修正、人形骨骼重定向並支援匯出 FBX / VMD。",
         "href": "https://github.com/toyxyz/toyxyz_RGBMocap",
@@ -4800,7 +5184,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "JiazhiShu/mobius-code",
         "categoryId": "mocap-3d-cad",
-        "category": "動作捕捉、3D 建模、CAD 與空間重建",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
         "language": "Research",
         "summary": "Möbius 統一動作語言模型（Motion-Language Model），橋接人體動作理解與生成兩大任務。",
         "href": "https://github.com/JiazhiShu/mobius-code",
@@ -4814,7 +5198,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "NVIDIA-Omniverse/usd-brep",
         "categoryId": "mocap-3d-cad",
-        "category": "動作捕捉、3D 建模、CAD 與空間重建",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
         "language": "C++",
         "summary": "NVIDIA Omniverse 開源 C++ 與 Python 函式庫，專為 OpenUSD 提供基於 NURBS 的 B-Rep 實體建模能力。",
         "href": "https://github.com/NVIDIA-Omniverse/usd-brep",
@@ -4828,7 +5212,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "awv-informatik/smlibpy",
         "categoryId": "mocap-3d-cad",
-        "category": "動作捕捉、3D 建模、CAD 與空間重建",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
         "language": "TypeScript",
         "summary": "面向幾何與 CAD 實體建模流程的程式化函式庫工具，適合搭配參數化 3D 模型生成研究。",
         "href": "https://github.com/awv-informatik/smlibpy",
@@ -4856,7 +5240,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "flowhmr/flowhmr",
         "categoryId": "mocap-3d-cad",
-        "category": "動作捕捉、3D 建模、CAD 與空間重建",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
         "language": "Python",
         "summary": "FlowHMR 官方實作：從單目影片生成符合物理合理性的 3D 人體動作捕捉模型。",
         "href": "https://github.com/flowhmr/flowhmr",
@@ -4870,7 +5254,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "xiaoerofficial021-collab/FlowHMR-Windows",
         "categoryId": "mocap-3d-cad",
-        "category": "動作捕捉、3D 建模、CAD 與空間重建",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
         "language": "Python",
         "summary": "FlowHMR 的 Windows 專用整合版，提供影片動作捕捉、即時 3D 預覽與動作檔一鍵匯出。",
         "href": "https://github.com/xiaoerofficial021-collab/FlowHMR-Windows",
@@ -4884,7 +5268,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "szTheory/exifcleaner",
         "categoryId": "image-design",
-        "category": "影像處理、去背、向量化與角色分層",
+        "category": "影像處理、去背、向量化與開源字型",
         "language": "TypeScript",
         "summary": "跨平台開源桌面工具，拖曳即可批次清除照片、影片與 PDF 中的 EXIF 隱私與裝置中繼資料。",
         "href": "https://github.com/szTheory/exifcleaner",
@@ -4898,7 +5282,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "visioncortex/vtracer",
         "categoryId": "image-design",
-        "category": "影像處理、去背、向量化與角色分層",
+        "category": "影像處理、去背、向量化與開源字型",
         "language": "Rust",
         "summary": "高速 Rust 開源點陣圖轉向量圖（SVG）引擎（7.7k+ Stars），支援彩色照片與插畫高保真向量化。",
         "href": "https://github.com/visioncortex/vtracer",
@@ -4912,7 +5296,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "darktable-org/darktable",
         "categoryId": "image-design",
-        "category": "影像處理、去背、向量化與角色分層",
+        "category": "影像處理、去背、向量化與開源字型",
         "language": "C",
         "summary": "專業開源攝影工作流與 RAW 數位暗房軟體（13.6k+ Stars），功能對標 Lightroom 的免費開源替代方案。",
         "href": "https://github.com/darktable-org/darktable",
@@ -4926,7 +5310,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "danielgatis/rembg",
         "categoryId": "image-design",
-        "category": "影像處理、去背、向量化與角色分層",
+        "category": "影像處理、去背、向量化與開源字型",
         "language": "Python",
         "summary": "經典開源 AI 圖像去背工具（26k+ Stars），支援命令列、Python API 與多模型切換，適合批次處理素材。",
         "href": "https://github.com/danielgatis/rembg",
@@ -4982,7 +5366,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "wrong-nebula/sculta",
         "categoryId": "mocap-3d-cad",
-        "category": "動作捕捉、3D 建模、CAD 與空間重建",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
         "language": "Rust",
         "summary": "僅 1.2 MB 的純 Rust AI Agent 專用 3D 建模引擎（24.4k+ Stars），支援 B-Rep、CLI 與 MCP，可獨立替代無頭 Blender。",
         "href": "https://github.com/wrong-nebula/sculta",
@@ -4996,7 +5380,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "tannerhelland/PhotoDemon",
         "categoryId": "image-design",
-        "category": "影像處理、去背、向量化與角色分層",
+        "category": "影像處理、去背、向量化與開源字型",
         "language": "Visual Basic",
         "summary": "免費免安裝的 Windows 專業級影像編輯器，輕巧高速且內建數百種修圖濾鏡與批次處理工具。",
         "href": "https://github.com/tannerhelland/PhotoDemon",
@@ -5010,7 +5394,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "louis-e/arnis",
         "categoryId": "mocap-3d-cad",
-        "category": "動作捕捉、3D 建模、CAD 與空間重建",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
         "language": "Rust",
         "summary": "透過 OpenStreetMap 真實地理資料，將全球任何城市街景高細節程序化生成為 Minecraft 3D 世界（19k+ Stars）。",
         "href": "https://github.com/louis-e/arnis",
@@ -5094,7 +5478,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "shinshin86/mesh-avatar-studio",
         "categoryId": "image-design",
-        "category": "影像處理、去背、向量化與角色分層",
+        "category": "影像處理、去背、向量化與開源字型",
         "language": "TypeScript",
         "summary": "結合 AI Coding Agent 與本地 WebGL 編輯器，將單張插畫快速轉成具備網格變形動態的 2D 虛擬形象（VTuber）。",
         "href": "https://github.com/shinshin86/mesh-avatar-studio",
@@ -5108,7 +5492,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "pascalorg/editor",
         "categoryId": "mocap-3d-cad",
-        "category": "動作捕捉、3D 建模、CAD 與空間重建",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
         "language": "TypeScript",
         "summary": "瀏覽器優先、對 AI Agent 友善的開源 3D 建築與 Scan-to-BIM 軟體（26.2k+ Stars），支援 WebGPU、MCP 與 CLI。",
         "href": "https://github.com/pascalorg/editor",
@@ -5164,7 +5548,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "img2threejs/img2threejs",
         "categoryId": "mocap-3d-cad",
-        "category": "動作捕捉、3D 建模、CAD 與空間重建",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
         "language": "Python",
         "summary": "將參考圖片重建為純程式碼、可動畫化的程序化 Three.js 3D 模型（23.1k+ Stars），大幅節省 Token 並具品質把關。",
         "href": "https://github.com/img2threejs/img2threejs",
@@ -5178,7 +5562,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "Sandflow-ai/sand3d",
         "categoryId": "mocap-3d-cad",
-        "category": "動作捕捉、3D 建模、CAD 與空間重建",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
         "language": "Python",
         "summary": "專為大型語言模型（LLM）設計的 Python 程序化 3D 建模框架，可銜接 Blender、CAD 與 USD 資產流程。",
         "href": "https://github.com/Sandflow-ai/sand3d",
@@ -5290,7 +5674,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "ArthurBrussee/brush",
         "categoryId": "mocap-3d-cad",
-        "category": "動作捕捉、3D 建模、CAD 與空間重建",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
         "language": "Rust",
         "summary": "跨平台純 Rust 實作的 3D Gaussian Splatting 重建與即時渲染引擎（5.4k+ Stars），無需複雜 CUDA 環境即可運行。",
         "href": "https://github.com/ArthurBrussee/brush",
@@ -5514,7 +5898,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "microsoft/MoGe",
         "categoryId": "mocap-3d-cad",
-        "category": "動作捕捉、3D 建模、CAD 與空間重建",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
         "language": "Python",
         "summary": "Microsoft CVPR 2025 Oral 論文開源實作：單張開放領域圖片的高精度單目深度與 3D 幾何估計模型。",
         "href": "https://github.com/microsoft/MoGe",
@@ -5570,7 +5954,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.14",
         "name": "earthtojake/text-to-cad",
         "categoryId": "mocap-3d-cad",
-        "category": "動作捕捉、3D 建模、CAD 與空間重建",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
         "language": "Python",
         "summary": "用文字與 AI Agent 設計實體工業產品（28.7k+ Stars），直接輸出標準 STEP / STL 機械工程 CAD 檔案。",
         "href": "https://github.com/earthtojake/text-to-cad",
@@ -5682,7 +6066,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.07",
         "name": "852wa/Anime2.5DRig",
         "categoryId": "image-design",
-        "category": "影像處理、去背、向量化與角色分層",
+        "category": "影像處理、去背、向量化與開源字型",
         "language": "JavaScript",
         "summary": "動漫角色 2.5D 骨骼綁定與分層動態驅動工具，適合將靜態角色原畫快速轉為可操控的虛擬形象。",
         "href": "https://github.com/852wa/Anime2.5DRig",
@@ -5696,7 +6080,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.07",
         "name": "shitagaki-lab/see-through",
         "categoryId": "image-design",
-        "category": "影像處理、去背、向量化與角色分層",
+        "category": "影像處理、去背、向量化與開源字型",
         "language": "Python",
         "summary": "AI 單圖自動分層拆解模型，可將平面插畫拆出透明背景與前景部件，大幅加速 Live2D 與 2.5D 動畫前製。",
         "href": "https://github.com/shitagaki-lab/see-through",
@@ -5794,7 +6178,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.05",
         "name": "gokayfem/shader-skills",
         "categoryId": "mocap-3d-cad",
-        "category": "動作捕捉、3D 建模、CAD 與空間重建",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
         "language": "GLSL / JS",
         "summary": "專為 AI Coding Agent 打造的 GLSL / Shadertoy / WebGL2 程式化視覺技能包，內建數學正確性驗證與渲染工程規範。",
         "href": "https://github.com/gokayfem/shader-skills",
@@ -5836,7 +6220,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.05",
         "name": "xikhar/papercraft",
         "categoryId": "image-design",
-        "category": "影像處理、去背、向量化與角色分層",
+        "category": "影像處理、去背、向量化與開源字型",
         "language": "TypeScript",
         "summary": "紙藝與立體材質風格的程式化視覺與互動實驗專案，為風格化影片與前端視覺提供參考範式。",
         "href": "https://github.com/xikhar/papercraft",
@@ -5850,7 +6234,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.04",
         "name": "kandinskylab/kandinsky-image-sr",
         "categoryId": "image-design",
-        "category": "影像處理、去背、向量化與角色分層",
+        "category": "影像處理、去背、向量化與開源字型",
         "language": "Python",
         "summary": "Kandinsky 開源高解析圖像超解析度放大模型，適合在 Colab GPU 上將 AI 分鏡靜圖批次升級至 4K 畫質。",
         "href": "https://github.com/kandinskylab/kandinsky-image-sr",
@@ -5864,7 +6248,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.04",
         "name": "kandinskylab/kandinsky-video-sr",
         "categoryId": "image-design",
-        "category": "影像處理、去背、向量化與角色分層",
+        "category": "影像處理、去背、向量化與開源字型",
         "language": "Python",
         "summary": "Kandinsky 開源影片超解析度增強模型，維持幀間時間一致性的同時大幅提升 AI 生成影片細節清晰度。",
         "href": "https://github.com/kandinskylab/kandinsky-video-sr",
@@ -5878,7 +6262,7 @@ window.SITE_CONFIG = {
         "date": "2026.12.01",
         "name": "ahujasid/mcp-for-blender",
         "categoryId": "mocap-3d-cad",
-        "category": "動作捕捉、3D 建模、CAD 與空間重建",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
         "language": "Python",
         "summary": "透過 MCP 協定讓 AI Agent 直接連結 Blender，以自然語言即時建立 3D 場景、調整光影材質並自動算圖。",
         "href": "https://github.com/ahujasid/mcp-for-blender",
@@ -5906,7 +6290,7 @@ window.SITE_CONFIG = {
         "date": "2026.11.29",
         "name": "Robbyant/lingbot-map-v2",
         "categoryId": "mocap-3d-cad",
-        "category": "動作捕捉、3D 建模、CAD 與空間重建",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
         "language": "Python",
         "summary": "螞蟻集團 Robbyant 團隊開源的單目 RGB 影像串流線上 3D 重建與空間建圖模型，適合空間計算與 3D 場景取景。",
         "href": "https://github.com/Robbyant/lingbot-map-v2",
@@ -6046,7 +6430,7 @@ window.SITE_CONFIG = {
         "date": "2026.11.27",
         "name": "antimatter15/splat",
         "categoryId": "mocap-3d-cad",
-        "category": "動作捕捉、3D 建模、CAD 與空間重建",
+        "category": "動作捕捉、3D 建模、CAD 與空間視覺化",
         "language": "JavaScript",
         "summary": "經典輕量瀏覽器端 3D Gaussian Splatting（.splat）即時渲染器，適合點雲空間展示與互動視覺研究。",
         "href": "https://github.com/antimatter15/splat",
