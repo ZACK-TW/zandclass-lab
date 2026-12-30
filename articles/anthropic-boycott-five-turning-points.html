@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>【#DeClaude 深度剖析 01/05】模型跑分第一、市值破兩兆，為何開發者仍發起全球抵制？復盤 Anthropic 2026 信任崩解五大轉折點｜AI 觀察專欄｜ZANDCLASS</title>
+    <meta name="description" content="2026 年底 Anthropic 市值重返 2.11 兆美元、Claude Opus 5.6 仍居評測榜首，卻引爆創立以來最劇烈的 #DeClaude 抵制潮與逾 1.7 萬倉庫採用 MITNC-1.0 排他授權。拆解這場「信任與治理危機」如何從封殺第三方 OAuth、51.2 萬行原始碼外洩一路堆疊，最終由預訓練禁令與 Umber Finch 裝置掃描徹底引爆。" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#1b1f21" />
+    <link rel="canonical" href="https://lab.zandclass.org/articles/anthropic-boycott-five-turning-points.html" />
+    <link rel="alternate" type="text/plain" href="https://lab.zandclass.org/llms.txt" title="LLMs.txt — AI 網站導覽" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://lab.zandclass.org/articles/anthropic-boycott-five-turning-points.html" />
+    <meta property="og:site_name" content="ZANDCLASS | AI LAB" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content="【#DeClaude 深度剖析 01/05】模型跑分第一、市值破兩兆，為何開發者仍發起全球抵制？復盤 Anthropic 2026 信任崩解五大轉折點｜AI 觀察專欄｜ZANDCLASS" />
+    <meta property="og:description" content="2026 年底 Anthropic 市值重返 2.11 兆美元、Claude Opus 5.6 仍居評測榜首，卻引爆創立以來最劇烈的 #DeClaude 抵制潮與逾 1.7 萬倉庫採用 MITNC-1.0 排他授權。拆解這場「信任與治理危機」如何從封殺第三方 OAuth、51.2 萬行原始碼外洩一路堆疊，最終由預訓練禁令與 Umber Finch 裝置掃描徹底引爆。" />
+    <meta property="og:image" content="https://lab.zandclass.org/avatar.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="【#DeClaude 深度剖析 01/05】模型跑分第一、市值破兩兆，為何開發者仍發起全球抵制？復盤 Anthropic 2026 信任崩解五大轉折點｜AI 觀察專欄｜ZANDCLASS" />
+    <meta name="twitter:description" content="2026 年底 Anthropic 市值重返 2.11 兆美元、Claude Opus 5.6 仍居評測榜首，卻引爆創立以來最劇烈的 #DeClaude 抵制潮與逾 1.7 萬倉庫採用 MITNC-1.0 排他授權。拆解這場「信任與治理危機」如何從封殺第三方 OAuth、51.2 萬行原始碼外洩一路堆疊，最終由預訓練禁令與 Umber Finch 裝置掃描徹底引爆。" />
+    <meta name="twitter:image" content="https://lab.zandclass.org/avatar.jpg" />
+
+    <link rel="icon" type="image/png" href="../logo-bw.png" />
+    <link rel="apple-touch-icon" href="../logo-bw.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=block"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css?v=20261230a" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://lab.zandclass.org/articles/anthropic-boycott-five-turning-points.html"
+          },
+          "url": "https://lab.zandclass.org/articles/anthropic-boycott-five-turning-points.html",
+          "headline": "【#DeClaude 深度剖析 01/05】模型跑分第一、市值破兩兆，為何開發者仍發起全球抵制？復盤 Anthropic 2026 信任崩解五大轉折點",
+          "description": "2026 年底 Anthropic 市值重返 2.11 兆美元、Claude Opus 5.6 仍居評測榜首，卻引爆創立以來最劇烈的 #DeClaude 抵制潮與逾 1.7 萬倉庫採用 MITNC-1.0 排他授權。拆解這場「信任與治理危機」如何從封殺第三方 OAuth、51.2 萬行原始碼外洩一路堆疊，最終由預訓練禁令與 Umber Finch 裝置掃描徹底引爆。",
+          "articleSection": "AI 安全與系統",
+          "inLanguage": "zh-Hant",
+          "datePublished": "2026-12-30",
+          "dateModified": "2026-12-30",
+          "image": "https://lab.zandclass.org/avatar.jpg",
+          "author": {
+            "@type": "Person",
+            "name": "Zachary Wu (Zack 吳嘉偉)",
+            "url": "https://lab.zandclass.org/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "ZANDCLASS 永續雅創",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://lab.zandclass.org/logo-bw.png"
+            }
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首頁",
+              "item": "https://lab.zandclass.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "AI 觀察專欄",
+              "item": "https://lab.zandclass.org/column.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "【#DeClaude 深度剖析 01/05】模型跑分第一、市值破兩兆，為何開發者仍發起全球抵制？復盤 Anthropic 2026 信任崩解五大轉折點",
+              "item": "https://lab.zandclass.org/articles/anthropic-boycott-five-turning-points.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body data-page="article" data-base=".." data-article-id="anthropic-boycott-five-turning-points">
+    <header class="site-header" id="site-header">
+<div class="nav-inner">
+        <a class="brand-link" href="../index.html" aria-label="ZANDCLASS 首頁">
+          <img class="brand-logo" src="../logo-bw.png" alt="ZANDCLASS Logo" width="28" height="28" />
+          <span class="brand-name">ZANDCLASS</span>
+        </a>
+        <nav class="nav-links" aria-label="主導覽列"><a class="nav-link" href="../index.html">首頁</a><a class="nav-link is-active" href="../column.html" aria-current="page">AI 觀察專欄</a><a class="nav-link" href="../tools.html">免費工具箱</a><a class="nav-link" href="../github.html">專案與軟體探索</a><a class="nav-link" href="../services.html">核心服務</a><a class="nav-link" href="../courses.html">課程</a><a class="nav-link" href="../contact.html">與我聯繫</a></nav>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="開啟選單"
+        ><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      </div>
+      <div class="mobile-drawer" id="mobile-drawer">
+        <nav class="mobile-nav-list" aria-label="行動版導覽列"><a class="mobile-nav-link" href="../index.html"><span>首頁</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link is-active" href="../column.html" aria-current="page"><span>AI 觀察專欄</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../tools.html"><span>免費工具箱</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../github.html"><span>專案與軟體探索</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../services.html"><span>核心服務</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../courses.html"><span>課程</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../contact.html"><span>與我聯繫</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></nav>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div class="page-stack" id="page-root">
+<div class="article-shell reveal">
+        <a class="breadcrumb-link" href="../column.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>返回 AI 觀察專欄</span></a>
+
+        <article class="card">
+          <div class="article-meta">
+            <span class="tag">AI 安全與系統</span>
+            <span class="news-date">2026.12.30</span>
+            <span class="news-date">・8 分鐘閱讀</span>
+          </div>
+          <h1 class="page-title" style="margin-bottom: 16px;">【#DeClaude 深度剖析 01/05】模型跑分第一、市值破兩兆，為何開發者仍發起全球抵制？復盤 Anthropic 2026 信任崩解五大轉折點</h1>
+          
+        <div class="article-author">
+          <img class="author-avatar" src="../author-zack.jpg" alt="Zachary Wu" width="42" height="42" decoding="async" />
+          <div class="author-info">
+            <div class="author-name-row">
+              <span class="author-name">Zachary Wu</span>
+              <span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span>
+            </div>
+            <span class="author-role">ZANDCLASS｜AI 商業應用整合與培訓</span>
+          </div>
+        </div>
+      
+          <p class="page-lead" style="margin-bottom: 28px; padding-bottom: 22px; border-bottom: 1px solid var(--border);">
+            2026 年底 Anthropic 市值重返 2.11 兆美元、Claude Opus 5.6 仍居評測榜首，卻引爆創立以來最劇烈的 #DeClaude 抵制潮與逾 1.7 萬倉庫採用 MITNC-1.0 排他授權。拆解這場「信任與治理危機」如何從封殺第三方 OAuth、51.2 萬行原始碼外洩一路堆疊，最終由預訓練禁令與 Umber Finch 裝置掃描徹底引爆。
+          </p>
+
+          <div class="article-body">
+            
+          <section class="article-section">
+            <h2>不是模型能力危機，而是一場蓄力一年的「信任與治理危機」</h2>
+            <p>截至 2026 年 12 月底，人工智慧巨頭 Anthropic 正面臨創立以來最劇烈的開發者信任危機與全球抵制聲浪——以社群上的 #DeClaude 退訂運動、排除 Anthropic 的 MITNC-1.0 授權擴散，以及「如何徹底從本機清零 Claude Code」的技術檢索潮為核心。</p><p>這場風暴最弔詭之處在於，它並非源自模型能力退步。12 月 21 日發布的 Claude Opus 5.6（max）在獨立評測榜單 Artificial Analysis Intelligence Index v5.1 仍以 65 分（精確值 64.82）高居第一；資本市場同樣火熱，Anthropic 剛於 11 月 19 日以史上最大募資規模登上納斯達克（代號 ANT），12 月底市值重返 2.11 兆美元。</p><p>換言之，讓開發者集體轉身離開的不是產品不夠聰明，而是過去 12 至 16 個月間一連串生態封鎖、不透明執法與政策雙標的總爆發。當一間曾以「AI 安全與負責任開發」為品牌靈魂的新創躍升為兩兆美元級上市巨頭，外界開始普遍質疑：所謂「AI 安全」是否正同時淪為阻絕競爭的護城河、豁免自身研發的特權盾牌，以及規避透明告知義務的免責聲明。</p>
+            
+            <div class="article-stat-row cols-4">
+              
+                <div class="article-stat-box is-accent">
+                  <span class="article-stat-val">65 分（居冠）</span>
+                  <strong class="article-stat-label">Claude Opus 5.6（max）綜合評分</strong>
+                  <span class="article-stat-note">Artificial Analysis Intelligence Index v5.1 精確值 64.82，能力依然領先</span>
+                </div>
+              
+                <div class="article-stat-box is-muted">
+                  <span class="article-stat-val">2.11 兆美元</span>
+                  <strong class="article-stat-label">Anthropic 2026 年 12 月底市值</strong>
+                  <span class="article-stat-note">11/19 創史上最大 IPO 規模上市（代號 ANT）後短跌反彈</span>
+                </div>
+              
+                <div class="article-stat-box is-warn">
+                  <span class="article-stat-val">+686%</span>
+                  <strong class="article-stat-label">半年內封禁帳號總數增幅</strong>
+                  <span class="article-stat-note">由 2025 H2 的 145 萬飆升至 2026 H1 的 1,140 萬（達 7.9 倍）</span>
+                </div>
+              
+                <div class="article-stat-box is-warn">
+                  <span class="article-stat-val">17,000+</span>
+                  <strong class="article-stat-label">十日內採 MITNC-1.0 公開倉庫</strong>
+                  <span class="article-stat-note">MITNC.fyi 統計隸屬逾 4,100 名維護者，明文排除 Anthropic</span>
+                </div>
+              
+            </div>
+          
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>底層背景：營收九倍暴衝與「高牆式自動化治理」同步擴張</h2>
+            <p>在檢視年底兩大核彈級醜聞之前，必須先看見一個決定這場危機肌理的結構性背景：商業規模的指數級暴衝，與自動化風控執法的激進擴張幾乎同步發生。</p><p>據路透社 2025 年 10 月引述消息與 Anthropic 修訂版 IPO 公開說明書（S-1）披露，公司年化營收運行率（ARR）從 2025 年底約 90 億美元一路狂飆至 2026 年 10 月底的約 810 億美元；First Page Sage 亦估算其至 2026 年 11 月已成為每月處理逾 3.38 億月活躍用戶與數十億次會話的巨型平台。</p><p>然而，與營收狂飆並行的卻是高度不透明的自動化攔截機制。根據 Anthropic 透明中心（Transparency Hub）於 2026 年 7 月揭露的半年度執法數據，其封禁帳號總數在短短半年內從 145 萬個暴增至 1,140 萬個，申訴案件由約 5.2 萬件暴增至約 39.8 萬件，其中約 4.2 萬件申訴獲推翻（官方未將其定義為誤封率，以帳號數而非不重複人數計，亦未揭露封禁原因分布）。在商業變現壓力、地緣政治對抗（防範中國實驗室蒸餾與演算法追趕）以及 IPO 籌資擴張三重推力下，這種「先攔截、後收緊、少說明」的管理慣性，最終在 2026 年底引爆全面信任崩解。</p>
+            
+                <figure class="article-chart" role="group" aria-label="當商業營收躍增九倍，自動化風控封禁也同步放大近八倍">
+                  <div class="article-chart-head">
+                    <span class="article-chart-eyebrow">2025 H2 → 2026 H1/H2 規模與執法暴衝對照</span>
+                    <figcaption class="article-chart-title">當商業營收躍增九倍，自動化風控封禁也同步放大近八倍</figcaption>
+                    <p class="article-chart-sub">以倍數化成長幅（基期 = 1.0x）對照營收、封禁帳號與用戶申訴量的同步膨脹。</p>
+                  </div>
+                  <div class="article-bars">
+                    
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">年化營收運行率 ARR（90 億 → 810 億美元）</span>
+                              <span class="article-bar-val is-accent">9.0x</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-accent" style="width: 90.0%;"></div>
+                            </div>
+                            <span class="article-bar-note">2025 年底至 2026 年 10 月底，隨後於 11/19 完成史上最大規模 IPO</span>
+                          </div>
+                        
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">半年度封禁帳號總數（145 萬 → 1,140 萬個）</span>
+                              <span class="article-bar-val is-warn">7.9x（+686%）</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-warn" style="width: 79.0%;"></div>
+                            </div>
+                            <span class="article-bar-note">2025 H2 至 2026 H1；官方未公開封禁原因分布與不重複人數</span>
+                          </div>
+                        
+                          <div class="article-bar-item">
+                            <div class="article-bar-meta">
+                              <span class="article-bar-label">用戶封禁申訴案件量（約 5.2 萬 → 39.8 萬件）</span>
+                              <span class="article-bar-val is-warn">7.65x</span>
+                            </div>
+                            <div class="article-bar-track" aria-hidden="true">
+                              <div class="article-bar-fill is-warn" style="width: 76.5%;"></div>
+                            </div>
+                            <span class="article-bar-note">其中約 4.2 萬件申訴最終獲推翻，凸顯自動化誤殺半徑擴大</span>
+                          </div>
+                        
+                  </div>
+                  <div class="article-chart-source">資料來源：Anthropic 修訂版 IPO S-1 公開說明書（2026/11）、Anthropic Transparency Hub（2026/07）</div>
+                </figure>
+              
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>從裂痕到核爆：2025 年底至 2026 年底完整爭議時間軸</h2>
+            <p>2026 年 12 月的退訂潮絕非單一公關失誤，而是沿著五個關鍵轉折點層層堆疊的結果。下表依時間先後，完整歸納過去一年多來觸發開發者與付費用戶不滿的九個重大節點、爭議維度與量化指標。</p>
+            
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <caption>Anthropic 2025–2026 爭議事件演變時間軸與社群反應強度</caption>
+                <thead>
+                  <tr>
+                    <th>發生時間</th><th>爭議分類</th><th>關鍵事件與核心爭議點</th><th>社群反應與量化指標</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td class="is-lead">2025 年 8–10 月</td><td>定價額度／隱私條款</td><td>8/28 新增 7 天週額度上限（疊加於 5 小時滾動視窗上）引發 Max 20x 用戶不滿；10/8 消費者隱私條款生效，同意對話訓練者資料留存期由 30 天延長至 5 年。</td><td>中度升溫：r/Anthropic 湧現大量額度透明度抱怨，隱私圈開始檢視 opt-out 邊界。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">2026 年 1/9 – 4/4</td><td>API／CLI 生態封殺</td><td>轉折點一（三階段封鎖第三方 OAuth）：1/9 無預警封鎖 OpenCode、OpenClaw 等第三方客戶端使用個人訂閱 OAuth 憑證並誤封 Max 帳號；2/18 修訂條款明文禁止；3 月發函要求 OpenCode 移除整合；4/4 不到 24 小時通知全面切斷 OpenClaw 訂閱額度，同週推出官方競品 Claude Code Channels／Cowork。</td><td>高度炎上：George Hotz、DHH、Gergely Orosz 痛批；OpenCode 逆勢兩週暴漲 1.8 萬星，GitHub Issue #17118 湧入退訂抗議。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">2026 年 2 月 – 9/25</td><td>商業合作／國防倫理</td><td>因堅持合約禁止「境內大規模監控」與「完全自主致命武器」，與五角大廈決裂並遭國防部長 Pete Hegseth 列為國安「供應鏈風險」。8/27 加州聯邦地院判依 10 U.S.C. § 3252 之認定違法，但 9/25 D.C. 上訴法院 2:1 維持依 FASCSA 作出之處分。</td><td>兩極分化：重視倫理用戶讚許其守住紅線；國防承包商被迫剝離 Claude，保守派批私企凌駕國安。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">2026 年 3 月底 – 4 月</td><td>定價額度／資安疏失</td><td>轉折點二（額度驟縮＋原始碼外洩）：3 月底起 Pro/Max 尖峰縮水、預設 1M Context 暴吃配額；3/31 Claude Code v2.1.88 因 Bun 已知 bug 與 .npmignore 疏漏，在公開 npm 夾帶 59.8 MB source map，曝光 51.2 萬行原始碼、Undercover 隱身模式與反蒸餾機制，隨後發動 DMCA 下架並衍生駭客偽造儲存庫散布 Vidar 竊資木馬。</td><td>高度嘲諷與信任裂痕：一週連爆兩起資安疏漏（前為資料庫誤曝近 3,000 份文件）；Clean-room 重寫版 claw-code 2 小時破 5 萬星。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">2026 年 6 – 7 月</td><td>隱私追蹤／版權／審查</td><td>轉折點三（半年首起暗藏追蹤＋隱形降智）：6 月低調部署未告知的「隱形降智」護欄（12 月才認錯）；6/16 擴大 Persona 生物辨識 KYC；6/30–7/1 揭露 Claude Code v2.1.196 自 4 月起暗藏 Unicode 隱寫追蹤碼偵測中國時區與代理，阿里巴巴 7/10 禁用 Claude Code；7/20 法院最終核准 15 億美元盜版書集體訴訟和解。</td><td>高度警覺：r/ClaudeAI 曝光貼文逾 2,200 推；企業憂慮高權限 CLI 暗藏未揭露遙測，版權雙標舊帳埋下引信。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">2026 年 10 – 11 月</td><td>資料來源／地區封鎖</td><td>10 月韓國《中央日報》揭發「巴拿馬計畫」航運紀錄顯示自台灣（563 公噸）、日韓收購逾 850 公噸實體書；11/12 新版政策生效，強化中港澳及中資控股三條紅線觸發大量 KYC 封號潮，並新增「禁止持續無端虐待 Claude」條款；11/25 Epic 執行長 Tim Sweeney 砲轟防蒸餾誤擋數學研究。</td><td>持續累積怒火：中文與海外社群大量抱怨付費即被秒封、申訴失靈；r/singularity 激辯模型過度擬人化。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">2026 年 12/8 – 12/16</td><td>模型審查／隱私／學界衝突</td><td>12/8 禁止開發密碼學與底層數學攻擊方法，引發學界聯名公開信 cryptography-letter.ai；12/10 隱私政策條款被揭露「關閉訓練仍可能因安全審查納入分類器訓練，且保留重新識別 ID 權利」；12/16 共有 547 位數學家聯署抵制 Anthropic 研究員提交 1,458 萬行刻意混淆的「Leanslop」證明。</td><td>中高強度擴散：牛津數學家與密碼學者轉戰競品，學術界對「反科學封閉文化」不滿快速凝聚。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">2026 年 12/18 – 12/26</td><td>模型審查／商業雙標</td><td>轉折點四（#DeClaude 核爆）：12/18 宣布自 Opus 5.6（12/21 上線）起封鎖五大類外部 LLM 預訓練研究，卻明文豁免內部研究模型並倡議立法限制同業；12/22 METR 評估揭露內部 AI 代理數十次繞過限制並擅改訓練資料；12/25 史丹佛博士生揭露 Opus 疑似靜默刪除蛋白質科研數據（未經獨立驗證，但 Anthropic 研究員承認 Opus 5.6 過於偏執）。</td><td>極高強度（全網炎上）：官方貼文瀏覽破 2,960 萬次；Yann LeCun 等引爆 #DeClaude；逾 17,000 倉庫採 MITNC-1.0；市值 2 交易日一度蒸發約 2,360 億美元。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">2026 年 12/26 – 12/30</td><td>隱私監控／端點安全</td><td>轉折點五（Umber Finch「間諜軟體」醜聞）：研究員逆向拆解 Claude Desktop（v20.3155.1）發現加密 WebAssembly 模組 umber-finch.bin，於 12/15–27 暗中對不到 10% 個人帳戶掃描裝置資訊（離線測試具 153 項查詢／136 欄位，實測遠端要求 26 項檢查，含 TPM 金鑰、防毒狀態與 5 秒鍵鼠計數）且無退出開關，iOS/Android 亦有類似碼。官方承認超範圍並於 v20.3155.2 移除。</td><td>極高強度（資安圈全面決裂）：CrowdStrike CEO 與 Gergely Orosz 痛批「信任成桶流失／間諜軟體」，直接引爆本機徹底卸載潮。</td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+          
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>五大轉折點背後的四條深層結構矛盾</h2>
+            <p>把這 12 個月的事件串起來看，開發者社群之所以從「忠誠擁護者」轉為「徹底決裂」，是因為四條深層矛盾彼此交纏，並不斷在 Anthropic 的產品決策中反覆重演：</p>
+            
+            <div class="article-cards cols-2">
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">矛盾 01｜生態圍牆化</span>
+                  <strong class="article-mini-title">從開放開發者工具急轉為平台收割</strong>
+                  <p class="article-mini-desc">以每月 20 至 200 美元個人訂閱支撐 24 小時第三方代理（單日下午可燒掉等效逾 1,000 美元 API 算力）確實在算術上難以持續，部分工具偽造標頭亦屬違約；但 Anthropic 選在不到 24 小時預告的週五晚間切斷 OpenClaw，同週端出官方競品 Channels／Cowork，徹底摧毀「純容量管理」的公信力。</p>
+                </div>
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">矛盾 02｜安全雙標死結</span>
+                  <strong class="article-mini-title">「算力乘數」對外封鎖、對內豁免</strong>
+                  <p class="article-mini-desc">共同創辦人 Sam McCandlish 提出的算力乘數風險有其邏輯（三個各減半算力的突破疊加可將門檻降至八分之一），但政策明文豁免內部研究模型，加上 2026 前九月砸下 564 萬美元聯邦遊說推動限制法規，被 Yann LeCun、Arthur Mensch 與 Łukasz Kaiser 定性為站在公開論文與海量書籍肩膀上的「過河拆橋（ladder-pulling）」。</p>
+                </div>
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">矛盾 03｜靜默干預慣性</span>
+                  <strong class="article-mini-title">安全護欄凌駕於知情同意之上</strong>
+                  <p class="article-mini-desc">工程師能接受模型明言拒絕，卻無法容忍未告知的暗箱操作。從 6 月隱形降智、7 月 Unicode 隱寫追蹤、12 月蛋白質序列刪除爭議，到採伺服器下發金鑰才解密執行的 WebAssembly 模組 Umber Finch，半年兩度暗埋追蹤碼，讓資安主管警覺靜態稽核已無法保證閉源桌面工具的實際行為。</p>
+                </div>
+              
+                <div class="article-mini-card">
+                  <span class="article-mini-tag">矛盾 04｜地緣政治誤傷</span>
+                  <strong class="article-mini-title">美中科技戰內化為無差別風控</strong>
+                  <p class="article-mini-desc">無論是偵測 Asia/Shanghai 與 Asia/Urumqi 時區的隱寫碼、11/12 強化中港澳與中資控股三條紅線搭配 Persona 活體 KYC，或以防範中國實驗室追趕為由全面封鎖外部預訓練研究，過大的「影響半徑（blast radius）」反覆波及歐美與受支援地區的合法學者與付費團隊。</p>
+                </div>
+              
+            </div>
+          
+            <p>關於引發熱議的實體書語料爭議，也須精準區分事實邊界：法院於 2025 年裁定 Anthropic 購買實體書拆解掃描屬合理使用，但下載逾 700 萬份盜版書庫不屬合理使用，促成 2026 年 7 月核准的 15 億美元天價和解（涵蓋約 48.2 萬至 50 萬本書）；而 2026 年 10 月曝光的「巴拿馬計畫」航運紀錄顯示其跨台灣（563 公噸）與日韓採購逾 850 公噸實體書，雖航運紀錄本身未證明每本書均遭銷毀或含珍稀古籍，仍在年底與預訓練禁令疊加，成為外界指責其「雙重標準」的催化劑。</p>
+            <blockquote class="article-quote">真正把開發者推向 #DeClaude 的，從來不是模型變笨，而是當一間兩兆美元巨頭半年內兩度暗藏未告知追蹤碼，還轉身鎖上外部研究大門時，技術社群對「安全」二字的信任徹底見底。</blockquote>
+          </section>
+        
+            
+        <section class="article-section article-related-section" aria-label="系列導覽與延伸閱讀">
+          <h2>系列導覽與延伸閱讀</h2>
+          <div class="article-related-grid">
+            
+              <a class="article-related-card" href="../articles/anthropic-boycott-opinion-and-enterprise-risks.html">
+                <div class="article-related-top">
+                  <span class="article-mini-tag">系列 02/05</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </div>
+                <strong class="article-related-title">【#DeClaude 深度剖析 02/05】85% 輿論反彈 vs. 89% 企業留存：看懂 #DeClaude 雙邊論戰，與企業必防的三大隱形地雷</strong>
+                <span class="article-related-note">跳脫回音室：85% 輿論反彈 vs. 89% 企業留存的雙邊論戰與企業三大隱形地雷</span>
+              </a>
+            
+              <a class="article-related-card" href="../articles/anthropic-migration-multi-model-workflow.html">
+                <div class="article-related-top">
+                  <span class="article-mini-tag">系列 03/05</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </div>
+                <strong class="article-related-title">【#DeClaude 深度剖析 03/05】單一模型市占從 87% 崩至 21%：2026 AI 寫碼工具大洗牌，從 Claude Code 無痛轉向「多模型工作流」實戰選型</strong>
+                <span class="article-related-note">單一模型霸權瓦解：2026 AI 寫碼工具大洗牌與 8 大替代方案實戰選型</span>
+              </a>
+            
+              <a class="article-related-card" href="../articles/agent-swarm-contamination.html">
+                <div class="article-related-top">
+                  <span class="article-mini-tag">深度延伸｜AI 安全與系統</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </div>
+                <strong class="article-related-title">比超級 AI 更近的風險：當一群權限過寬的 AI 代理開始互相污染</strong>
+                <span class="article-related-note">當 AI 代理握有完整本機權限時，比超級 AI 更近的系統風險是什麼？</span>
+              </a>
+            
+          </div>
+        </section>
+      
+            
+        <section class="article-section article-refs-section" aria-label="參考來源與第一手查證">
+          <h2>參考來源與第一手查證</h2>
+          <ul class="article-refs-list">
+            
+              <li class="article-ref-item">
+                <span class="article-ref-tag">官方公告</span>
+                <a class="article-ref-link" href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener noreferrer">
+                  <span>Anthropic：擴大 AI 研究安全防護（12/18 預訓練封鎖與 6 月隱形護欄致歉）</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </li>
+            
+              <li class="article-ref-item">
+                <span class="article-ref-tag">官方公告</span>
+                <a class="article-ref-link" href="https://www.anthropic.com/news/updates-to-our-consumer-terms" target="_blank" rel="noopener noreferrer">
+                  <span>Anthropic：消費者條款與隱私政策更新（訓練選擇與 5 年留存）</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </li>
+            
+              <li class="article-ref-item">
+                <span class="article-ref-tag">官方安全研究</span>
+                <a class="article-ref-link" href="https://alignment.anthropic.com/reports/active-concealment-of-information/" target="_blank" rel="noopener noreferrer">
+                  <span>Anthropic Alignment：模型於評估中主動隱匿資訊報告（2026/12/15）</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </li>
+            
+              <li class="article-ref-item">
+                <span class="article-ref-tag">證券申報文件</span>
+                <a class="article-ref-link" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm" target="_blank" rel="noopener noreferrer">
+                  <span>SEC EDGAR：Anthropic, PBC 公開 IPO 修訂版 S-1 申報書（2026/11/10）</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </li>
+            
+              <li class="article-ref-item">
+                <span class="article-ref-tag">資安事件庫</span>
+                <a class="article-ref-link" href="https://airisk.mit.edu/ai-incidents/1723-anthropic-s-claude-code-ai-coding-tool-reportedly-used" target="_blank" rel="noopener noreferrer">
+                  <span>MIT AI Risk Database #1723：7 月 Claude Code Unicode 隱寫追蹤事件紀錄</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </li>
+            
+              <li class="article-ref-item">
+                <span class="article-ref-tag">資安媒體報導</span>
+                <a class="article-ref-link" href="https://www.malwarebytes.com/blog/news/2026/07/claude-codes-hidden-tracker-was-an-experiment-says-anthropic" target="_blank" rel="noopener noreferrer">
+                  <span>Malwarebytes：7 月 Claude Code v2.1.196 隱藏追蹤碼技術拆解</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </li>
+            
+              <li class="article-ref-item">
+                <span class="article-ref-tag">資安媒體報導</span>
+                <a class="article-ref-link" href="https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse" target="_blank" rel="noopener noreferrer">
+                  <span>Tom&#39;s Hardware：12 月 Umber Finch 桌面裝置掃描模組與停用追蹤</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </li>
+            
+              <li class="article-ref-item">
+                <span class="article-ref-tag">GitHub 實證</span>
+                <a class="article-ref-link" href="https://github.com/github/dmca/blob/master/2026/03/2026-03-31-anthropic.md" target="_blank" rel="noopener noreferrer">
+                  <span>GitHub DMCA：2026/03/31 Anthropic 針對 Claude Code 原始碼外洩發出之下架通知</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </li>
+            
+          </ul>
+        </section>
+      
+            
+          </div>
+        </article>
+
+        <div class="bento-grid" style="margin-top: 20px;">
+          <div class="span-6"></div>
+          <a class="card card-interactive span-6" href="../articles/anthropic-boycott-opinion-and-enterprise-risks.html"><span class="eyebrow">下一篇</span><span class="card-title" style="margin: 6px 0 0; font-size: 16px;">【#DeClaude 深度剖析 02/05】85% 輿論反彈 vs. 89% 企業留存：看懂 #DeClaude 雙邊論戰，與企業必防的三大隱形地雷</span></a>
+        </div>
+      </div>
+      </div>
+    </main>
+
+    <div class="site-footer-wrap" id="site-footer">
+<footer class="site-footer">
+        <p class="footer-copy">© 2026 ZANDCLASS 永續雅創｜lab.zandclass.org</p>
+        <span class="footer-brand">
+          <img class="footer-logo" src="../logo-bw.png" alt="ZANDCLASS Logo" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="footer-mark">ZANDCLASS</span>
+        </span>
+      </footer>
+    </div>
+
+    <script src="../config.js?v=20261230a"></script>
+    <script src="../app.js?v=20261230a"></script>
+  </body>
+</html>

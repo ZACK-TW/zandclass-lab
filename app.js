@@ -1192,6 +1192,49 @@
           `
           : "";
 
+      const codeBlocksHtml =
+        sec.codeBlocks && sec.codeBlocks.length
+          ? `
+            <div class="article-code-stack">
+              ${sec.codeBlocks
+                .map(
+                  (cb) => `
+                <div class="article-code-block">
+                  <div class="article-code-head">
+                    <div class="article-code-meta">
+                      ${
+                        cb.lang
+                          ? `<span class="article-code-lang">${esc(
+                              cb.lang
+                            )}</span>`
+                          : ""
+                      }
+                      ${
+                        cb.title
+                          ? `<strong class="article-code-title">${esc(
+                              cb.title
+                            )}</strong>`
+                          : ""
+                      }
+                    </div>
+                    <button type="button" class="article-code-copy" data-copy-code="1">複製指令</button>
+                  </div>
+                  <pre class="article-callout-code article-code-pre"><code>${esc(
+                    cb.code
+                  )}</code></pre>
+                  ${
+                    cb.note
+                      ? `<p class="article-code-note">${esc(cb.note)}</p>`
+                      : ""
+                  }
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          `
+          : "";
+
       const calloutHtml = sec.callout
         ? `
           <div class="article-callout">
@@ -1219,7 +1262,7 @@
         `
         : "";
 
-      return `${statRowHtml}${barChartHtml}${flowChartHtml}${cardsHtml}${bulletsHtml}${tableHtml}${calloutHtml}`;
+      return `${statRowHtml}${barChartHtml}${flowChartHtml}${cardsHtml}${bulletsHtml}${tableHtml}${codeBlocksHtml}${calloutHtml}`;
     };
 
     const sectionsHtml = (article.sections || [])
@@ -1245,6 +1288,76 @@
         `
       )
       .join("");
+
+    const relatedItems = (article.relatedArticles || [])
+      .map((rel) => {
+        const target = items.find((it) => it.id === rel.id);
+        if (!target) return null;
+        return {
+          id: target.id,
+          category: target.category,
+          title: target.title,
+          badge: rel.label || target.category,
+          note: rel.note || "",
+        };
+      })
+      .filter(Boolean);
+
+    const relatedHtml = relatedItems.length
+      ? `
+        <section class="article-section article-related-section" aria-label="系列導覽與延伸閱讀">
+          <h2>系列導覽與延伸閱讀</h2>
+          <div class="article-related-grid">
+            ${relatedItems
+              .map(
+                (rel) => `
+              <a class="article-related-card" href="${esc(articleHref(rel.id))}">
+                <div class="article-related-top">
+                  <span class="article-mini-tag">${esc(rel.badge)}</span>
+                  ${ICONS.arrowUpRight}
+                </div>
+                <strong class="article-related-title">${esc(rel.title)}</strong>
+                ${
+                  rel.note
+                    ? `<span class="article-related-note">${esc(rel.note)}</span>`
+                    : ""
+                }
+              </a>
+            `
+              )
+              .join("")}
+          </div>
+        </section>
+      `
+      : "";
+
+    const referencesHtml =
+      article.references && article.references.length
+        ? `
+        <section class="article-section article-refs-section" aria-label="參考來源與第一手查證">
+          <h2>參考來源與第一手查證</h2>
+          <ul class="article-refs-list">
+            ${article.references
+              .map(
+                (ref) => `
+              <li class="article-ref-item">
+                ${
+                  ref.category
+                    ? `<span class="article-ref-tag">${esc(ref.category)}</span>`
+                    : ""
+                }
+                <a class="article-ref-link" ${linkAttrs(ref.url)}>
+                  <span>${esc(ref.title)}</span>
+                  ${ICONS.arrowUpRight}
+                </a>
+              </li>
+            `
+              )
+              .join("")}
+          </ul>
+        </section>
+      `
+        : "";
 
     const extLinkHtml = article.externalLink
       ? `
@@ -1311,6 +1424,8 @@
 
           <div class="article-body">
             ${sectionsHtml}
+            ${relatedHtml}
+            ${referencesHtml}
             ${extLinkHtml}
           </div>
         </article>
@@ -1337,6 +1452,25 @@
         </div>
       </div>
     `;
+
+    if (!window.__PRERENDER__ && root.querySelectorAll) {
+      root.querySelectorAll("[data-copy-code]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const block = btn.closest(".article-code-block");
+          const codeEl = block && block.querySelector("code");
+          if (!codeEl || !navigator.clipboard) return;
+          navigator.clipboard.writeText(codeEl.textContent || "").then(() => {
+            const orig = btn.textContent;
+            btn.textContent = "已複製";
+            btn.classList.add("is-copied");
+            setTimeout(() => {
+              btn.textContent = orig;
+              btn.classList.remove("is-copied");
+            }, 1800);
+          });
+        });
+      });
+    }
   }
 
   /* ========================================================================

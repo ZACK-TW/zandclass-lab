@@ -29,7 +29,7 @@ const path = require("path");
 const vm = require("vm");
 
 const ROOT = __dirname;
-const ASSET_VERSION = "20261229a";
+const ASSET_VERSION = "20261230a";
 
 const configSource = fs.readFileSync(path.join(ROOT, "config.js"), "utf8");
 const appSource = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
@@ -1145,6 +1145,16 @@ function buildLlmsFullTxt() {
         }
         lines.push("");
       }
+      if (sec.codeBlocks && sec.codeBlocks.length) {
+        for (const cb of sec.codeBlocks) {
+          if (cb.title) lines.push(`**${cb.title}**`);
+          lines.push("```" + (cb.lang || ""));
+          lines.push(cb.code);
+          lines.push("```");
+          if (cb.note) lines.push(cb.note);
+          lines.push("");
+        }
+      }
       if (sec.callout) {
         if (sec.callout.title) lines.push(`> **${sec.callout.title}**`);
         if (sec.callout.text) lines.push(`> ${sec.callout.text}`);
@@ -1163,6 +1173,14 @@ function buildLlmsFullTxt() {
         lines.push(`> ${sec.quote}`);
         lines.push("");
       }
+    }
+    if (a.references && a.references.length) {
+      lines.push("#### 參考來源與第一手查證");
+      lines.push("");
+      for (const ref of a.references) {
+        lines.push(`- [${ref.category ? `${ref.category}｜` : ""}${ref.title}](${ref.url})`);
+      }
+      lines.push("");
     }
   }
 

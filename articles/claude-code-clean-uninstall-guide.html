@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>【#DeClaude 深度剖析 04/05】單靠 npm uninstall 刪不乾淨！Claude Code 跨平台徹底卸載實戰指南（macOS／Windows／WSL／Linux 五階段指令清單）｜AI 觀察專欄｜ZANDCLASS</title>
+    <meta name="description" content="因 2026 年原生安裝器與舊版 npm、nvm、Homebrew、WinGet 多通道並存，加上 VS Code／JetBrains 與 Claude Desktop 共用 ~/.claude/，單刪執行檔極易殘留重生。完整收錄 macOS、Windows（含 WSL）與 Linux 三大平台五階段可複製清零指令。" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#1b1f21" />
+    <link rel="canonical" href="https://lab.zandclass.org/articles/claude-code-clean-uninstall-guide.html" />
+    <link rel="alternate" type="text/plain" href="https://lab.zandclass.org/llms.txt" title="LLMs.txt — AI 網站導覽" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://lab.zandclass.org/articles/claude-code-clean-uninstall-guide.html" />
+    <meta property="og:site_name" content="ZANDCLASS | AI LAB" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content="【#DeClaude 深度剖析 04/05】單靠 npm uninstall 刪不乾淨！Claude Code 跨平台徹底卸載實戰指南（macOS／Windows／WSL／Linux 五階段指令清單）｜AI 觀察專欄｜ZANDCLASS" />
+    <meta property="og:description" content="因 2026 年原生安裝器與舊版 npm、nvm、Homebrew、WinGet 多通道並存，加上 VS Code／JetBrains 與 Claude Desktop 共用 ~/.claude/，單刪執行檔極易殘留重生。完整收錄 macOS、Windows（含 WSL）與 Linux 三大平台五階段可複製清零指令。" />
+    <meta property="og:image" content="https://lab.zandclass.org/avatar.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="【#DeClaude 深度剖析 04/05】單靠 npm uninstall 刪不乾淨！Claude Code 跨平台徹底卸載實戰指南（macOS／Windows／WSL／Linux 五階段指令清單）｜AI 觀察專欄｜ZANDCLASS" />
+    <meta name="twitter:description" content="因 2026 年原生安裝器與舊版 npm、nvm、Homebrew、WinGet 多通道並存，加上 VS Code／JetBrains 與 Claude Desktop 共用 ~/.claude/，單刪執行檔極易殘留重生。完整收錄 macOS、Windows（含 WSL）與 Linux 三大平台五階段可複製清零指令。" />
+    <meta name="twitter:image" content="https://lab.zandclass.org/avatar.jpg" />
+
+    <link rel="icon" type="image/png" href="../logo-bw.png" />
+    <link rel="apple-touch-icon" href="../logo-bw.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=block"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css?v=20261230a" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://lab.zandclass.org/articles/claude-code-clean-uninstall-guide.html"
+          },
+          "url": "https://lab.zandclass.org/articles/claude-code-clean-uninstall-guide.html",
+          "headline": "【#DeClaude 深度剖析 04/05】單靠 npm uninstall 刪不乾淨！Claude Code 跨平台徹底卸載實戰指南（macOS／Windows／WSL／Linux 五階段指令清單）",
+          "description": "因 2026 年原生安裝器與舊版 npm、nvm、Homebrew、WinGet 多通道並存，加上 VS Code／JetBrains 與 Claude Desktop 共用 ~/.claude/，單刪執行檔極易殘留重生。完整收錄 macOS、Windows（含 WSL）與 Linux 三大平台五階段可複製清零指令。",
+          "articleSection": "AI 工作流實戰",
+          "inLanguage": "zh-Hant",
+          "datePublished": "2026-12-30",
+          "dateModified": "2026-12-30",
+          "image": "https://lab.zandclass.org/avatar.jpg",
+          "author": {
+            "@type": "Person",
+            "name": "Zachary Wu (Zack 吳嘉偉)",
+            "url": "https://lab.zandclass.org/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "ZANDCLASS 永續雅創",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://lab.zandclass.org/logo-bw.png"
+            }
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首頁",
+              "item": "https://lab.zandclass.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "AI 觀察專欄",
+              "item": "https://lab.zandclass.org/column.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "【#DeClaude 深度剖析 04/05】單靠 npm uninstall 刪不乾淨！Claude Code 跨平台徹底卸載實戰指南（macOS／Windows／WSL／Linux 五階段指令清單）",
+              "item": "https://lab.zandclass.org/articles/claude-code-clean-uninstall-guide.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body data-page="article" data-base=".." data-article-id="claude-code-clean-uninstall-guide">
+    <header class="site-header" id="site-header">
+<div class="nav-inner">
+        <a class="brand-link" href="../index.html" aria-label="ZANDCLASS 首頁">
+          <img class="brand-logo" src="../logo-bw.png" alt="ZANDCLASS Logo" width="28" height="28" />
+          <span class="brand-name">ZANDCLASS</span>
+        </a>
+        <nav class="nav-links" aria-label="主導覽列"><a class="nav-link" href="../index.html">首頁</a><a class="nav-link is-active" href="../column.html" aria-current="page">AI 觀察專欄</a><a class="nav-link" href="../tools.html">免費工具箱</a><a class="nav-link" href="../github.html">專案與軟體探索</a><a class="nav-link" href="../services.html">核心服務</a><a class="nav-link" href="../courses.html">課程</a><a class="nav-link" href="../contact.html">與我聯繫</a></nav>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="開啟選單"
+        ><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      </div>
+      <div class="mobile-drawer" id="mobile-drawer">
+        <nav class="mobile-nav-list" aria-label="行動版導覽列"><a class="mobile-nav-link" href="../index.html"><span>首頁</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link is-active" href="../column.html" aria-current="page"><span>AI 觀察專欄</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../tools.html"><span>免費工具箱</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../github.html"><span>專案與軟體探索</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../services.html"><span>核心服務</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../courses.html"><span>課程</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../contact.html"><span>與我聯繫</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></nav>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div class="page-stack" id="page-root">
+<div class="article-shell reveal">
+        <a class="breadcrumb-link" href="../column.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>返回 AI 觀察專欄</span></a>
+
+        <article class="card">
+          <div class="article-meta">
+            <span class="tag">AI 工作流實戰</span>
+            <span class="news-date">2026.12.30</span>
+            <span class="news-date">・8 分鐘閱讀</span>
+          </div>
+          <h1 class="page-title" style="margin-bottom: 16px;">【#DeClaude 深度剖析 04/05】單靠 npm uninstall 刪不乾淨！Claude Code 跨平台徹底卸載實戰指南（macOS／Windows／WSL／Linux 五階段指令清單）</h1>
+          
+        <div class="article-author">
+          <img class="author-avatar" src="../author-zack.jpg" alt="Zachary Wu" width="42" height="42" decoding="async" />
+          <div class="author-info">
+            <div class="author-name-row">
+              <span class="author-name">Zachary Wu</span>
+              <span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span>
+            </div>
+            <span class="author-role">ZANDCLASS｜AI 商業應用整合與培訓</span>
+          </div>
+        </div>
+      
+          <p class="page-lead" style="margin-bottom: 28px; padding-bottom: 22px; border-bottom: 1px solid var(--border);">
+            因 2026 年原生安裝器與舊版 npm、nvm、Homebrew、WinGet 多通道並存，加上 VS Code／JetBrains 與 Claude Desktop 共用 ~/.claude/，單刪執行檔極易殘留重生。完整收錄 macOS、Windows（含 WSL）與 Linux 三大平台五階段可複製清零指令。
+          </p>
+
+          <div class="article-body">
+            
+          <section class="article-section">
+            <h2>為什麼「刪完執行檔」還留著一堆幽靈？先懂五階段清除順序</h2>
+            <p>無論是出於 #DeClaude 立場、對 Umber Finch 與 Unicode 隱寫事件產生的端點安全疑慮，或是為了解決多版本安裝衝突與憑證損毀，2026 年 GitHub Issues 與 Reddit r/ClaudeCode 社群密集回饋同一個痛點：**單靠 npm uninstall 或刪除單一執行檔，遠遠無法將 Claude Code 從本機徹底清除**。</p><p>核心癥結在於 Claude Code 於 2026 年歷經了從 npm 套件全面轉向原生二進位安裝器（Native Installer，npm 方式已於 2026 年 1 月正式標記廢棄）的過渡期，加上許多開發者同時存在 nvm 多版本節點、Homebrew、WinGet、VS Code／JetBrains 外掛、Claude Desktop 內嵌 sidecar 二進位檔，以及瀏覽器 Native Messaging 宿主。只要清除順序顛倒，就會出現「刪掉 ~/.claude/ 隔天又自動重生」或「明明卸載了，終端機卻還在跑舊版 claude」的窘境。</p>
+            
+            <div class="article-stat-row cols-3">
+              
+                <div class="article-stat-box is-accent">
+                  <span class="article-stat-val">5 大階段</span>
+                  <strong class="article-stat-label">嚴格遞進的標準卸載順序</strong>
+                  <span class="article-stat-note">先登出殺行程、拆共生宿主，最後才清設定與系統憑證</span>
+                </div>
+              
+                <div class="article-stat-box is-warn">
+                  <span class="article-stat-val">4 類共生宿主</span>
+                  <strong class="article-stat-label">共用 ~/.claude/ 的程式入口</strong>
+                  <span class="article-stat-note">CLI、VS Code 擴充、JetBrains 外掛與 Claude Desktop</span>
+                </div>
+              
+                <div class="article-stat-box is-muted">
+                  <span class="article-stat-val">2026 年 1 月</span>
+                  <strong class="article-stat-label">npm 安裝通道正式標記廢棄</strong>
+                  <span class="article-stat-note">新舊通道與多版本 Node 並存是「幽靈二進位檔」最大元兇</span>
+                </div>
+              
+            </div>
+          
+            <figure class="article-flow" role="group" aria-label="嚴格遵守五階段順序，徹底杜絕檔案鎖定與設定目錄重生">
+              <div class="article-chart-head">
+                <span class="article-chart-eyebrow">跨平台 Claude Code 完整清零標準作業流程</span>
+                <figcaption class="article-chart-title">嚴格遵守五階段順序，徹底杜絕檔案鎖定與設定目錄重生</figcaption>
+                <p class="article-chart-sub">切記：官方現行原生安裝並未提供內建 claude uninstall 指令（GitHub Issue #11789 已證實），須依序手動拆除。</p>
+              </div>
+              <div class="article-flow-track is-vertical">
+                
+                      <div class="article-flow-node is-accent">
+                        <span class="article-flow-tag">Stage 1</span>
+                        <strong class="article-flow-title">盤點、備份、登出與殺行程</strong>
+                        <p class="article-flow-desc">先用 claude doctor 盤點所有副本、備份 CLAUDE.md／skills，執行 claude auth logout 並終止所有背景鎖檔行程。</p>
+                      </div>
+                      <div class="article-flow-conn" aria-hidden="true"><span>解除鎖定</span></div>
+                    
+                      <div class="article-flow-node">
+                        <span class="article-flow-tag">Stage 2</span>
+                        <strong class="article-flow-title">先移除 IDE 外掛與 Desktop</strong>
+                        <p class="article-flow-desc">卸載 VS Code 擴充、JetBrains 外掛與 Claude Desktop，避免背景共生程式重新寫回 ~/.claude/。</p>
+                      </div>
+                      <div class="article-flow-conn" aria-hidden="true"><span>切斷重生</span></div>
+                    
+                      <div class="article-flow-node">
+                        <span class="article-flow-tag">Stage 3</span>
+                        <strong class="article-flow-title">清除多通道 CLI 主程式副本</strong>
+                        <p class="article-flow-desc">依序清理 Native Installer、Homebrew／WinGet／apt／dnf／apk（含軟體源金鑰）與 npm／nvm 各版本。</p>
+                      </div>
+                      <div class="article-flow-conn" aria-hidden="true"><span>移除程式</span></div>
+                    
+                      <div class="article-flow-node is-warn">
+                        <span class="article-flow-tag">Stage 4</span>
+                        <strong class="article-flow-title">清空設定、快取、憑證與宿主</strong>
+                        <p class="article-flow-desc">刪除 ~/.claude*、快取、系統鑰匙圈／Credential Manager 憑證與 Chrome／Edge NativeMessagingHosts。</p>
+                      </div>
+                      <div class="article-flow-conn" aria-hidden="true"><span>徹底清零</span></div>
+                    
+                      <div class="article-flow-node">
+                        <span class="article-flow-tag">Stage 5</span>
+                        <strong class="article-flow-title">清理 Shell 並赴官網撤銷雲端</strong>
+                        <p class="article-flow-desc">清除 Shell 別名與環境變數、重開終端驗證，並手動至官網取消訂閱與永久 Delete 舊 API Key。</p>
+                      </div>
+                      
+                    
+              </div>
+              <div class="article-chart-source">說明：彙整自 Claude Code 官方安裝排錯文件與 GitHub 社群實戰驗證</div>
+            </figure>
+          
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>共同前置步驟（三大平台通用）：盤點、備份、登出與拆除外掛</h2>
+            <p>在執行任何刪除指令前，請先依序完成以下四項前置檢核，避免誤刪日後遷移到 OpenCode 或 Codex 所需的專案規則與自訂 Skills，也能讓 CLI 先行清理受管憑證。</p>
+            
+            <ul class="article-bullets">
+              
+                <li>
+                  <strong class="article-bullet-term">1. 盤點本機所有安裝副本：</strong>
+                  <span>執行診斷指令確認系統中是否同時存在多份 claude 執行檔。</span>
+                </li>
+              
+                <li>
+                  <strong class="article-bullet-term">2. 備份自訂設定與對話紀錄（可選）：</strong>
+                  <span>刪除操作無法復原，若需保留 CLAUDE.md、自訂 skills、commands、agents 與 ~/.claude.json（含 MCP 設定），請務必先備份。</span>
+                </li>
+              
+                <li>
+                  <strong class="article-bullet-term">3. 先登出帳號再拆主程式：</strong>
+                  <span>執行 claude auth logout 讓主程式主動清理受管憑證；若二進位檔已損壞可跳過，於後續步驟手動清除系統憑證。</span>
+                </li>
+              
+                <li>
+                  <strong class="article-bullet-term">4. 先移除所有共生 IDE 與桌面端：</strong>
+                  <span>VS Code 執行 code --uninstall-extension anthropic.claude-code；JetBrains 至 Settings → Plugins 解除安裝 Claude Code 並重啟；Claude Desktop 於 macOS 完整退出（Cmd+Q）後拖入垃圾桶、Windows 於「設定 → 應用程式 → 已安裝的應用程式」移除、Ubuntu/Debian 執行 sudo apt remove claude-desktop。</span>
+                </li>
+              
+            </ul>
+          
+            <div class="article-code-stack">
+              
+                <div class="article-code-block">
+                  <div class="article-code-head">
+                    <div class="article-code-meta">
+                      <span class="article-code-lang">bash</span>
+                      <strong class="article-code-title">macOS / Linux / WSL 卸載前盤點、備份與登出</strong>
+                    </div>
+                    <button type="button" class="article-code-copy" data-copy-code="1">複製指令</button>
+                  </div>
+                  <pre class="article-callout-code article-code-pre"><code># 1. 盤點所有安裝副本與來源
+claude doctor
+which -a claude
+npm ls -g @anthropic-ai/claude-code 2&gt;/dev/null
+
+# 2. 備份自訂設定與對話紀錄（可選）
+cp -r ~/.claude ~/claude-backup-$(date +%Y%m%d) 2&gt;/dev/null
+cp ~/.claude.json ~/claude-json-backup-$(date +%Y%m%d).json 2&gt;/dev/null
+
+# 3. 登出帳號並移除 VS Code 擴充
+claude auth logout
+code --uninstall-extension anthropic.claude-code 2&gt;/dev/null || true</code></pre>
+                  
+                </div>
+              
+                <div class="article-code-block">
+                  <div class="article-code-head">
+                    <div class="article-code-meta">
+                      <span class="article-code-lang">powershell</span>
+                      <strong class="article-code-title">Windows（PowerShell）卸載前盤點與登出</strong>
+                    </div>
+                    <button type="button" class="article-code-copy" data-copy-code="1">複製指令</button>
+                  </div>
+                  <pre class="article-callout-code article-code-pre"><code># 1. 盤點所有安裝副本與來源
+claude doctor
+where.exe claude
+npm ls -g @anthropic-ai/claude-code 2&gt;$null
+
+# 2. 登出帳號並移除 VS Code 擴充
+claude auth logout
+code --uninstall-extension anthropic.claude-code 2&gt;$null</code></pre>
+                  
+                </div>
+              
+            </div>
+          
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>macOS 完整卸載檢核清單（5 步驟）</h2>
+            <p>開啟「終端機（Terminal）」依序執行以下五個步驟。特別留意：macOS 上的 Claude Code 預設將憑證存入系統鑰匙圈（Keychain），且曾有版本因 Bug 依工作目錄累積數十至上百筆帶雜湊後綴的 Claude Code-credentials-&lt;hash&gt; 條目，務必執行步驟 4 的迴圈指令一併清空。</p>
+            
+            <div class="article-code-stack">
+              
+                <div class="article-code-block">
+                  <div class="article-code-head">
+                    <div class="article-code-meta">
+                      <span class="article-code-lang">bash</span>
+                      <strong class="article-code-title">macOS 步驟 1：終止所有 Claude 相關行程</strong>
+                    </div>
+                    <button type="button" class="article-code-copy" data-copy-code="1">複製指令</button>
+                  </div>
+                  <pre class="article-callout-code article-code-pre"><code>pgrep -li claude
+pkill -f -i &quot;claude&quot; 2&gt;/dev/null || true</code></pre>
+                  <p class="article-code-note">若曾安裝 Claude Desktop，請另至「系統設定 → 一般 → 登入項目與延伸功能」移除開機自動啟動項。</p>
+                </div>
+              
+                <div class="article-code-block">
+                  <div class="article-code-head">
+                    <div class="article-code-meta">
+                      <span class="article-code-lang">bash</span>
+                      <strong class="article-code-title">macOS 步驟 2：依安裝方式移除主程式（多份副本請全執行）</strong>
+                    </div>
+                    <button type="button" class="article-code-copy" data-copy-code="1">複製指令</button>
+                  </div>
+                  <pre class="article-callout-code article-code-pre"><code># 【方式 A】官方原生安裝腳本（Native Installer：~/.local/bin/claude）
+rm -f ~/.local/bin/claude
+rm -rf ~/.local/share/claude
+
+# 【方式 B】Homebrew Cask
+brew uninstall --cask claude-code 2&gt;/dev/null || true
+brew uninstall --cask claude-code@latest 2&gt;/dev/null || true
+brew cleanup claude-code 2&gt;/dev/null || true
+
+# 【方式 C】npm / pnpm / yarn / bun 全域安裝（切勿隨意加 sudo！）
+npm uninstall -g @anthropic-ai/claude-code 2&gt;/dev/null || true
+npm uninstall -g claude-code-updater 2&gt;/dev/null || true
+pnpm remove -g @anthropic-ai/claude-code 2&gt;/dev/null || true
+yarn global remove @anthropic-ai/claude-code 2&gt;/dev/null || true
+bun remove -g @anthropic-ai/claude-code 2&gt;/dev/null || true
+
+# 【方式 D】舊版自動遷移遺留的本地 npm 目錄與手動連結
+rm -rf ~/.claude/local
+rm -f /usr/local/bin/claude 2&gt;/dev/null || true</code></pre>
+                  <p class="article-code-note">若使用 nvm、fnm 或 asdf 管理多版本 Node.js，請切換至每個曾安裝過的版本重複執行 npm uninstall -g @anthropic-ai/claude-code，並刪除 ~/.asdf/shims/claude。</p>
+                </div>
+              
+                <div class="article-code-block">
+                  <div class="article-code-head">
+                    <div class="article-code-meta">
+                      <span class="article-code-lang">bash</span>
+                      <strong class="article-code-title">macOS 步驟 3：清除設定、追蹤 ID、快取、IDE 狀態與瀏覽器宿主</strong>
+                    </div>
+                    <button type="button" class="article-code-copy" data-copy-code="1">複製指令</button>
+                  </div>
+                  <pre class="article-callout-code article-code-pre"><code># 1. 核心設定目錄、主狀態檔（含 userID / anonymousId / oauthAccount）與鎖檔
+rm -rf ~/.claude
+rm -f ~/.claude.json ~/.claude.json.backup ~/.claude.json.lock ~/.claude.lock
+rm -rf ~/.claude-code 2&gt;/dev/null || true
+
+# 2. CLI 快取與輔助工具（含 URL Handler）
+rm -rf ~/Library/Caches/claude-cli-nodejs
+rm -rf ~/.cache/claude-code ~/.cache/claude
+rm -rf ~/Applications/&quot;Claude Code URL Handler.app&quot;
+
+# 3. VS Code 擴充殘留資料
+rm -rf ~/Library/&quot;Application Support&quot;/Code/User/globalStorage/anthropic.claude-code
+rm -rf ~/.vscode/extensions/anthropic.claude-code-*
+
+# 4. Chrome / Edge / Brave 瀏覽器 Native Messaging 宿主設定
+rm -f ~/Library/&quot;Application Support&quot;/Google/Chrome/NativeMessagingHosts/com.anthropic.claude_code_browser_extension.json
+rm -f ~/Library/&quot;Application Support&quot;/Google/Chrome/NativeMessagingHosts/com.anthropic.claude_browser_extension.json
+rm -f ~/Library/&quot;Application Support&quot;/&quot;Microsoft Edge&quot;/NativeMessagingHosts/com.anthropic.claude_code_browser_extension.json
+rm -f ~/Library/&quot;Application Support&quot;/BraveSoftware/Brave-Browser/NativeMessagingHosts/com.anthropic.claude_code_browser_extension.json
+
+# 5. （可選：同步徹底清除 Claude Desktop 含 sidecar 二進位檔與 Umber Finch 殘留）
+rm -rf /Applications/Claude.app
+rm -rf ~/Library/&quot;Application Support&quot;/Claude
+rm -rf ~/Library/Caches/com.anthropic.claudefordesktop
+rm -rf ~/Library/Caches/com.anthropic.claudefordesktop.ShipIt
+rm -rf ~/Library/HTTPStorages/com.anthropic.claudefordesktop
+rm -f ~/Library/Preferences/com.anthropic.claudefordesktop.plist
+rm -f ~/Library/Preferences/ByHost/com.anthropic.claudefordesktop.ShipIt.*.plist
+rm -rf ~/Library/Logs/Claude</code></pre>
+                  
+                </div>
+              
+                <div class="article-code-block">
+                  <div class="article-code-head">
+                    <div class="article-code-meta">
+                      <span class="article-code-lang">bash</span>
+                      <strong class="article-code-title">macOS 步驟 4：徹底清除 Keychain（鑰匙圈）憑證與雜湊條目</strong>
+                    </div>
+                    <button type="button" class="article-code-copy" data-copy-code="1">複製指令</button>
+                  </div>
+                  <pre class="article-callout-code article-code-pre"><code># 1. 檢視鑰匙圈中所有含 Claude 的服務條目
+security dump-keychain | grep -iE &#39;&quot;svce&quot;|&quot;acct&quot;&#39; | grep -i &quot;claude&quot;
+
+# 2. 刪除標準 OAuth 與 Console API Key 條目
+security delete-generic-password -s &quot;Claude Code-credentials&quot; 2&gt;/dev/null || true
+security delete-generic-password -s &quot;Claude Code&quot; 2&gt;/dev/null || true
+security delete-generic-password -s &quot;claude-code&quot; 2&gt;/dev/null || true
+security delete-generic-password -s &quot;claude-code-credentials&quot; 2&gt;/dev/null || true
+
+# 3. 迴圈清除所有帶雜湊後綴的 Claude Code-credentials-* 條目
+security dump-keychain | grep -oE &#39;&quot;Claude Code-credentials[^&quot;]*&quot;&#39; | tr -d &#39;&quot;&#39; | sort -u | while read -r svc; do
+  while security delete-generic-password -s &quot;$svc&quot; 2&gt;/dev/null; do :; done
+done
+
+# 4. （可選：同步移除 Claude Desktop 安全儲存）
+security delete-generic-password -s &quot;Claude Safe Storage&quot; 2&gt;/dev/null || true</code></pre>
+                  
+                </div>
+              
+                <div class="article-code-block">
+                  <div class="article-code-head">
+                    <div class="article-code-meta">
+                      <span class="article-code-lang">bash</span>
+                      <strong class="article-code-title">macOS 步驟 5：清理 Shell 設定檔與新開終端驗證</strong>
+                    </div>
+                    <button type="button" class="article-code-copy" data-copy-code="1">複製指令</button>
+                  </div>
+                  <pre class="article-callout-code article-code-pre"><code># 檢查 Shell 設定檔中是否殘留 alias 或專屬環境變數
+grep -n -iE &quot;claude|anthropic&quot; ~/.zshrc ~/.zprofile ~/.zshenv ~/.bashrc ~/.bash_profile ~/.config/fish/config.fish 2&gt;/dev/null
+
+# 手動移除 alias claude=、export ANTHROPIC_API_KEY=、CLAUDE_CODE_OAUTH_TOKEN= 等行後，
+# 務必「完全關閉並重開一個新終端機視窗」執行驗證：
+which -a claude
+claude --version        # 應回報 command not found
+ls -la ~/.claude* 2&gt;/dev/null   # 應回報 No such file or directory</code></pre>
+                  
+                </div>
+              
+            </div>
+          
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>Windows（原生與 WSL）完整卸載檢核清單（4 步驟）</h2>
+            <p>Windows 環境最大陷阱在於**原生 Windows 與 WSL（Linux 子系統）為各自獨立的環境**，必須分別清理；且 Windows 檔案鎖定（EBUSY）嚴格，強烈建議使用內建 **Windows PowerShell 5.1（以系統管理員身分執行）**，避免部分 AppX 指令在 PowerShell 7 出現相容性問題。</p>
+            
+            <div class="article-code-stack">
+              
+                <div class="article-code-block">
+                  <div class="article-code-head">
+                    <div class="article-code-meta">
+                      <span class="article-code-lang">powershell</span>
+                      <strong class="article-code-title">Windows 步驟 1：強制停止背景行程與移除 CoworkVMService 鎖檔服務</strong>
+                    </div>
+                    <button type="button" class="article-code-copy" data-copy-code="1">複製指令</button>
+                  </div>
+                  <pre class="article-callout-code article-code-pre"><code># 停止 Claude CLI、桌面版、瀏覽器原生宿主、Cowork 與可能鎖檔的背景程序
+Get-Process *claude*,*chrome-native-host*,*cowork* -ErrorAction SilentlyContinue | Stop-Process -Force
+taskkill /F /IM claude.exe 2&gt;$null
+taskkill /F /IM chrome-native-host.exe 2&gt;$null
+
+# 若曾安裝 Claude Desktop（MSIX 版），停用並移除鎖住容器的 CoworkVMService 系統服務
+sc.exe stop CoworkVMService 2&gt;$null
+sc.exe delete CoworkVMService 2&gt;$null
+Remove-Item &quot;HKLM:\SYSTEM\CurrentControlSet\Services\CoworkVMService&quot; -Recurse -Force -ErrorAction SilentlyContinue</code></pre>
+                  
+                </div>
+              
+                <div class="article-code-block">
+                  <div class="article-code-head">
+                    <div class="article-code-meta">
+                      <span class="article-code-lang">powershell</span>
+                      <strong class="article-code-title">Windows 步驟 2：依安裝方式移除主程式</strong>
+                    </div>
+                    <button type="button" class="article-code-copy" data-copy-code="1">複製指令</button>
+                  </div>
+                  <pre class="article-callout-code article-code-pre"><code># 【方式 A】官方原生安裝腳本（Native Installer：.local\bin\claude.exe）
+Remove-Item -Path &quot;$env:USERPROFILE\.local\bin\claude.exe&quot; -Force -ErrorAction SilentlyContinue
+Remove-Item -Path &quot;$env:USERPROFILE\.local\share\claude&quot; -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -Path &quot;$env:LOCALAPPDATA\Claude\claude.exe&quot; -Force -ErrorAction SilentlyContinue
+Remove-Item -Path &quot;$env:LOCALAPPDATA\Programs\claude&quot; -Recurse -Force -ErrorAction SilentlyContinue
+
+# 【方式 B】WinGet / Scoop / Chocolatey 套件管理器
+winget uninstall Anthropic.ClaudeCode 2&gt;$null
+if (Get-Command scoop -ErrorAction SilentlyContinue) { scoop uninstall claude-code 2&gt;$null }
+if (Get-Command choco -ErrorAction SilentlyContinue) { choco uninstall claude-code -y 2&gt;$null }
+
+# 【方式 C】npm / pnpm / yarn / bun 全域安裝
+npm uninstall -g @anthropic-ai/claude-code 2&gt;$null
+npm uninstall -g claude-code-updater 2&gt;$null
+if (Get-Command pnpm -ErrorAction SilentlyContinue) { pnpm remove -g @anthropic-ai/claude-code 2&gt;$null }
+if (Get-Command yarn -ErrorAction SilentlyContinue) { yarn global remove @anthropic-ai/claude-code 2&gt;$null }
+if (Get-Command bun -ErrorAction SilentlyContinue) { bun remove -g @anthropic-ai/claude-code 2&gt;$null }
+
+# 【方式 D】舊版本地 npm 殘留與 AppData 殘留執行檔
+Remove-Item -Path &quot;$env:USERPROFILE\.claude\local&quot; -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -Path &quot;$env:APPDATA\npm\claude*&quot; -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -Path &quot;$env:USERPROFILE\.bun\bin\claude*&quot; -Recurse -Force -ErrorAction SilentlyContinue</code></pre>
+                  <p class="article-code-note">若使用 nvm-windows，請透過 nvm list 切換至各個已安裝的 Node 版本重複執行 npm uninstall -g @anthropic-ai/claude-code。</p>
+                </div>
+              
+                <div class="article-code-block">
+                  <div class="article-code-head">
+                    <div class="article-code-meta">
+                      <span class="article-code-lang">powershell</span>
+                      <strong class="article-code-title">Windows 步驟 3：清除設定、登錄檔、Windows 憑證管理器與 Desktop 殘留</strong>
+                    </div>
+                    <button type="button" class="article-code-copy" data-copy-code="1">複製指令</button>
+                  </div>
+                  <pre class="article-callout-code article-code-pre"><code># 1. 核心設定目錄（含明文 .credentials.json）、狀態檔與暫存檔
+Remove-Item -Path &quot;$env:USERPROFILE\.claude&quot; -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -Path &quot;$env:USERPROFILE\.claude.json*&quot; -Force -ErrorAction SilentlyContinue
+Remove-Item -Path &quot;$env:APPDATA\Anthropic&quot; -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -Path &quot;$env:TEMP\claude&quot; -Recurse -Force -ErrorAction SilentlyContinue
+
+# 2. VS Code 擴充殘留資料
+Remove-Item -Path &quot;$env:APPDATA\Code\User\globalStorage\anthropic.claude-code&quot; -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -Path &quot;$env:USERPROFILE\.vscode\extensions\anthropic.claude-code-*&quot; -Recurse -Force -ErrorAction SilentlyContinue
+
+# 3. Chrome / Edge 瀏覽器 Native Messaging 登錄檔與宿主檔
+reg delete &quot;HKCU\Software\Google\Chrome\NativeMessagingHosts\com.anthropic.claude_code_browser_extension&quot; /f 2&gt;$null
+reg delete &quot;HKCU\Software\Google\Chrome\NativeMessagingHosts\com.anthropic.claude_browser_extension&quot; /f 2&gt;$null
+reg delete &quot;HKCU\Software\Microsoft\Edge\NativeMessagingHosts\com.anthropic.claude_code_browser_extension&quot; /f 2&gt;$null
+reg delete &quot;HKCU\Software\Microsoft\Edge\NativeMessagingHosts\com.anthropic.claude_browser_extension&quot; /f 2&gt;$null
+Remove-Item -Path &quot;$env:APPDATA\Claude Code&quot; -Recurse -Force -ErrorAction SilentlyContinue
+
+# 4. 檢視並清除 Windows 憑證管理器（Credential Manager）中的 Claude 條目（v2.1.316+ 適用）
+cmdkey /list | Select-String -Pattern &quot;Claude|Anthropic&quot;
+cmdkey /delete:&quot;Claude Code-credentials&quot; 2&gt;$null
+cmdkey /delete:&quot;Claude Code-credentials/claude-code-user&quot; 2&gt;$null
+
+# 5. （可選：同步徹底清除 Claude Desktop 含 MSIX 或 Squirrel 版殘留）
+Get-AppxPackage *Claude* | Remove-AppxPackage -ErrorAction SilentlyContinue
+Remove-Item -Path &quot;$env:APPDATA\Claude&quot; -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -Path &quot;$env:LOCALAPPDATA\Programs\Claude&quot; -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -Path &quot;C:\ProgramData\Packages\Claude_pzs8sxrjxfjjc&quot; -Recurse -Force -ErrorAction SilentlyContinue</code></pre>
+                  <p class="article-code-note">若刪除 C:\ProgramData\Packages\Claude_pzs8sxrjxfjjc 仍顯示占用，切勿接管整個 Packages 或 WindowsApps 權限以免損及系統商店應用；請先重新開機（且不啟動 Claude）後再刪除。</p>
+                </div>
+              
+                <div class="article-code-block">
+                  <div class="article-code-head">
+                    <div class="article-code-meta">
+                      <span class="article-code-lang">powershell</span>
+                      <strong class="article-code-title">Windows 步驟 4：清理環境變數、PATH 與 PowerShell Profile</strong>
+                    </div>
+                    <button type="button" class="article-code-copy" data-copy-code="1">複製指令</button>
+                  </div>
+                  <pre class="article-callout-code article-code-pre"><code># 1. 移除 Claude 專屬使用者環境變數
+foreach ($var in @(&quot;ANTHROPIC_API_KEY&quot;, &quot;ANTHROPIC_AUTH_TOKEN&quot;, &quot;CLAUDE_CODE_OAUTH_TOKEN&quot;, &quot;CLAUDE_CONFIG_DIR&quot;, &quot;CLAUDE_CODE_GIT_BASH_PATH&quot;, &quot;CLAUDE_CODE_FORCE_WINDOWS_CREDMAN&quot;)) {
+    [Environment]::SetEnvironmentVariable($var, $null, &quot;User&quot;)
+}
+
+# 2. 從使用者 PATH 清理明確含 claude 或 anthropic 的殘留路徑（保留共用 .local\bin）
+$userPath = [Environment]::GetEnvironmentVariable(&quot;Path&quot;, &quot;User&quot;) -split &quot;;&quot; | Where-Object { $_ -and ($_ -notmatch &quot;(?i)(claude|anthropic)&quot;) }
+[Environment]::SetEnvironmentVariable(&quot;Path&quot;, ($userPath -join &quot;;&quot;), &quot;User&quot;)
+
+# 3. 檢查 PowerShell $PROFILE 是否殘留自訂 claude 函式或別名
+if (Test-Path $PROFILE) { Select-String -Path $PROFILE -Pattern &quot;claude|anthropic&quot; }</code></pre>
+                  <p class="article-code-note">有使用 WSL（如 Ubuntu-22.04／24.04）者，請開啟每個 WSL 發行版執行下方 Linux 清單。清理完成後重開全新 PowerShell 視窗執行 where.exe claude，應回報找不到檔案。</p>
+                </div>
+              
+            </div>
+          
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>Linux 完整卸載檢核清單（含 WSL，3 步驟）</h2>
+            <p>Linux 環境在 2026 年除原生腳本與 npm 外，另新增了官方 apt、dnf、apk 軟體庫。若曾透過系統套件管理器安裝，**務必一併移除軟體源清單與 GPG／RSA 簽章金鑰**，否則每次執行系統更新仍會持續連線至 downloads.claude.ai。</p>
+            
+            <div class="article-code-stack">
+              
+                <div class="article-code-block">
+                  <div class="article-code-head">
+                    <div class="article-code-meta">
+                      <span class="article-code-lang">bash</span>
+                      <strong class="article-code-title">Linux 步驟 1：終止背景行程並移除主程式與官方軟體源金鑰</strong>
+                    </div>
+                    <button type="button" class="article-code-copy" data-copy-code="1">複製指令</button>
+                  </div>
+                  <pre class="article-callout-code article-code-pre"><code># 1. 終止所有執行中的 Claude 行程
+pkill -f -i &quot;claude&quot; 2&gt;/dev/null || true
+
+# 2. 【方式 A】官方原生安裝腳本（Native Installer）
+rm -f ~/.local/bin/claude
+rm -rf ~/.local/share/claude
+
+# 3. 【方式 B】Debian / Ubuntu (apt) — 含移除軟體源與簽章金鑰
+sudo apt remove -y claude-code 2&gt;/dev/null || true
+sudo apt remove -y claude-desktop 2&gt;/dev/null || true
+sudo rm -f /etc/apt/sources.list.d/claude-code.list /etc/apt/keyrings/claude-code.asc
+sudo rm -f /etc/apt/sources.list.d/claude-desktop.list
+
+# 4. 【方式 C】Fedora / RHEL / CentOS (dnf)
+sudo dnf remove -y claude-code 2&gt;/dev/null || true
+sudo rm -f /etc/yum.repos.d/claude-code.repo
+
+# 5. 【方式 D】Alpine Linux (apk；非 root 帳戶請加 sudo)
+apk del claude-code 2&gt;/dev/null || true
+sed -i &#39;\|downloads.claude.ai/claude-code/apk|d&#39; /etc/apk/repositories 2&gt;/dev/null || true
+rm -f /etc/apk/keys/claude-code.rsa.pub
+
+# 6. 【方式 E】npm / pnpm / yarn / bun 全域安裝（勿用 sudo；nvm 請逐版本執行）
+npm uninstall -g @anthropic-ai/claude-code 2&gt;/dev/null || true
+npm uninstall -g claude-code-updater 2&gt;/dev/null || true
+pnpm remove -g @anthropic-ai/claude-code 2&gt;/dev/null || true
+yarn global remove @anthropic-ai/claude-code 2&gt;/dev/null || true
+bun remove -g @anthropic-ai/claude-code 2&gt;/dev/null || true
+rm -rf ~/.claude/local</code></pre>
+                  
+                </div>
+              
+                <div class="article-code-block">
+                  <div class="article-code-head">
+                    <div class="article-code-meta">
+                      <span class="article-code-lang">bash</span>
+                      <strong class="article-code-title">Linux 步驟 2：清除設定、Secret Service 鑰匙圈、IDE 與瀏覽器宿主</strong>
+                    </div>
+                    <button type="button" class="article-code-copy" data-copy-code="1">複製指令</button>
+                  </div>
+                  <pre class="article-callout-code article-code-pre"><code># 1. 核心設定、明文憑證 (.credentials.json)、追蹤 ID 與快取／暫存
+rm -rf ~/.claude
+rm -f ~/.claude.json ~/.claude.json.backup ~/.claude.json.lock ~/.claude.lock
+rm -rf ~/.claude-code ~/.cache/claude-code ~/.cache/claude 2&gt;/dev/null || true
+ls -la ~/.config/claude* ~/.config/Claude* 2&gt;/dev/null   # 若存在請確認後手動刪除
+rm -rf /tmp/claude 2&gt;/dev/null || true   # 多用戶共享主機請確認目錄擁有者再刪除
+
+# 2. 清除桌面環境 Secret Service / GNOME Keyring / KWallet 憑證（若有安裝 libsecret）
+if command -v secret-tool &gt;/dev/null 2&gt;&amp;1; then
+  secret-tool clear service claude-code 2&gt;/dev/null || true
+  secret-tool clear service &quot;Claude Code-credentials&quot; 2&gt;/dev/null || true
+fi
+
+# 3. VS Code 擴充殘留資料
+rm -rf ~/.config/Code/User/globalStorage/anthropic.claude-code
+rm -rf ~/.vscode/extensions/anthropic.claude-code-*
+
+# 4. Chrome / Edge / Chromium / Brave / Vivaldi 瀏覽器 Native Messaging 宿主
+rm -f ~/.config/google-chrome/NativeMessagingHosts/com.anthropic.claude_code_browser_extension.json
+rm -f ~/.config/microsoft-edge/NativeMessagingHosts/com.anthropic.claude_code_browser_extension.json
+rm -f ~/.config/chromium/NativeMessagingHosts/com.anthropic.claude_code_browser_extension.json
+rm -f ~/.config/BraveSoftware/Brave-Browser/NativeMessagingHosts/com.anthropic.claude_code_browser_extension.json
+rm -f ~/.config/vivaldi/NativeMessagingHosts/com.anthropic.claude_code_browser_extension.json</code></pre>
+                  
+                </div>
+              
+                <div class="article-code-block">
+                  <div class="article-code-head">
+                    <div class="article-code-meta">
+                      <span class="article-code-lang">bash</span>
+                      <strong class="article-code-title">Linux 步驟 3：掃描專案層級殘留、清理 Shell 並最終驗證</strong>
+                    </div>
+                    <button type="button" class="article-code-copy" data-copy-code="1">複製指令</button>
+                  </div>
+                  <pre class="article-callout-code article-code-pre"><code># 1. 掃描個人程式碼目錄中所有殘留的專案層級設定
+# 注意：團隊共享 Git 專案的 .claude/ 與 .mcp.json 切勿任意刪除！
+find ~/Projects -maxdepth 4 \( -name &quot;.claude&quot; -o -name &quot;.mcp.json&quot; -o -name &quot;CLAUDE.md&quot; \) 2&gt;/dev/null
+
+# 2. 檢查 Shell 設定檔中的別名與環境變數並手動清理
+grep -n -iE &quot;claude|anthropic&quot; ~/.bashrc ~/.bash_profile ~/.profile ~/.zshrc ~/.config/fish/config.fish 2&gt;/dev/null
+
+# 3. 開啟全新終端執行最終驗證（應皆無任何 claude 輸出）
+which -a claude
+command -v claude
+npm list -g --depth=0</code></pre>
+                  
+                </div>
+              
+            </div>
+          
+            <p>跑完三大平台標準指令後，若你仍遇上「刪完又重生」、「Windows 報 EBUSY 鎖檔」、「macOS Keychain 無限彈密碼窗」或擔心遺漏 64 位元 userID、WSL 權限曝險與惡意 npm Hooks，請繼續對照系列最終篇（05/05）的跨平台深層殘留稽核表與 7 大踩雷排錯清單。</p>
+            
+          </section>
+        
+            
+        <section class="article-section article-related-section" aria-label="系列導覽與延伸閱讀">
+          <h2>系列導覽與延伸閱讀</h2>
+          <div class="article-related-grid">
+            
+              <a class="article-related-card" href="../articles/anthropic-migration-multi-model-workflow.html">
+                <div class="article-related-top">
+                  <span class="article-mini-tag">系列 03/05</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </div>
+                <strong class="article-related-title">【#DeClaude 深度剖析 03/05】單一模型市占從 87% 崩至 21%：2026 AI 寫碼工具大洗牌，從 Claude Code 無痛轉向「多模型工作流」實戰選型</strong>
+                <span class="article-related-note">上一篇：先選好替代方案與多模型工作流，再動手清理本機環境</span>
+              </a>
+            
+              <a class="article-related-card" href="../articles/claude-code-uninstall-ghost-residuals-troubleshooting.html">
+                <div class="article-related-top">
+                  <span class="article-mini-tag">系列 05/05</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </div>
+                <strong class="article-related-title">【#DeClaude 深度剖析 05/05】刪完隔天又重生、Keychain 無限彈窗？Claude Code 卸載 7 大幽靈殘留與雲端資安斷尾排錯清單</strong>
+                <span class="article-related-note">最終篇：7 類深層殘留跨平台稽核表、7 大踩雷排錯與雲端帳單／金鑰斷尾</span>
+              </a>
+            
+              <a class="article-related-card" href="../articles/ai-workflow-tool-integration.html">
+                <div class="article-related-top">
+                  <span class="article-mini-tag">深度延伸｜AI 工作流實戰</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </div>
+                <strong class="article-related-title">讓 AI 學會操作工具：一次看懂 Plugins、CLI、API、MCP 與 GUI 的選擇與安全邊界</strong>
+                <span class="article-related-note">釐清 CLI、Plugins、API 與 MCP 在本機端點的權限與安全邊界</span>
+              </a>
+            
+          </div>
+        </section>
+      
+            
+        <section class="article-section article-refs-section" aria-label="參考來源與第一手查證">
+          <h2>參考來源與第一手查證</h2>
+          <ul class="article-refs-list">
+            
+              <li class="article-ref-item">
+                <span class="article-ref-tag">官方技術文件</span>
+                <a class="article-ref-link" href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">
+                  <span>Claude Code 官方安裝與卸載指南（原生／Homebrew／WinGet／Linux／npm）</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </li>
+            
+              <li class="article-ref-item">
+                <span class="article-ref-tag">官方技術文件</span>
+                <a class="article-ref-link" href="https://code.claude.com/docs/en/troubleshoot-install" target="_blank" rel="noopener noreferrer">
+                  <span>Claude Code 安裝排錯、PATH 與衝突副本清除指南</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </li>
+            
+              <li class="article-ref-item">
+                <span class="article-ref-tag">官方技術文件</span>
+                <a class="article-ref-link" href="https://code.claude.com/docs/en/chrome" target="_blank" rel="noopener noreferrer">
+                  <span>Claude Code Chrome 瀏覽器整合與 NativeMessagingHosts 路徑</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </li>
+            
+              <li class="article-ref-item">
+                <span class="article-ref-tag">GitHub Issue</span>
+                <a class="article-ref-link" href="https://github.com/anthropics/claude-code/issues/11789" target="_blank" rel="noopener noreferrer">
+                  <span>anthropics/claude-code #11789：原生卸載缺乏內建指令與 macOS 手動移除回報</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </li>
+            
+          </ul>
+        </section>
+      
+            
+          </div>
+        </article>
+
+        <div class="bento-grid" style="margin-top: 20px;">
+          <a class="card card-interactive span-6" href="../articles/anthropic-migration-multi-model-workflow.html"><span class="eyebrow">上一篇</span><span class="card-title" style="margin: 6px 0 0; font-size: 16px;">【#DeClaude 深度剖析 03/05】單一模型市占從 87% 崩至 21%：2026 AI 寫碼工具大洗牌，從 Claude Code 無痛轉向「多模型工作流」實戰選型</span></a>
+          <a class="card card-interactive span-6" href="../articles/claude-code-uninstall-ghost-residuals-troubleshooting.html"><span class="eyebrow">下一篇</span><span class="card-title" style="margin: 6px 0 0; font-size: 16px;">【#DeClaude 深度剖析 05/05】刪完隔天又重生、Keychain 無限彈窗？Claude Code 卸載 7 大幽靈殘留與雲端資安斷尾排錯清單</span></a>
+        </div>
+      </div>
+      </div>
+    </main>
+
+    <div class="site-footer-wrap" id="site-footer">
+<footer class="site-footer">
+        <p class="footer-copy">© 2026 ZANDCLASS 永續雅創｜lab.zandclass.org</p>
+        <span class="footer-brand">
+          <img class="footer-logo" src="../logo-bw.png" alt="ZANDCLASS Logo" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="footer-mark">ZANDCLASS</span>
+        </span>
+      </footer>
+    </div>
+
+    <script src="../config.js?v=20261230a"></script>
+    <script src="../app.js?v=20261230a"></script>
+  </body>
+</html>

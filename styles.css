@@ -2813,6 +2813,210 @@ html.intro-active body > :not(.intro-overlay) {
   }
 }
 
+/* Technical Code Blocks, Related Internal Links & First-hand References */
+.article-code-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 18px 0;
+}
+
+.article-code-block {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: rgba(16, 19, 21, 0.88);
+  overflow: hidden;
+}
+
+.article-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(32, 37, 40, 0.72);
+}
+
+.article-code-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.article-code-lang {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(203, 166, 124, 0.42);
+  color: var(--accent);
+  background: rgba(203, 166, 124, 0.08);
+}
+
+.article-code-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #e8efef;
+  line-height: 1.4;
+}
+
+.article-code-copy {
+  flex-shrink: 0;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: all 200ms var(--ease-luxury);
+}
+
+.article-code-copy:hover,
+.article-code-copy.is-copied {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(203, 166, 124, 0.1);
+}
+
+.article-code-pre {
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 14px 16px !important;
+  background: transparent !important;
+}
+
+.article-code-note {
+  margin: 0 !important;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px !important;
+  line-height: 1.6 !important;
+  color: var(--text-subtle) !important;
+  background: rgba(25, 29, 32, 0.55);
+}
+
+.article-related-section,
+.article-refs-section {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.article-related-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+@media (min-width: 640px) {
+  .article-related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.article-related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    160deg,
+    rgba(34, 39, 43, 0.78) 0%,
+    rgba(23, 27, 30, 0.88) 100%
+  );
+  text-decoration: none;
+  transition: border-color 220ms var(--ease-luxury),
+    transform 220ms var(--ease-luxury);
+}
+
+.article-related-card:hover {
+  border-color: rgba(203, 166, 124, 0.55);
+  transform: translateY(-2px);
+}
+
+.article-related-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.article-related-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: #edf2f2;
+  line-height: 1.5;
+}
+
+.article-related-note {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-subtle);
+}
+
+.article-refs-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.article-ref-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(22, 26, 29, 0.65);
+}
+
+.article-ref-tag {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(203, 166, 124, 0.12);
+  color: var(--accent);
+}
+
+.article-ref-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #dde6e6;
+  font-size: 13.5px;
+  line-height: 1.55;
+  text-decoration: none;
+  transition: color 200ms var(--ease-luxury);
+}
+
+.article-ref-link:hover {
+  color: var(--accent);
+}
+
+.article-ref-link .card-arrow {
+  width: 14px;
+  height: 14px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     animation: none;

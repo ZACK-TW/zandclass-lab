@@ -11,7 +11,7 @@
 ## 核心頁面
 
 - [首頁總覽](https://lab.zandclass.org/): 整合最新 AI 觀察專欄、免費工具箱、專案、模型與軟體探索、核心服務、課程與專書著作。
-- [AI 觀察專欄](https://lab.zandclass.org/column.html): 整理對 AI 系統安全、多代理架構、產業轉型與職場結構變化的長期研究與實務觀察。（共 36 篇）
+- [AI 觀察專欄](https://lab.zandclass.org/column.html): 整理對 AI 系統安全、多代理架構、產業轉型與職場結構變化的長期研究與實務觀察。（共 41 篇）
 - [免費程式工具箱](https://lab.zandclass.org/tools.html): 為日常創作與 AI 工作流中遇到的具體痛點，自行開發整理的輕量小工具。點擊小卡可查看系統需求與使用說明。
 - [專案、模型與軟體探索](https://lab.zandclass.org/github.html): 精選 131 項開源專案、開放模型、Agent 技能與 AI 軟體，涵蓋 9 大分類。
 - [核心服務與合作實績](https://lab.zandclass.org/services.html): 結合 AI 實務、教育培訓與影像製作經驗，協助企業將累積下來的專業知識轉化為可保存、可傳承的數位資產與影音內容。
@@ -20,6 +20,11 @@
 
 ## AI 觀察專欄文章
 
+- [【#DeClaude 深度剖析 01/05】模型跑分第一、市值破兩兆，為何開發者仍發起全球抵制？復盤 Anthropic 2026 信任崩解五大轉折點](https://lab.zandclass.org/articles/anthropic-boycott-five-turning-points.html) (AI 安全與系統｜2026.12.30): 2026 年底 Anthropic 市值重返 2.11 兆美元、Claude Opus 5.6 仍居評測榜首，卻引爆創立以來最劇烈的 #DeClaude 抵制潮與逾 1.7 萬倉庫採用 MITNC-1.0 排他授權。拆解這場「信任與治理危機」如何從封殺第三方 OAuth、51.2 萬行原始碼外洩一路堆疊，最終由預訓練禁令與 Umber Finch 裝置掃描徹底引爆。
+- [【#DeClaude 深度剖析 02/05】85% 輿論反彈 vs. 89% 企業留存：看懂 #DeClaude 雙邊論戰，與企業必防的三大隱形地雷](https://lab.zandclass.org/articles/anthropic-boycott-opinion-and-enterprise-risks.html) (AI 安全與系統｜2026.12.30): X 與 Hacker News 上反對聲浪高達 77.8% 至 85%，但這場抵制潮真的撼動 Anthropic 的商業底盤了嗎？跳脫社群回音室，並置公開情緒、企業留存率與股價反彈，拆解三大受眾的真實痛點、正反九大核心論辯，並點出台灣企業與資安長最容易踩中的三大治理盲點。
+- [【#DeClaude 深度剖析 03/05】單一模型市占從 87% 崩至 21%：2026 AI 寫碼工具大洗牌，從 Claude Code 無痛轉向「多模型工作流」實戰選型](https://lab.zandclass.org/articles/anthropic-migration-multi-model-workflow.html) (AI 工作流實戰｜2026.12.30): OpenRouter 實測顯示美國編碼工具單一霸主模型市占從 87% 驟降至 21%，每百萬 Token 均價暴跌 84%。在 Cursor 更名 Grok Build、Windsurf 併入 Devin Desktop 的 2026 工具洗牌中，完整評比 8 大類 Claude Code 替代方案，並設計擺脫單一廠商鎖定的雙軌混合架構。
+- [【#DeClaude 深度剖析 04/05】單靠 npm uninstall 刪不乾淨！Claude Code 跨平台徹底卸載實戰指南（macOS／Windows／WSL／Linux 五階段指令清單）](https://lab.zandclass.org/articles/claude-code-clean-uninstall-guide.html) (AI 工作流實戰｜2026.12.30): 因 2026 年原生安裝器與舊版 npm、nvm、Homebrew、WinGet 多通道並存，加上 VS Code／JetBrains 與 Claude Desktop 共用 ~/.claude/，單刪執行檔極易殘留重生。完整收錄 macOS、Windows（含 WSL）與 Linux 三大平台五階段可複製清零指令。
+- [【#DeClaude 深度剖析 05/05】刪完隔天又重生、Keychain 無限彈窗？Claude Code 卸載 7 大幽靈殘留與雲端資安斷尾排錯清單](https://lab.zandclass.org/articles/claude-code-uninstall-ghost-residuals-troubleshooting.html) (AI 安全與系統｜2026.12.30): 卸載完主程式才發現 ~/.claude.json 藏著 64 位元 userID、WSL 跨磁碟憑證權限曝為 0777，甚至本機清零了雲端卻還在自動扣款？整理三大作業系統 7 類深層殘留稽核基準、7 大社群高頻踩雷排錯解法，以及遭惡意 npm Hooks 感染時的正確資安斷尾順序。
 - [【AI 時代雙軌突圍 01/10】勞動份額跌至 41.27% 歷史新低：2026 台灣「六大財富階梯」為何正在改寫？](https://lab.zandclass.org/articles/ai-era-taiwan-wealth-ladder-reshape.html) (AI 職場與轉型｜2026.12.20): 台灣成人平均財富突破 1,074 萬元，中位數卻僅約 365 萬元，均值與中位數相差近三倍。當受僱報酬占 GDP 比重跌至 41.27%、企業營業盈餘創下 38.19% 新高，單靠固定薪資與線性晉升跨越財富階梯的舊公式已經失靈。透過最新實證數據校準台灣版六大財富階梯，看懂資本與勞動的結構斷層。
 - [【AI 時代雙軌突圍 02/10】死薪水要 15 年才實質破 300 萬？職場新鮮人用「AI 技能溢價＋零邊際成本副業」壓縮至 6 年的實戰路徑](https://lab.zandclass.org/articles/fresh-grad-wealth-ai-leverage-path.html) (AI 職場與轉型｜2026.12.20): 23 歲起薪 50 萬元的新鮮人，即便維持三成儲蓄率定期定額大盤 ETF，扣除通膨仍要 15 年才能實質跨越 300 萬元門檻。透過保守複利模擬、PwC 全球十億筆職缺溢價數據與台灣 ABConvert 實戰案例，拆解 20 世代如何用雙引擎加速累積資本。
 - [【AI 時代雙軌突圍 03/10】年薪 200 萬卻不敢離職？給 40 歲中階主管的「台灣長照版 Coast FIRE」精算與碎片化高管轉型指南](https://lab.zandclass.org/articles/mid-manager-coast-fire-fractional-exec.html) (AI 職場與轉型｜2026.12.20): 許多 40 歲中階主管並非沒退路，而是從未精算過台灣版海岸財務自由（Coast FIRE）與勞退自提 25% 無風險稅盾，甚至在情緒性裸辭後把積蓄押進重資本加盟導致資產腰斬。結合資產模擬與簡光正、瓦基兩條本土路徑，拆解輕資產突破受薪天花板的精算框架。

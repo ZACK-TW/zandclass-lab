@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>【#DeClaude 深度剖析 05/05】刪完隔天又重生、Keychain 無限彈窗？Claude Code 卸載 7 大幽靈殘留與雲端資安斷尾排錯清單｜AI 觀察專欄｜ZANDCLASS</title>
+    <meta name="description" content="卸載完主程式才發現 ~/.claude.json 藏著 64 位元 userID、WSL 跨磁碟憑證權限曝為 0777，甚至本機清零了雲端卻還在自動扣款？整理三大作業系統 7 類深層殘留稽核基準、7 大社群高頻踩雷排錯解法，以及遭惡意 npm Hooks 感染時的正確資安斷尾順序。" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#1b1f21" />
+    <link rel="canonical" href="https://lab.zandclass.org/articles/claude-code-uninstall-ghost-residuals-troubleshooting.html" />
+    <link rel="alternate" type="text/plain" href="https://lab.zandclass.org/llms.txt" title="LLMs.txt — AI 網站導覽" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://lab.zandclass.org/articles/claude-code-uninstall-ghost-residuals-troubleshooting.html" />
+    <meta property="og:site_name" content="ZANDCLASS | AI LAB" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content="【#DeClaude 深度剖析 05/05】刪完隔天又重生、Keychain 無限彈窗？Claude Code 卸載 7 大幽靈殘留與雲端資安斷尾排錯清單｜AI 觀察專欄｜ZANDCLASS" />
+    <meta property="og:description" content="卸載完主程式才發現 ~/.claude.json 藏著 64 位元 userID、WSL 跨磁碟憑證權限曝為 0777，甚至本機清零了雲端卻還在自動扣款？整理三大作業系統 7 類深層殘留稽核基準、7 大社群高頻踩雷排錯解法，以及遭惡意 npm Hooks 感染時的正確資安斷尾順序。" />
+    <meta property="og:image" content="https://lab.zandclass.org/avatar.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="【#DeClaude 深度剖析 05/05】刪完隔天又重生、Keychain 無限彈窗？Claude Code 卸載 7 大幽靈殘留與雲端資安斷尾排錯清單｜AI 觀察專欄｜ZANDCLASS" />
+    <meta name="twitter:description" content="卸載完主程式才發現 ~/.claude.json 藏著 64 位元 userID、WSL 跨磁碟憑證權限曝為 0777，甚至本機清零了雲端卻還在自動扣款？整理三大作業系統 7 類深層殘留稽核基準、7 大社群高頻踩雷排錯解法，以及遭惡意 npm Hooks 感染時的正確資安斷尾順序。" />
+    <meta name="twitter:image" content="https://lab.zandclass.org/avatar.jpg" />
+
+    <link rel="icon" type="image/png" href="../logo-bw.png" />
+    <link rel="apple-touch-icon" href="../logo-bw.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=block"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css?v=20261230a" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://lab.zandclass.org/articles/claude-code-uninstall-ghost-residuals-troubleshooting.html"
+          },
+          "url": "https://lab.zandclass.org/articles/claude-code-uninstall-ghost-residuals-troubleshooting.html",
+          "headline": "【#DeClaude 深度剖析 05/05】刪完隔天又重生、Keychain 無限彈窗？Claude Code 卸載 7 大幽靈殘留與雲端資安斷尾排錯清單",
+          "description": "卸載完主程式才發現 ~/.claude.json 藏著 64 位元 userID、WSL 跨磁碟憑證權限曝為 0777，甚至本機清零了雲端卻還在自動扣款？整理三大作業系統 7 類深層殘留稽核基準、7 大社群高頻踩雷排錯解法，以及遭惡意 npm Hooks 感染時的正確資安斷尾順序。",
+          "articleSection": "AI 安全與系統",
+          "inLanguage": "zh-Hant",
+          "datePublished": "2026-12-30",
+          "dateModified": "2026-12-30",
+          "image": "https://lab.zandclass.org/avatar.jpg",
+          "author": {
+            "@type": "Person",
+            "name": "Zachary Wu (Zack 吳嘉偉)",
+            "url": "https://lab.zandclass.org/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "ZANDCLASS 永續雅創",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://lab.zandclass.org/logo-bw.png"
+            }
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首頁",
+              "item": "https://lab.zandclass.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "AI 觀察專欄",
+              "item": "https://lab.zandclass.org/column.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "【#DeClaude 深度剖析 05/05】刪完隔天又重生、Keychain 無限彈窗？Claude Code 卸載 7 大幽靈殘留與雲端資安斷尾排錯清單",
+              "item": "https://lab.zandclass.org/articles/claude-code-uninstall-ghost-residuals-troubleshooting.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body data-page="article" data-base=".." data-article-id="claude-code-uninstall-ghost-residuals-troubleshooting">
+    <header class="site-header" id="site-header">
+<div class="nav-inner">
+        <a class="brand-link" href="../index.html" aria-label="ZANDCLASS 首頁">
+          <img class="brand-logo" src="../logo-bw.png" alt="ZANDCLASS Logo" width="28" height="28" />
+          <span class="brand-name">ZANDCLASS</span>
+        </a>
+        <nav class="nav-links" aria-label="主導覽列"><a class="nav-link" href="../index.html">首頁</a><a class="nav-link is-active" href="../column.html" aria-current="page">AI 觀察專欄</a><a class="nav-link" href="../tools.html">免費工具箱</a><a class="nav-link" href="../github.html">專案與軟體探索</a><a class="nav-link" href="../services.html">核心服務</a><a class="nav-link" href="../courses.html">課程</a><a class="nav-link" href="../contact.html">與我聯繫</a></nav>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="開啟選單"
+        ><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      </div>
+      <div class="mobile-drawer" id="mobile-drawer">
+        <nav class="mobile-nav-list" aria-label="行動版導覽列"><a class="mobile-nav-link" href="../index.html"><span>首頁</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link is-active" href="../column.html" aria-current="page"><span>AI 觀察專欄</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../tools.html"><span>免費工具箱</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../github.html"><span>專案與軟體探索</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../services.html"><span>核心服務</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../courses.html"><span>課程</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="mobile-nav-link" href="../contact.html"><span>與我聯繫</span><svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></nav>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div class="page-stack" id="page-root">
+<div class="article-shell reveal">
+        <a class="breadcrumb-link" href="../column.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>返回 AI 觀察專欄</span></a>
+
+        <article class="card">
+          <div class="article-meta">
+            <span class="tag">AI 安全與系統</span>
+            <span class="news-date">2026.12.30</span>
+            <span class="news-date">・7 分鐘閱讀</span>
+          </div>
+          <h1 class="page-title" style="margin-bottom: 16px;">【#DeClaude 深度剖析 05/05】刪完隔天又重生、Keychain 無限彈窗？Claude Code 卸載 7 大幽靈殘留與雲端資安斷尾排錯清單</h1>
+          
+        <div class="article-author">
+          <img class="author-avatar" src="../author-zack.jpg" alt="Zachary Wu" width="42" height="42" decoding="async" />
+          <div class="author-info">
+            <div class="author-name-row">
+              <span class="author-name">Zachary Wu</span>
+              <span class="author-sep" aria-hidden="true"></span><span class="author-nick">Zack</span>
+            </div>
+            <span class="author-role">ZANDCLASS｜AI 商業應用整合與培訓</span>
+          </div>
+        </div>
+      
+          <p class="page-lead" style="margin-bottom: 28px; padding-bottom: 22px; border-bottom: 1px solid var(--border);">
+            卸載完主程式才發現 ~/.claude.json 藏著 64 位元 userID、WSL 跨磁碟憑證權限曝為 0777，甚至本機清零了雲端卻還在自動扣款？整理三大作業系統 7 類深層殘留稽核基準、7 大社群高頻踩雷排錯解法，以及遭惡意 npm Hooks 感染時的正確資安斷尾順序。
+          </p>
+
+          <div class="article-body">
+            
+          <section class="article-section">
+            <h2>主程式拆了，但隱私與憑證還沒清乾淨：四大高風險盲區</h2>
+            <p>多數開發者照著一般教學刪完執行檔後，就以為已經徹底與本機 AI 代理一刀兩斷。但實際在 GitHub anthropics/claude-code Issues 與 Reddit 實戰災情中，最容易被忽略、也最具資安隱患的，往往藏在隱藏設定檔、系統鑰匙圈、瀏覽器原生宿主與雲端帳戶狀態裡。</p><p>例如，主狀態檔 ~/.claude.json 內含跨工作階段追蹤主鍵 userID（64 位元識別碼）、anonymousId 與 oauthAccount；在 WSL 掛載 Windows 磁碟的情境下，明文憑證檔 .credentials.json 甚至可能繼承 0777 全域可讀權限導致 Refresh Token 曝險；而最常被遺忘的現實則是：**本機清零絕不會自動取消付費訂閱、刪除雲端紀錄或撤銷舊 API Key**。</p>
+            
+            <div class="article-stat-row cols-4">
+              
+                <div class="article-stat-box is-accent">
+                  <span class="article-stat-val">7 大類殘留</span>
+                  <strong class="article-stat-label">跨平台逐項稽核基準項目</strong>
+                  <span class="article-stat-note">涵蓋追蹤 ID、系統憑證、快取、IDE、瀏覽器宿主、專案設定與 Shell</span>
+                </div>
+              
+                <div class="article-stat-box is-warn">
+                  <span class="article-stat-val">64 位元 userID</span>
+                  <strong class="article-stat-label">藏於 ~/.claude.json 的主鍵</strong>
+                  <span class="article-stat-note">連同 anonymousId 與 statsig/ 快取，若漏刪仍會保留本機識別軌跡</span>
+                </div>
+              
+                <div class="article-stat-box is-warn">
+                  <span class="article-stat-val">0777 曝險</span>
+                  <strong class="article-stat-label">WSL 跨磁碟憑證權限陷阱</strong>
+                  <span class="article-stat-note">原生 Linux 為 0600，但跨掛載 Windows 磁碟時恐曝露 Refresh Token</span>
+                </div>
+              
+                <div class="article-stat-box is-muted">
+                  <span class="article-stat-val">續訂前 24 小時</span>
+                  <strong class="article-stat-label">官網取消訂閱最低安全緩衝</strong>
+                  <span class="article-stat-note">另須赴 Console 將舊 API Key 執行永久 Delete（而非僅 Disable）</span>
+                </div>
+              
+            </div>
+          
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>7 類容易遺漏的深層殘留路徑與憑證跨平台稽核總表</h2>
+            <p>如果你重視端點潔淨度，或是企業 IT／資安團隊正在撰寫離職與退場檢核單，請直接依下表橫向比對 macOS、Windows 與 Linux（含 WSL）七類深層目標，逐項確認歸零：</p>
+            
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <caption>Claude Code 三大作業系統 7 類深層殘留與憑證稽核清單</caption>
+                <thead>
+                  <tr>
+                    <th>殘留類型</th><th>內含敏感或關鍵內容</th><th>macOS 路徑／目標</th><th>Windows 路徑／目標</th><th>Linux（含 WSL）路徑／目標</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td class="is-lead">主設定與追蹤識別碼</td><td>userID（64 位跨工作階段主鍵）、anonymousId、oauthAccount、MCP 設定、備份與鎖檔</td><td>~/.claude.json、~/.claude.json.backup、~/.claude/（含 statsig/、projects/、settings.json）</td><td>%USERPROFILE%\.claude.json、%USERPROFILE%\.claude\、%APPDATA%\Anthropic</td><td>~/.claude.json、~/.claude/（若有設 CLAUDE_CONFIG_DIR 則在該自訂目錄）</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">本機驗證憑證</td><td>OAuth Access／長效 Refresh Token、Console API Key、MCP OAuth 憑證</td><td>Keychain 條目：Claude Code-credentials（含雜湊後綴）、Claude Code、Claude Safe Storage；異常回退至 ~/.claude/.credentials.json</td><td>%USERPROFILE%\.claude\.credentials.json 及 Credential Manager（cmdkey /list 查 Claude Code-credentials*）</td><td>~/.claude/.credentials.json（權限 0600；WSL 跨磁碟恐曝為 0777）及桌面環境 secret-tool（GNOME Keyring / KWallet）</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">快取與暫存檔案</td><td>Node/Bun CLI 執行快取、工作階段暫存檔、下載鎖檔</td><td>~/Library/Caches/claude-cli-nodejs、~/.cache/claude-code</td><td>%TEMP%\claude\（若僅排除 npm 更新失敗可另執行 npm cache clean --force）</td><td>~/.cache/claude-code、~/.cache/claude、/tmp/claude/</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">IDE 擴充與桌面共生檔</td><td>VS Code 擴充狀態與隱藏工作階段紀錄（state.vscdb）、Desktop 內嵌 sidecar CLI、URL 處理程式</td><td>~/Library/Application Support/Code/User/globalStorage/anthropic.claude-code、~/Library/Application Support/Claude/claude-code、~/Applications/Claude Code URL Handler.app</td><td>%APPDATA%\Code\User\globalStorage\anthropic.claude-code、%APPDATA%\Claude、%LOCALAPPDATA%\Programs\Claude、系統服務 CoworkVMService、C:\ProgramData\Packages\Claude_pzs8sxrjxfjjc</td><td>~/.config/Code/User/globalStorage/anthropic.claude-code、~/.vscode/extensions/anthropic.claude-code-*、~/.config/claude*（檢視確認後清除）</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">瀏覽器原生宿主</td><td>claude --chrome 瀏覽器自動化設定檔與本機橋接腳本</td><td>~/Library/Application Support/&lt;Browser&gt;/NativeMessagingHosts/com.anthropic.claude_code_browser_extension.json</td><td>登錄檔 HKCU\Software\&lt;Browser&gt;\NativeMessagingHosts\com.anthropic.claude_code_browser_extension 與 %APPDATA%\Claude Code\ChromeNativeHost\</td><td>~/.config/&lt;browser&gt;/NativeMessagingHosts/com.anthropic.claude_code_browser_extension.json</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">專案層級設定</td><td>專案專屬權限、Hooks、CLAUDE.md 與本地 MCP 定義（團隊共享 Repo 切勿誤刪！）</td><td>&lt;repo&gt;/.claude/、&lt;repo&gt;/.mcp.json、&lt;repo&gt;/CLAUDE.md</td><td>&lt;repo&gt;\.claude\、&lt;repo&gt;\.mcp.json、&lt;repo&gt;\CLAUDE.md</td><td>&lt;repo&gt;/.claude/、&lt;repo&gt;/.mcp.json、&lt;repo&gt;/CLAUDE.md</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">Shell 與環境變數</td><td>舊版安裝器別名、PATH 路徑、API Key 與 OAuth Token 覆寫變數</td><td>~/.zshrc、~/.zprofile、~/.bash_profile、~/.envrc</td><td>使用者／系統環境變數、PowerShell $PROFILE、.bashrc（Git Bash）</td><td>~/.bashrc、~/.zshrc、~/.profile、~/.config/fish/config.fish</td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+          
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>7 大社群高頻踩雷現象、根本原因與驗證排錯解法</h2>
+            <p>彙整 GitHub anthropics/claude-code Issues（包含 #25768、#26166、#68195、#81707、#90527）與 Reddit 開發者實戰回報，以下七類卡關問題最常在徹底卸載過程發生，可直接對症處理：</p>
+            
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <caption>Claude Code 卸載 7 大高頻踩雷點與社群驗證排除方案</caption>
+                <thead>
+                  <tr>
+                    <th>常見踩雷現象</th><th>根本原因分析</th><th>社群驗證解決方案</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td class="is-lead">1. 卸載完輸入 claude 仍可執行（「幽靈二進位檔」）</td><td>系統並存多份副本（原生安裝＋舊版 npm＋Homebrew＋遺留 ~/.claude/local）；nvm／asdf 多個 Node 版本各自安裝；或未重開終端導致 Shell 雜湊快取殘留。</td><td>務必新開終端並執行 which -a claude（Windows 用 where.exe claude）列出每條路徑；針對 nvm 逐一 nvm use &lt;ver&gt; 移除；刪除 ~/.claude/local 與 ~/.asdf/shims/claude；檢查並移除 Shell 中的 alias claude=。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">2. 刪掉 ~/.claude/ 隔天重生，或 VS Code 外掛自動回裝</td><td>VS Code 擴充、JetBrains 外掛或 Claude Desktop 仍在背景運作寫入共用目錄；舊版 CLI（&lt; v2.1.318）在 VS Code 終端啟動或執行 /ide 時會觸發自動安裝外掛。</td><td>嚴格遵守「先拆所有 IDE 外掛與 Desktop → 最後再刪 ~/.claude/」順序。若只想移除 VS Code 外掛但保留 CLI，先在 ~/.claude.json 加入 &quot;autoInstallIdeExtension&quot;: false。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">3. Windows 刪除報 EBUSY 或 being used by another process</td><td>孤兒背景程序（chrome-native-host.exe、MCP 衍生的 node.exe）、OneDrive 同步鎖住 .claude.json，或 Desktop MSIX 封裝的 CoworkVMService 系統服務鎖定 AppX 容器（Issue #25768）。</td><td>以管理員 PowerShell 執行 taskkill /F /IM claude.exe、taskkill /F /IM chrome-native-host.exe 與 sc.exe stop CoworkVMService 後接 sc.exe delete CoworkVMService；若仍鎖定，先重開機且不啟動任何 Claude 程式再刪。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">4. npm 移除／重裝報 EACCES 或 ENOTEMPTY 錯誤</td><td>過去誤以 sudo npm install -g 安裝導致全域目錄歸屬 root；或在 macOS APFS／Node 22+ 下，npm 更名中斷殘留隱藏暫存資料夾 .claude-code-*。</td><td>若原為 sudo 安裝，先用 sudo npm uninstall -g @anthropic-ai/claude-code 清除；針對 ENOTEMPTY 手動刪除隱藏暫存夾：rm -rf &quot;$(npm prefix -g)/lib/node_modules/@anthropic-ai/.claude-code-&quot;* 並執行 npm cache clean --force。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">5. macOS Keychain 殘留破百條目或瘋狂彈密碼窗</td><td>舊教學只教刪 &quot;claude-code&quot;，漏掉實際服務名 &quot;Claude Code-credentials&quot; 與 &quot;Claude Code&quot;；另有按目錄無限建立雜湊條目（Issue #68195、#90527）及 ACL partition list 鎖死導致無限彈窗（Issue #81707）。</td><td>執行系列 04/05 的 macOS 步驟 4 security dump-keychain 迴圈清空所有 Claude Code-credentials* 與 Claude Code 條目；若在 SSH 遠端操作遇鎖定，先執行 security unlock-keychain ~/Library/Keychains/login.keychain-db。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">6. WSL 跨系統路徑混抓與憑證 0777 權限暴露</td><td>WSL 預設透過 Windows Interop 將 /mnt/c/... 納入 PATH，使 Linux 終端誤叫 Windows 側 claude.exe；且 WSL 掛載 Windows 磁碟時 .credentials.json 繼承 0777 全域可讀權限。</td><td>在 WSL 內執行 which -a claude，凡路徑開頭為 /mnt/c/ 者皆屬 Windows 副本，須回 Windows 側移除；WSL 內部安裝與 ~/.claude/ 則於每個發行版分別清理。</td>
+                    </tr>
+                  
+                    <tr>
+                      <td class="is-lead">7. 懷疑遭惡意 npm 供應鏈感染＋「雲端未斷乾淨」盲區</td><td>資安分析警告部分惡意 npm 供應鏈蠕蟲會寫入 ~/.claude/settings.json 的 Hooks 維持持久化，甚至在偵測到 Token 被撤銷時觸發破壞；此外本機卸載絕不會取消雲端訂閱或撤銷 API Key。</td><td>若懷疑遭惡意套件感染，務必遵循「先備份家目錄 → 清除 ~/.claude/settings.json 異常 Hooks 與背景監控行程 → 最後才赴遠端撤銷金鑰」順序；一般退場也必須手動完成下方雲端斷尾核對。</td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+          
+            
+            
+          </section>
+        
+          <section class="article-section">
+            <h2>最後一哩路：本機清零後的雲端帳單與金鑰「徹底斷尾」核對</h2>
+            <p>把這套五篇專題走到最後一步，務必再做最後一次雲端帳號收尾。我們在實務現場見過太多團隊把本機刪得一乾二淨，卻在隔月帳單才發現 Pro／Max 訂閱仍在扣款，或專案歷史紀錄中的舊 API Key 仍處於可呼叫狀態。</p>
+            
+          <div class="article-callout">
+            <span class="article-callout-label">退場收尾雙重檢核（必做）</span>
+            <strong class="article-callout-title">先清異常本機 Hooks，再切雲端訂閱與永久刪除金鑰</strong>
+            <p class="article-callout-text">1. 取消個人／團隊付費訂閱：登入 claude.ai → Settings → Billing，於下一期續訂扣款前「至少 24 小時」完成退訂並保留截圖紀錄。2. 永久刪除 API Key：登入 console.anthropic.com，將所有曾配置於本機環境變數、.env、MCP 或 IDE 的舊 API Key 執行永久 Delete（不要只按 Disable），並同步檢查團隊成員或 CI/CD Secrets 是否仍有殘留憑證。3. 資安感染特例順序：若本次卸載起因為懷疑誤裝惡意 npm 套件，切記先備份家目錄、清除 ~/.claude/settings.json 內異常 Hooks 並殺掉背景監控程序，最後再赴遠端撤銷金鑰，避免觸發蠕蟲的破壞性反制邏輯。</p>
+            
+          </div>
+        
+            <p>從 2026 年 Anthropic 的信任崩盤、雙邊論戰與企業治理地雷，到單一模型霸權瓦解後的多模型工作流選型，再到跨平台五階段清零與 7 大深層殘留排錯——這五篇專題的核心主旨始終一致：**對個人與企業而言，真正重要的從來不是盲目站隊抵制哪一間公司，而是建立「隨時能驗證、隨時能切換、隨時能乾淨退場」的工程主權。**</p>
+            <blockquote class="article-quote">當任何一款高權限 AI 代理進駐你的本機終端，能不能「乾淨卸載、不留幽靈憑證、無痛切換供應商」，才是衡量團隊技術成熟度與資安韌性的真正試金石。</blockquote>
+          </section>
+        
+            
+        <section class="article-section article-related-section" aria-label="系列導覽與延伸閱讀">
+          <h2>系列導覽與延伸閱讀</h2>
+          <div class="article-related-grid">
+            
+              <a class="article-related-card" href="../articles/claude-code-clean-uninstall-guide.html">
+                <div class="article-related-top">
+                  <span class="article-mini-tag">系列 04/05</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </div>
+                <strong class="article-related-title">【#DeClaude 深度剖析 04/05】單靠 npm uninstall 刪不乾淨！Claude Code 跨平台徹底卸載實戰指南（macOS／Windows／WSL／Linux 五階段指令清單）</strong>
+                <span class="article-related-note">上一篇：macOS、Windows（WSL）與 Linux 五階段徹底卸載指令清單</span>
+              </a>
+            
+              <a class="article-related-card" href="../articles/anthropic-boycott-five-turning-points.html">
+                <div class="article-related-top">
+                  <span class="article-mini-tag">系列 01/05</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </div>
+                <strong class="article-related-title">【#DeClaude 深度剖析 01/05】模型跑分第一、市值破兩兆，為何開發者仍發起全球抵制？復盤 Anthropic 2026 信任崩解五大轉折點</strong>
+                <span class="article-related-note">回到起點：復盤 Anthropic 2026 信任崩解五大轉折點</span>
+              </a>
+            
+              <a class="article-related-card" href="../articles/agent-zero-trust-defense.html">
+                <div class="article-related-top">
+                  <span class="article-mini-tag">深度延伸｜AI 安全與系統</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </div>
+                <strong class="article-related-title">多代理系統怎麼防？從代理長鞭效應、OWASP 標準到零信任架構</strong>
+                <span class="article-related-note">從代理長鞭效應到零信任架構：高權限 AI 代理的端點防禦心法</span>
+              </a>
+            
+              <a class="article-related-card" href="../articles/2026-ai-workflows-attention-vibe-coding-risks.html">
+                <div class="article-related-top">
+                  <span class="article-mini-tag">深度延伸｜AI 工作流實戰</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </div>
+                <strong class="article-related-title">【AI 時代雙軌突圍 06/10】專注力只剩 47 秒、問 AI 只省 2 小時？2026 五大高槓桿 AI 工作流與 Vibe Coding 資安翻車啟示錄</strong>
+                <span class="article-related-note">2026 五大高槓桿 AI 工作流與 Vibe Coding 資安翻車啟示錄</span>
+              </a>
+            
+          </div>
+        </section>
+      
+            
+        <section class="article-section article-refs-section" aria-label="參考來源與第一手查證">
+          <h2>參考來源與第一手查證</h2>
+          <ul class="article-refs-list">
+            
+              <li class="article-ref-item">
+                <span class="article-ref-tag">GitHub Issue</span>
+                <a class="article-ref-link" href="https://github.com/anthropics/claude-code/issues/81707" target="_blank" rel="noopener noreferrer">
+                  <span>anthropics/claude-code #81707：macOS Keychain ACL 鎖死導致無限密碼彈窗剖析</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </li>
+            
+              <li class="article-ref-item">
+                <span class="article-ref-tag">GitHub Issue</span>
+                <a class="article-ref-link" href="https://github.com/anthropics/claude-code/issues/25768" target="_blank" rel="noopener noreferrer">
+                  <span>anthropics/claude-code #25768：Windows 併發執行導致 .claude.json 發生 EBUSY 鎖檔</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </li>
+            
+              <li class="article-ref-item">
+                <span class="article-ref-tag">GitHub Issue</span>
+                <a class="article-ref-link" href="https://github.com/anthropics/claude-code/issues/26166" target="_blank" rel="noopener noreferrer">
+                  <span>anthropics/claude-code #26166：VS Code 擴充 globalStorage 與會話紀錄分離清理說明</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </li>
+            
+              <li class="article-ref-item">
+                <span class="article-ref-tag">官方技術文件</span>
+                <a class="article-ref-link" href="https://code.claude.com/docs/en/troubleshoot-install" target="_blank" rel="noopener noreferrer">
+                  <span>Claude Code 安裝排錯、PATH 與衝突副本清除指南</span>
+                  <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </li>
+            
+          </ul>
+        </section>
+      
+            
+          </div>
+        </article>
+
+        <div class="bento-grid" style="margin-top: 20px;">
+          <a class="card card-interactive span-6" href="../articles/claude-code-clean-uninstall-guide.html"><span class="eyebrow">上一篇</span><span class="card-title" style="margin: 6px 0 0; font-size: 16px;">【#DeClaude 深度剖析 04/05】單靠 npm uninstall 刪不乾淨！Claude Code 跨平台徹底卸載實戰指南（macOS／Windows／WSL／Linux 五階段指令清單）</span></a>
+          <a class="card card-interactive span-6" href="../articles/ai-era-taiwan-wealth-ladder-reshape.html"><span class="eyebrow">下一篇</span><span class="card-title" style="margin: 6px 0 0; font-size: 16px;">【AI 時代雙軌突圍 01/10】勞動份額跌至 41.27% 歷史新低：2026 台灣「六大財富階梯」為何正在改寫？</span></a>
+        </div>
+      </div>
+      </div>
+    </main>
+
+    <div class="site-footer-wrap" id="site-footer">
+<footer class="site-footer">
+        <p class="footer-copy">© 2026 ZANDCLASS 永續雅創｜lab.zandclass.org</p>
+        <span class="footer-brand">
+          <img class="footer-logo" src="../logo-bw.png" alt="ZANDCLASS Logo" width="22" height="22" loading="lazy" decoding="async" />
+          <span class="footer-mark">ZANDCLASS</span>
+        </span>
+      </footer>
+    </div>
+
+    <script src="../config.js?v=20261230a"></script>
+    <script src="../app.js?v=20261230a"></script>
+  </body>
+</html>
