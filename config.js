@@ -1,5 +1,5 @@
 /**
- * ZANDCLASS (lab.zandclass.org) — 集中式全站內容與連結設定檔
+ * ZANDCLASS (zandclass.org) — 集中式全站內容與連結設定檔
  * ------------------------------------------------------------
  * 涵蓋：AI 觀察專欄（41 篇深度觀察文章）、免費程式工具箱（含使用說明頁）、
  * 專案、模型與軟體探索（含 9 大細分分類、共 131 項研究專案、開放模型與軟體）、
@@ -9,11 +9,11 @@
 window.SITE_CONFIG = {
   "site": {
     "name": "ZANDCLASS",
-    "domain": "lab.zandclass.org",
+    "domain": "zandclass.org",
     "logo": "./logo-bw.png",
     "email": "contact@zandclass.org",
-    "legacyWebsite": "https://zandclass.org/",
-    "copyright": "© 2026 ZANDCLASS 永續雅創｜lab.zandclass.org"
+    "legacyWebsite": "",
+    "copyright": "© 2026 ZANDCLASS 永續雅創｜zandclass.org"
   },
   "nav": [
     {

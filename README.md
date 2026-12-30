@@ -1,4 +1,4 @@
-# ZANDCLASS (`lab.zandclass.org`)
+# ZANDCLASS (`zandclass.org`)
 
 北歐極簡 × 低調奢華（Quiet Luxury）風格的個人品牌入口與 AI 實戰資源站，純靜態前端（HTML5 + CSS3 + Vanilla JS），完全符合 GitHub Pages 零建置部署規範。
 

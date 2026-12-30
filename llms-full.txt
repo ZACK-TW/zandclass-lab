@@ -2,7 +2,7 @@
 
 > 從人的需求與真實工作現場出發，把複雜的 AI 技術與知識，轉化為能理解、能學習、也能實際落地的方法。
 
-- 主站：https://lab.zandclass.org/
+- 主站：https://zandclass.org/
 - 作者與講師：吳嘉偉（Zachary Wu / Zack）｜Zack｜AI 商業應用整合與培訓｜影音製作人
 - 聯絡信箱：contact@zandclass.org
 - 最後更新：2026-12-30
@@ -86,7 +86,7 @@
 ## 免費程式工具箱
 
 ### Google Flow 輕量深色獨立視窗（gflow-lite）
-- 頁面：https://lab.zandclass.org/tool-guides/gflow-lite.html
+- 頁面：https://zandclass.org/tool-guides/gflow-lite.html
 - 下載：https://zack-tw.github.io/gflow-lite/
 - 說明：專為重度使用 Google Flow 生圖的創作者與設計工作者打造，以輕量深色獨立視窗運行，避免與主力瀏覽器分頁及影音剪輯軟體互搶 GPU 與記憶體資源。
 - 主要特色：
@@ -107,7 +107,7 @@
 ## AI 觀察專欄全文（共 41 篇）
 
 ### 【#DeClaude 深度剖析 01/05】模型跑分第一、市值破兩兆，為何開發者仍發起全球抵制？復盤 Anthropic 2026 信任崩解五大轉折點
-- 網址：https://lab.zandclass.org/articles/anthropic-boycott-five-turning-points.html
+- 網址：https://zandclass.org/articles/anthropic-boycott-five-turning-points.html
 - 分類：AI 安全與系統｜日期：2026.12.30｜作者：Zachary Wu (Zack)
 - 摘要：2026 年底 Anthropic 市值重返 2.11 兆美元、Claude Opus 5.6 仍居評測榜首，卻引爆創立以來最劇烈的 #DeClaude 抵制潮與逾 1.7 萬倉庫採用 MITNC-1.0 排他授權。拆解這場「信任與治理危機」如何從封殺第三方 OAuth、51.2 萬行原始碼外洩一路堆疊，最終由預訓練禁令與 Umber Finch 裝置掃描徹底引爆。
 
@@ -180,7 +180,7 @@
 - [GitHub 實證｜GitHub DMCA：2026/03/31 Anthropic 針對 Claude Code 原始碼外洩發出之下架通知](https://github.com/github/dmca/blob/master/2026/03/2026-03-31-anthropic.md)
 
 ### 【#DeClaude 深度剖析 02/05】85% 輿論反彈 vs. 89% 企業留存：看懂 #DeClaude 雙邊論戰，與企業必防的三大隱形地雷
-- 網址：https://lab.zandclass.org/articles/anthropic-boycott-opinion-and-enterprise-risks.html
+- 網址：https://zandclass.org/articles/anthropic-boycott-opinion-and-enterprise-risks.html
 - 分類：AI 安全與系統｜日期：2026.12.30｜作者：Zachary Wu (Zack)
 - 摘要：X 與 Hacker News 上反對聲浪高達 77.8% 至 85%，但這場抵制潮真的撼動 Anthropic 的商業底盤了嗎？跳脫社群回音室，並置公開情緒、企業留存率與股價反彈，拆解三大受眾的真實痛點、正反九大核心論辯，並點出台灣企業與資安長最容易踩中的三大治理盲點。
 
@@ -251,7 +251,7 @@
 - [社群討論（Reddit）｜r/Anthropic：9 人 Claude Team 組織遭停權與仲裁爭議討論](https://www.reddit.com/r/Anthropic/comments/1ys99f8/anthropic_suspended_our_claude_team_organization/)
 
 ### 【#DeClaude 深度剖析 03/05】單一模型市占從 87% 崩至 21%：2026 AI 寫碼工具大洗牌，從 Claude Code 無痛轉向「多模型工作流」實戰選型
-- 網址：https://lab.zandclass.org/articles/anthropic-migration-multi-model-workflow.html
+- 網址：https://zandclass.org/articles/anthropic-migration-multi-model-workflow.html
 - 分類：AI 工作流實戰｜日期：2026.12.30｜作者：Zachary Wu (Zack)
 - 摘要：OpenRouter 實測顯示美國編碼工具單一霸主模型市占從 87% 驟降至 21%，每百萬 Token 均價暴跌 84%。在 Cursor 更名 Grok Build、Windsurf 併入 Devin Desktop 的 2026 工具洗牌中，完整評比 8 大類 Claude Code 替代方案，並設計擺脫單一廠商鎖定的雙軌混合架構。
 
@@ -317,7 +317,7 @@
 - [社群討論（Reddit）｜r/LocalLLaMA：開放權重本地編碼模型與去中心化替代方案評測討論](https://www.reddit.com/r/LocalLLaMA/comments/1vkmhyl/best_local_llms_august_2026/)
 
 ### 【#DeClaude 深度剖析 04/05】單靠 npm uninstall 刪不乾淨！Claude Code 跨平台徹底卸載實戰指南（macOS／Windows／WSL／Linux 五階段指令清單）
-- 網址：https://lab.zandclass.org/articles/claude-code-clean-uninstall-guide.html
+- 網址：https://zandclass.org/articles/claude-code-clean-uninstall-guide.html
 - 分類：AI 工作流實戰｜日期：2026.12.30｜作者：Zachary Wu (Zack)
 - 摘要：因 2026 年原生安裝器與舊版 npm、nvm、Homebrew、WinGet 多通道並存，加上 VS Code／JetBrains 與 Claude Desktop 共用 ~/.claude/，單刪執行檔極易殘留重生。完整收錄 macOS、Windows（含 WSL）與 Linux 三大平台五階段可複製清零指令。
 
@@ -652,7 +652,7 @@ npm list -g --depth=0
 - [GitHub Issue｜anthropics/claude-code #11789：原生卸載缺乏內建指令與 macOS 手動移除回報](https://github.com/anthropics/claude-code/issues/11789)
 
 ### 【#DeClaude 深度剖析 05/05】刪完隔天又重生、Keychain 無限彈窗？Claude Code 卸載 7 大幽靈殘留與雲端資安斷尾排錯清單
-- 網址：https://lab.zandclass.org/articles/claude-code-uninstall-ghost-residuals-troubleshooting.html
+- 網址：https://zandclass.org/articles/claude-code-uninstall-ghost-residuals-troubleshooting.html
 - 分類：AI 安全與系統｜日期：2026.12.30｜作者：Zachary Wu (Zack)
 - 摘要：卸載完主程式才發現 ~/.claude.json 藏著 64 位元 userID、WSL 跨磁碟憑證權限曝為 0777，甚至本機清零了雲端卻還在自動扣款？整理三大作業系統 7 類深層殘留稽核基準、7 大社群高頻踩雷排錯解法，以及遭惡意 npm Hooks 感染時的正確資安斷尾順序。
 
@@ -716,7 +716,7 @@ npm list -g --depth=0
 - [官方技術文件｜Claude Code 安裝排錯、PATH 與衝突副本清除指南](https://code.claude.com/docs/en/troubleshoot-install)
 
 ### 【AI 時代雙軌突圍 01/10】勞動份額跌至 41.27% 歷史新低：2026 台灣「六大財富階梯」為何正在改寫？
-- 網址：https://lab.zandclass.org/articles/ai-era-taiwan-wealth-ladder-reshape.html
+- 網址：https://zandclass.org/articles/ai-era-taiwan-wealth-ladder-reshape.html
 - 分類：AI 職場與轉型｜日期：2026.12.20｜作者：Zachary Wu (Zack)
 - 摘要：台灣成人平均財富突破 1,074 萬元，中位數卻僅約 365 萬元，均值與中位數相差近三倍。當受僱報酬占 GDP 比重跌至 41.27%、企業營業盈餘創下 38.19% 新高，單靠固定薪資與線性晉升跨越財富階梯的舊公式已經失靈。透過最新實證數據校準台灣版六大財富階梯，看懂資本與勞動的結構斷層。
 
@@ -778,7 +778,7 @@ npm list -g --depth=0
 > 當資本與 AI 槓桿以數倍於薪資的速度拉開距離，決定你能否跨越財富階梯的，早已不是每天多加幾小時班，而是你是否同時累積稀缺判斷力、零邊際成本槓桿與資本所有權。
 
 ### 【AI 時代雙軌突圍 02/10】死薪水要 15 年才實質破 300 萬？職場新鮮人用「AI 技能溢價＋零邊際成本副業」壓縮至 6 年的實戰路徑
-- 網址：https://lab.zandclass.org/articles/fresh-grad-wealth-ai-leverage-path.html
+- 網址：https://zandclass.org/articles/fresh-grad-wealth-ai-leverage-path.html
 - 分類：AI 職場與轉型｜日期：2026.12.20｜作者：Zachary Wu (Zack)
 - 摘要：23 歲起薪 50 萬元的新鮮人，即便維持三成儲蓄率定期定額大盤 ETF，扣除通膨仍要 15 年才能實質跨越 300 萬元門檻。透過保守複利模擬、PwC 全球十億筆職缺溢價數據與台灣 ABConvert 實戰案例，拆解 20 世代如何用雙引擎加速累積資本。
 
@@ -840,7 +840,7 @@ npm list -g --depth=0
 > 20 世代最大的財務優勢從來不是起薪高低，而是極低的固定生活成本與高試錯容忍度。把本業 AI 溢價與零邊際成本副業的盈餘及早轉成複利資本，時間就會站在你這一邊。
 
 ### 【AI 時代雙軌突圍 03/10】年薪 200 萬卻不敢離職？給 40 歲中階主管的「台灣長照版 Coast FIRE」精算與碎片化高管轉型指南
-- 網址：https://lab.zandclass.org/articles/mid-manager-coast-fire-fractional-exec.html
+- 網址：https://zandclass.org/articles/mid-manager-coast-fire-fractional-exec.html
 - 分類：AI 職場與轉型｜日期：2026.12.20｜作者：Zachary Wu (Zack)
 - 摘要：許多 40 歲中階主管並非沒退路，而是從未精算過台灣版海岸財務自由（Coast FIRE）與勞退自提 25% 無風險稅盾，甚至在情緒性裸辭後把積蓄押進重資本加盟導致資產腰斬。結合資產模擬與簡光正、瓦基兩條本土路徑，拆解輕資產突破受薪天花板的精算框架。
 
@@ -899,7 +899,7 @@ npm list -g --depth=0
 > 中年轉型最昂貴的錯誤，不是不敢離職，而是還沒算清流動淨值與完成輕資產驗證，就急著把半生積蓄押進高固定成本的實體賭局。先鎖住老後與長照底線，你的專業經驗才真正有本錢變現。
 
 ### 【AI 時代雙軌突圍 04/10】AI 擠壓 19% 初階職缺、學歷權重驟降至 23%：新鮮人如何避開「認知負債」，練出 136 小時新鐵飯碗？
-- 網址：https://lab.zandclass.org/articles/fresh-grad-new-iron-rice-bowl-cognitive-debt.html
+- 網址：https://zandclass.org/articles/fresh-grad-new-iron-rice-bowl-cognitive-debt.html
 - 分類：AI 職場與轉型｜日期：2026.12.20｜作者：Zachary Wu (Zack)
 - 摘要：美國 AI 高曝險職業中 22 至 25 歲年輕人的就業表現已落後同儕 19%，把大學學歷視為最重要評估依據的大型雇主更從 45% 掉到 23%。但比缺職缺更隱蔽的危機，是過早把思考交給 AI 累積的「認知負債」。拆解技能半衰期縮短下，新鮮人重建新鐵飯碗的實戰門檻。
 
@@ -959,7 +959,7 @@ IBM 研究院分析顯示，科技與人資領域多數技能的半衰期（價�
 > 把 AI 當成逃避思考的代筆工具，省下的只是今天的力氣，透支的卻是明天的判斷力。未來真正替你保底的新鐵飯碗，是你親手拆解問題並部署上線的實作證據。
 
 ### 【AI 時代雙軌突圍 05/10】全球中階職缺暴跌 42%，為何 95% 企業 AI 試點卻失敗？成為「迴圈之上」領袖的四大不可替代能力
-- 網址：https://lab.zandclass.org/articles/humans-above-the-loop-middle-managers.html
+- 網址：https://zandclass.org/articles/humans-above-the-loop-middle-managers.html
 - 分類：AI 職場與轉型｜日期：2026.12.20｜作者：Zachary Wu (Zack)
 - 摘要：組織「大扁平化」讓全球中階主管職缺大減 42%、單人管理幅員擴大至 12.1 人；但 2026 年反證同時浮現——55% 雇主後悔 AI 裁員、95% 企業 AI 試點未產出損益回報。職場淘汰的其實是「資訊傳聲筒」，正高薪搶奪能填補落地斷層的「迴圈之上」領袖。
 
@@ -1015,7 +1015,7 @@ IBM 研究院分析顯示，科技與人資領域多數技能的半衰期（價�
 > 企業淘汰的從來不是中階主管這個職稱，而是只負責轉傳指令與催收報表的資訊中介層。當你能親自畫出人機邊界、替團隊撐出安全的試錯空間，AI 反而會成為你放大管理槓桿的起點。
 
 ### 【AI 時代雙軌突圍 06/10】專注力只剩 47 秒、問 AI 只省 2 小時？2026 五大高槓桿 AI 工作流與 Vibe Coding 資安翻車啟示錄
-- 網址：https://lab.zandclass.org/articles/2026-ai-workflows-attention-vibe-coding-risks.html
+- 網址：https://zandclass.org/articles/2026-ai-workflows-attention-vibe-coding-risks.html
 - 分類：AI 工作流實戰｜日期：2026.12.20｜作者：Zachary Wu (Zack)
 - 摘要：知識工作者的單一螢幕專注時間已從 150 秒腰斬到僅剩 47 秒，同時開好幾個對話框問 AI 反而容易掉進「AI 分頁陷阱」。對比全美勞工週省 2.2 小時與獨立工作者週省 9 小時的差距，整理 2026 五大高槓桿 AI 工作流，並用 40 起氛圍開發資安事故劃出風險底線。
 
@@ -1066,7 +1066,7 @@ IBM 研究院分析顯示，科技與人資領域多數技能的半衰期（價�
 > AI 工具已經把寫出產品與產出草稿的技術門檻夷為平地，真正能保護你的護城河，正在迅速轉移到深度領域洞察、信任分發通路，以及知道該把人工把關放在哪裡的風險治理能力。
 
 ### 【AI 時代雙軌突圍 07/10】收藏百篇 AI 教學卻零產出？新鮮人用「PACT 微實驗＋12 秒筆記法」啟動 90 天破繭計畫
-- 網址：https://lab.zandclass.org/articles/fresh-grad-pact-micro-experiments-90-day-plan.html
+- 網址：https://zandclass.org/articles/fresh-grad-pact-micro-experiments-90-day-plan.html
 - 分類：AI 工作流實戰｜日期：2026.12.20｜作者：Zachary Wu (Zack)
 - 摘要：職場新鮮人最珍貴的資產是極低的機會成本與沉沒成本，卻常被無止盡的 AI 工具更新與焦慮資訊流癱瘓。結合神經科學家 Anne-Laure Le Cunff 的 PACT 微實驗框架、批次化 AI 提問與 12 秒閉環筆記，並附上可直接照表落地的 90 天破繭行動檢核表。
 
@@ -1115,7 +1115,7 @@ IBM 研究院分析顯示，科技與人資領域多數技能的半衰期（價�
 > 不要把一次沒有成交的微實驗當成自我否定；在 20 世代，每花三千元與三十天測出一條走不通的路，都是在替你省下往後十年的沉沒成本與錯誤押注。
 
 ### 【AI 時代雙軌突圍 08/10】為何高薪卻越來越麻木？拆解「黃金手銬」五重心理鎖鏈，中階主管 180 天零過勞微驗證藍圖
-- 網址：https://lab.zandclass.org/articles/mid-manager-golden-handcuffs-180-day-transition.html
+- 網址：https://zandclass.org/articles/mid-manager-golden-handcuffs-180-day-transition.html
 - 分類：AI 職場與轉型｜日期：2026.12.20｜作者：Zachary Wu (Zack)
 - 摘要：明明對高薪本業日漸耗竭，許多中階主管卻在原地耗掉十年，根源在於五重行為經濟學與組織心理鎖鏈。在 43% 主管已過勞的現場，切忌硬疊副業或情緒性裸辭；透過「先減壓奪回週 4–5 小時 → 每日 15 分鐘微驗證 → 三道財務閘門」與 180 天檢核表，走出可逆的軟著陸轉型路。
 
@@ -1169,7 +1169,7 @@ IBM 研究院分析顯示，科技與人資領域多數技能的半衰期（價�
 > 真正困住中階主管的從來不是沒能力轉型，而是誤以為轉型必須『明天就裸辭重來』。先用 AI 從本業奪回每週四小時餘裕，每天花十五分鐘把你的經驗放進外部市場試水溫，選擇權就會悄悄回到你手上。
 
 ### 【AI 時代雙軌突圍 09/10】越常用 AI 越怕被淘汰？台灣過勞全球第一時代，擊碎 FOBO 與頭銜焦慮的自我尊嚴重建
-- 網址：https://lab.zandclass.org/articles/fobo-burnout-self-worth-in-ai-era.html
+- 網址：https://zandclass.org/articles/fobo-burnout-self-worth-in-ai-era.html
 - 分類：AI 職場與轉型｜日期：2026.12.20｜作者：Zachary Wu (Zack)
 - 摘要：高達 58% 美國工作者與 74% 科技業從業者正經歷 FOBO（害怕被淘汰焦慮），更弔詭的是高頻使用 AI 的人，預期自己五年內遭淘汰的機率反而是低頻者的兩倍以上。在台灣過勞指數 36% 居全球第一的環境下，從心理學實證拆解新鮮人與中階主管如何重建不依附於外在標籤的心理防線。
 
@@ -1220,7 +1220,7 @@ IBM 研究院分析顯示，科技與人資領域多數技能的半衰期（價�
 > 單靠追逐更多 AI 工具永遠填不滿存在焦慮，因為外在技術標準每天都在移動。唯有把自我價值從公司名片與演算法讚數裡拆下來，重新鎖回你的品格、工藝與真實人際連結，你才會在變動時代穩住重心。
 
 ### 【AI 時代雙軌突圍 10/10】台灣人平均 8.4 年不健康期！在地校準版《別把錢留到死》，從 20 到 85 歲的「人生四輪」配置藍圖
-- 網址：https://lab.zandclass.org/articles/die-with-zero-taiwan-ltc-four-wheels.html
+- 網址：https://zandclass.org/articles/die-with-zero-taiwan-ltc-four-wheels.html
 - 分類：AI 職場與轉型｜日期：2026.12.20｜作者：Zachary Wu (Zack)
 - 摘要：《別把錢留到死》提醒我們別把生命能量全鎖進臨終帳戶，但在已跨入超高齡社會、勞保年金平均月領不到兩萬、累計約 8.4 年不健康期的台灣，美式原則絕不能照單全收。結合哈佛近九十年「社交健身」研究與台灣長照 3.0 缺口精算，整理三大生命季節四輪配置與雙族群總對照。
 
@@ -1281,7 +1281,7 @@ IBM 研究院分析顯示，科技與人資領域多數技能的半衰期（價�
 > 效率狂飆的 AI 時代，很容易讓人忙著追趕演算法與帳戶數字，卻在不知不覺中錯過父母還能遠行的最後幾年、孩子最願意牽手出遊的季節，以及自己最健康的身體。先替老後留好四百萬長照底線，然後把省下來的時間與超額資產，留給那些往後五十年都會持續派息的真實記憶。
 
 ### 製作成本砍掉九成，為何 98.7% 的 AI 微短劇卻在賠錢？看懂生成式內容的「兩階段洗牌」與跨區時間差
-- 網址：https://lab.zandclass.org/articles/ai-microdrama-two-stage-shakeout.html
+- 網址：https://zandclass.org/articles/ai-microdrama-two-stage-shakeout.html
 - 分類：演算法與內容｜日期：2026.12.16｜作者：Zachary Wu (Zack)
 - 摘要：2026 年前十個月中國上線近 55 萬部微短劇，超過九成由 AI 生成，萬播收益卻暴跌近九成、抖音端 98.7% 無法在半年內回本。從中國極端壓力測試到歐美日韓的工會與法規高牆，拆解生成式內容必經的兩階段結構洗牌。
 
@@ -1330,7 +1330,7 @@ Media Partners Asia（MPA）於 2026 年 11 月發布的報告也給出一致結
 > 當技術把「拍出一部片」的成本砍掉九成，真正稀缺的資源立刻從製作能力轉移到觀眾有限的注意力與真實情感共鳴。越貼近表演細節與人性溫度的戲劇，粗放量產的 AI 越難留住觀眾的錢包。
 
 ### 賣鏟子不一定穩賺、省下的製作費全變成了流量稅：拆解 AI 影音產業鏈的真實利潤流向
-- 網址：https://lab.zandclass.org/articles/ai-video-value-chain-traffic-tax.html
+- 網址：https://zandclass.org/articles/ai-video-value-chain-traffic-tax.html
 - 分類：演算法與內容｜日期：2026.12.16｜作者：Zachary Wu (Zack)
 - 摘要：科技圈常說「淘金熱裡賣鏟子穩賺不賠」，但 2026 年 OpenAI 宣布終止 Sora 業務戳破了這層神話。拆解 AI 影音上中下游價值鏈：為什麼中游創作者省下的九成製作費留不到自己口袋，全數流進了下游的廣告競價黑洞？
 
@@ -1375,7 +1375,7 @@ Media Partners Asia（MPA）於 2026 年 11 月發布的報告也給出一致結
 > 當推薦演算法為了極大化停留時間，把九成免費流量灌給完播率只高一點點的頭 1% 爆款時，盲目跟風量產 AI 內容的人，實質上只是自掏腰包幫平台墊高廣告競價底價的免費測試員。
 
 ### 寫軟體、做音樂、接設計門檻歸零之後：從 Vibe Coding 月收中位數 190 美元，看三個產業的產能通膨真相
-- 網址：https://lab.zandclass.org/articles/zero-barrier-paradox-vibe-coding-music-design.html
+- 網址：https://zandclass.org/articles/zero-barrier-paradox-vibe-coding-music-design.html
 - 分類：AI 職場與轉型｜日期：2026.12.16｜作者：Zachary Wu (Zack)
 - 摘要：為什麼技術門檻被 AI 夷平後，絕大多數獨立開發者與創作者反而更難賺到錢？透過 Stripe 驗證真實金流、Deezer 串流偵測與 Ramp 企業刷卡交易數據，橫向檢驗軟體開發、AI 音樂與商業設計正在經歷的「門檻歸零悖論」。
 
@@ -1422,7 +1422,7 @@ Media Partners Asia（MPA）於 2026 年 11 月發布的報告也給出一致結
 > 當每個人都能在十分鐘內生成一首歌、一張海報或一個簡易 App，『做得出來』就不再具有商業價值。低階買家消失的同時，留存企業反而願意開出更大的單子，買那些對話框給不了的商業判斷與系統整合。
 
 ### 當任何人都能十倍速產出，個人效率已不再是護城河：紅海裡的四類倖存者與專業工作者的轉型座標
-- 網址：https://lab.zandclass.org/articles/post-efficiency-moats-and-career-shift.html
+- 網址：https://zandclass.org/articles/post-efficiency-moats-and-career-shift.html
 - 分類：AI 職場與轉型｜日期：2026.12.16｜作者：Zachary Wu (Zack)
 - 摘要：Figma 2026 報告一針見血指出：「當 AI 讓任何人都變成十倍速時，個人生產力就不再是值得優化的目標。」面對初階職位收縮與產能紅海，拆解跨產業驗證存活的四種破局模式、五大非生成護城河與專業工作者的轉型方向。
 
@@ -1470,7 +1470,7 @@ Media Partners Asia（MPA）於 2026 年 11 月發布的報告也給出一致結
 > 當機器把『做出來』變得像自來水一樣便宜，人類最貴的價值就回到了兩端：一端是定義什麼才算好作品的品味與判斷，另一端是人與人之間面對面的信任與真實情感體驗。
 
 ### AI 客服支出暴增 38%，為何 73% 顧客用一次就放棄？拆解「假性解決率」與指標陷阱
-- 網址：https://lab.zandclass.org/articles/ai-cs-false-deflection-trap.html
+- 網址：https://zandclass.org/articles/ai-cs-false-deflection-trap.html
 - 分類：AI 職場與轉型｜日期：2026.12.16｜作者：Zachary Wu (Zack)
 - 摘要：企業在 AI 客服上的預算年增近四成，儀表板上的「進線分流率」一片綠燈，卻有超過七成顧客在經歷一次壞體驗後幾乎永久放棄官方機器人。越貼近真實人際與情緒摩擦的服務現場，盲目衝高分流率帶來的沉默流失越慘重。
 
@@ -1526,7 +1526,7 @@ Qualtrics 2026 年針對 7 國、7 產業（n=7,001）的研究也點出這條�
 > 當企業把 AI 客服當成「減少真人進線的保鑣」，系統就會精準地把顧客推離解決方案。越貼近真實情緒與人際信任的時刻，AI 的使用越要謹慎——先確認能解決問題、留好真人逃生門，自動化才不會變成趕客機器。
 
 ### 銀行穩接 30 億次、航空與 SaaS 卻接連被告與退訂：六大產業 AI 客服實況拆解
-- 網址：https://lab.zandclass.org/articles/ai-cs-six-industries-reality.html
+- 網址：https://zandclass.org/articles/ai-cs-six-industries-reality.html
 - 分類：AI 安全與系統｜日期：2026.12.16｜作者：Zachary Wu (Zack)
 - 摘要：同樣部署 AI 客服，為什麼美國銀行 Erica 能穩接逾 30 億次互動，加拿大航空卻因機器人幻覺吃上官司、Cursor 更引爆付費退訂潮？拆解六大產業的真實成績單，看懂 AI 客服的能力天花板與風險紅線。
 
@@ -1575,7 +1575,7 @@ Medallia 2026 年 State of CX 調查（n=1,522）直接畫出了消費者的心�
 > 美國銀行 Erica 之所以站得穩，關鍵在於把高頻查詢壓到 44 秒搞定、遇上複雜爭議立刻無縫轉真人，從未奢望讓機器人取代銀行員談判理賠。把 AI 留在規則明確的事務區，把涉及金錢責任與真實情緒的關卡留給人，才是跨產業共通的生存法則。
 
 ### AI 客服真的能提高客戶留存與 LTV 嗎？從 5,172 人頂級期刊實驗，看清 CRM 賦能的邊界
-- 網址：https://lab.zandclass.org/articles/ai-cs-crm-retention-boundary.html
+- 網址：https://zandclass.org/articles/ai-cs-crm-retention-boundary.html
 - 分類：AI 職場與轉型｜日期：2026.12.16｜作者：Zachary Wu (Zack)
 - 摘要：許多軟體提案宣稱 AI 客服能直接把客服部升級成 CRM 營收引擎。但檢視史丹佛／MIT 的 5,172 人頂級期刊實驗與阿里巴巴田野研究，AI 最紮實的價值在「輔助真人」與「對話洞察」，而非用機器人維繫高價值情感關係。
 
@@ -1622,7 +1622,7 @@ Medallia 2026 年 State of CX 調查（n=1,522）直接畫出了消費者的心�
 > AI 能透過消滅無謂等待與整理全量對話，替客戶管理打下極佳的情報基礎；但真正讓客戶願意留下來的，往往是在他最焦急、最委屈的那一刻，電話或螢幕另一端有一個願意理解並承擔責任的人。
 
 ### 宣稱取代 700 人卻回頭重招真人：算清 AI 客服的「十倍冰山」成本帳與四象限決策模型
-- 網址：https://lab.zandclass.org/articles/ai-cs-tco-iceberg-and-governance.html
+- 網址：https://zandclass.org/articles/ai-cs-tco-iceberg-and-governance.html
 - 分類：AI 安全與系統｜日期：2026.12.16｜作者：Zachary Wu (Zack)
 - 摘要：廠商簡報常主打「單次服務成本從 15 美元降到 0.5 美元」，但進入上線第二年後，許多企業才發現隱性工程、知識庫維護與沉默流失吃光了省下的人事費。從 Klarna 公開復盤到四象限模型，算清真實 ROI 並換上對的 KPI。
 
@@ -1681,7 +1681,7 @@ Medallia 2026 年 State of CX 調查（n=1,522）直接畫出了消費者的心�
 > AI 客服真正成熟的用法，是把「消除無謂等待」做到極致，再把省下來的專業與人性溫度，集中投入在最需要被理解的關鍵時刻。
 
 ### 台灣 87% 網友用過 AI 客服，為何滿意度僅 42%？從資策會調查、外送申訴看在地四大痛點
-- 網址：https://lab.zandclass.org/articles/taiwan-ai-cs-consumer-reality.html
+- 網址：https://zandclass.org/articles/taiwan-ai-cs-consumer-reality.html
 - 分類：AI 職場與轉型｜日期：2026.12.16｜作者：Zachary Wu (Zack)
 - 摘要：資策會 MIC 最新全國調查顯示，近九成台灣人已接觸過 AI 客服，熟齡族群在金融保險業的使用率更超過六成，但整體滿意度只有 42%，超過三分之一曾卡在「轉接真人失敗」。拆解台灣現場四大痛點與本土大型業者的轉向。
 
@@ -1735,7 +1735,7 @@ Medallia 2026 年 State of CX 調查（n=1,522）直接畫出了消費者的心�
 > 台灣消費者其實很務實：查帳單、查物流越快越好；但遇到扣款出錯、卡片被盜、長輩操作卡關或對服務感到委屈時，沒有任何一段禮貌的機器人話術，能取代一位聽得懂脈絡、願意幫忙解決問題的真人。越貼近人際情感的現場，留住人的溫度，就是企業最值錢的護城河。
 
 ### 近半數台灣企業已導入 AI，為什麼超過六成卻陷入「技術快、人才慢、治理失控」？
-- 網址：https://lab.zandclass.org/articles/enterprise-shadow-ai-governance.html
+- 網址：https://zandclass.org/articles/enterprise-shadow-ai-governance.html
 - 分類：AI 職場與轉型｜日期：2026.12.15｜作者：Zachary Wu (Zack)
 - 摘要：2026 年台灣企業 AI 化指數大幅跳升，七成以上企業傾向維持現有人力搭配 AI 協作，但超過六成組織的 AI 使用完全脫離管控，真正把 AI 寫進核心流程與職務再設計者仍屬少數。
 
@@ -1796,7 +1796,7 @@ Medallia 2026 年 State of CX 調查（n=1,522）直接畫出了消費者的心�
 > 買下企業版帳號與辦完兩場講座，只是 AI 轉型的暖身。如果沒有同步盤點哪些任務交給 AI、釋放出來的工時要轉去哪個新角色，以及把使用規範講清楚，組織最後只會得到六成失控的影子 AI 與一群更焦慮的資深員工。
 
 ### 職涯諮詢、人格測評、獵頭與優離輔導差在哪？看懂台灣中高階轉職的結構盲區
-- 網址：https://lab.zandclass.org/articles/mid-career-transition-blindspots.html
+- 網址：https://zandclass.org/articles/mid-career-transition-blindspots.html
 - 分類：AI 職場與轉型｜日期：2026.12.15｜作者：Zachary Wu (Zack)
 - 摘要：面對 AI 帶來的職務重組，台灣市場上並不缺職涯諮詢、測評工具、獵頭與企業優離輔導，但四種服務各有不同的付費方與起點。一次拆解這四類管道的真實邊界，以及為何 AI 讓招募變快，留任率卻反降。
 
@@ -1851,7 +1851,7 @@ Medallia 2026 年 State of CX 調查（n=1,522）直接畫出了消費者的心�
 > 轉職路上最耗時間的，常是期待諮詢師替你找工作、或期待獵頭花半年陪你摸索方向。先看懂每種管道原本的邊界，把自己的資深經驗翻譯成市場聽得懂的任務價值，才不會白費力氣。
 
 ### AI 越強，軟實力課越難賣？拆解台灣企業內訓的預算轉向與「雙邊知識落差」
-- 網址：https://lab.zandclass.org/articles/soft-skills-training-shift.html
+- 網址：https://zandclass.org/articles/soft-skills-training-shift.html
 - 分類：AI 職場與轉型｜日期：2026.12.15｜作者：Zachary Wu (Zack)
 - 摘要：近九成台灣企業依然高度重視人際互動、同理傾聽與系統思辨，但 2026 年企業內訓預算卻明顯向 AI 實作與流程落地傾斜。一次看懂培訓市場四層分級，以及為何多數企業上完課三個月還是推不動。
 
@@ -1902,7 +1902,7 @@ Medallia 2026 年 State of CX 調查（n=1,522）直接畫出了消費者的心�
 > AI 時代並沒有淘汰軟實力，它淘汰的是與真實工作脫節的通識雞湯。能把「人性理解」放進「AI 變革現場」的訓練，反而比過去更稀缺。
 
 ### 2026 企業 AI 轉型與中高齡就業補助總整理：政策空窗在哪？HR 用 AI 篩履歷又有哪些紅線？
-- 網址：https://lab.zandclass.org/articles/2026-ai-subsidies-and-hr-compliance.html
+- 網址：https://zandclass.org/articles/2026-ai-subsidies-and-hr-compliance.html
 - 分類：AI 安全與系統｜日期：2026.12.15｜作者：Zachary Wu (Zack)
 - 摘要：2026 年勞動部與經濟部大幅加碼 AI 培訓與中高齡就業補助，但資源呈現「兩端豐厚、中段空窗」的啞鈴結構。一次整理企業真正能申請的補助方案，以及 HR 導入 AI 招募與考核絕不能踩的法規紅線。
 
@@ -1952,7 +1952,7 @@ Medallia 2026 年 State of CX 調查（n=1,522）直接畫出了消費者的心�
 > 善用政府補助能幫企業省下八成培訓學費，但只要一次把求職者履歷直接丟進免費公有雲 AI，省下來的預算可能還不夠繳一張個資或歧視罰單。轉型走得遠的企業，通常先把合規邊界畫清楚。
 
 ### 當 AI 接手進度追蹤與報告彙整：為什麼「純管理型中階主管」正在被重新定價？
-- 網址：https://lab.zandclass.org/articles/middle-manager-repricing-ai.html
+- 網址：https://zandclass.org/articles/middle-manager-repricing-ai.html
 - 分類：AI 職場與轉型｜日期：2026.12.15｜作者：Zachary Wu (Zack)
 - 摘要：主計總處 2026 年最新統計顯示，台灣就業成長全靠 45 歲以上勞動力撐盤，但中高齡擔任主管與經理人的比例卻在十年內持續滑落。拆解 AI 時代資歷定價權鬆動的真相，以及「5:5 型主管」的轉型方向。
 
@@ -2004,7 +2004,7 @@ KPMG 與台灣業界觀察指出，企業現在真正搶手的已轉向兼具實
 > AI 並沒有讓 20 年的經驗變得一文不值，它淘汰的是「不再碰前線、只靠轉達訊息證明存在感」的管理方式。當資深經驗加上親手駕馭 AI 的能力，反而比單純會用工具的新秀更難被取代。
 
 ### 同樣是 AI，為什麼需要三種工作模式？一次分清 Chat、Work 與 Codex
-- 網址：https://lab.zandclass.org/articles/ai-workflow-chat-work-codex.html
+- 網址：https://zandclass.org/articles/ai-workflow-chat-work-codex.html
 - 分類：AI 工作流實戰｜日期：2026.12.14｜作者：Zachary Wu (Zack)
 - 摘要：多數人用 AI 容易卡關，常是因為拿對話視窗硬跑系統開發，或拿開發代理做一次性的文書整理。先從「要交付什麼」出發，拆解 Chat、Work 與 Codex 的定位差異、實務案例與一人公司的分工結構。
 
@@ -2059,7 +2059,7 @@ KPMG 與台灣業界觀察指出，企業現在真正搶手的已轉向兼具實
 > 先把任務想清楚，再挑對應的 AI 工作模式：Chat 幫你釐清想法，Work 幫你把工作做完，Codex 幫你把系統建好。
 
 ### 讓 AI 學會操作工具：一次看懂 Plugins、CLI、API、MCP 與 GUI 的選擇與安全邊界
-- 網址：https://lab.zandclass.org/articles/ai-workflow-tool-integration.html
+- 網址：https://zandclass.org/articles/ai-workflow-tool-integration.html
 - 分類：AI 工作流實戰｜日期：2026.12.14｜作者：Zachary Wu (Zack)
 - 摘要：AI 聽得懂你的需求，不代表它已經能動手修圖、整理雲端資料或輸出影片。用商品照批次處理、營運報告與影音製作案例，拆解五種工具操作途徑的差異、選用順序與授權風險。
 
@@ -2130,7 +2130,7 @@ KPMG 與台灣業界觀察指出，企業現在真正搶手的已轉向兼具實
 > 工具裝得越多，不代表 AI 越好用，反而代表風險面越大。先找手邊最簡單、權限最小的途徑，拿少量副本驗證沒問題，再讓它接手正式檔案。
 
 ### 將你的專業教給 AI：用 Agent Skills 把工作經驗變成可重複使用的標準方法
-- 網址：https://lab.zandclass.org/articles/ai-workflow-agent-skills.html
+- 網址：https://zandclass.org/articles/ai-workflow-agent-skills.html
 - 分類：AI 工作流實戰｜日期：2026.12.14｜作者：Zachary Wu (Zack)
 - 摘要：會操作修圖軟體不等於懂商業修圖，真正拉開產出差距的是判斷標準與驗收界線。拆解 Agent Skills 的檔案架構、漸進式揭露機制、零程式起手式，以及正常與例外並行的測試方法。
 
@@ -2215,7 +2215,7 @@ Skills 也不一定需要連接外部軟體。像文章編輯技能（定義語�
 > 工具決定 AI 能做什麼，Skill 決定 AI 能不能做到你的專業標準。挑一件每週都在重複的工作，先把成果、判斷規則與驗收條件寫下來，你就踏出了建立個人 AI 技能庫的第一步。
 
 ### 別再只看按讚數：拆解 FB、IG、Threads 與 LinkedIn 演算法真正在算什麼
-- 網址：https://lab.zandclass.org/articles/social-algorithm-signals.html
+- 網址：https://zandclass.org/articles/social-algorithm-signals.html
 - 分類：演算法與內容｜日期：2026.12.14｜作者：Zachary Wu (Zack)
 - 摘要：主流社群平台已全面降低單純按讚的推薦權重，改以私訊轉發、對話深度與停留時間衡量內容價值。一次整理四大平台的折疊門檻、核心訊號與避雷規則。
 
@@ -2250,7 +2250,7 @@ LinkedIn 還有兩個明確的降權地雷：第一，在正文直接貼外部�
 > 四個平台看重的訊號各不相同：IG 靠私訊轉發、Threads 靠對話深度、LinkedIn 靠停留與翻閱完成率、FB 靠前 80 字元的快速互動。用同一套寫法套全部平台，通常只會一起被邊緣化。
 
 ### 一鍵同步只會一起被降權：用「內容原子化」跑通四大平台的實作規格
-- 網址：https://lab.zandclass.org/articles/content-atomization-workflow.html
+- 網址：https://zandclass.org/articles/content-atomization-workflow.html
 - 分類：演算法與內容｜日期：2026.12.14｜作者：Zachary Wu (Zack)
 - 摘要：同一份圖文直接複製貼上到各平台，常會遇到版面裁切、比例吃虧與語境錯置。整理直式尺寸規範、安全邊界，以及一套從核心素材拆解到四大平台的再製流程。
 
@@ -2283,7 +2283,7 @@ Facebook 的多圖拼貼則會依前幾張圖的比例自動決定排版網格�
 > 多平台經營最耗力的地方在於「每次都從零重寫」。先把單一母體內容做深，再按各平台的尺寸與互動邏輯拆解，既能省下大量產製時間，也能避免一鍵同步造成的集體降權。
 
 ### 滑不完的手機與學不完的 AI：從 PTT、Dcard 到 Threads 看台灣人的數位焦慮
-- 網址：https://lab.zandclass.org/articles/taiwan-digital-anxiety-ai.html
+- 網址：https://zandclass.org/articles/taiwan-digital-anxiety-ai.html
 - 分類：AI 職場與轉型｜日期：2026.12.14｜作者：Zachary Wu (Zack)
 - 摘要：每天平均解鎖手機 89 次、超過七成是無意識檢查，加上社群演算法不斷推送 AI 淘汰倒數標題，讓許多上班族陷入「瘋狂收藏教學卻看不下去」的認知耗損迴圈。
 
@@ -2316,7 +2316,7 @@ Facebook 的多圖拼貼則會依前幾張圖的比例自動決定排版網格�
 > 學 AI 最常見的卡關原因，常在於我們把僅存的專注力都交給了無止盡的資訊流，留給真正動手練習的大腦空間幾乎歸零。
 
 ### 當演算法放大了產業薪資落差：從相對剝奪感到奪回大腦主導權
-- 網址：https://lab.zandclass.org/articles/industry-gap-and-digital-detox.html
+- 網址：https://zandclass.org/articles/industry-gap-and-digital-detox.html
 - 分類：AI 職場與轉型｜日期：2026.12.14｜作者：Zachary Wu (Zack)
 - 摘要：台灣的科技業與非科技業薪資斷裂、服務業的缺工與自動化夾擊，原本就存在；社群演算法只是把這些落差每天直接推送到眼前。整理現場處境與可落地的自救節奏。
 
@@ -2349,7 +2349,7 @@ Facebook 的多圖拼貼則會依前幾張圖的比例自動決定排版網格�
 > 承認資訊永遠看不完、放下對每個新工具都要立刻跟上的執念，才有機會把有限的精力留給真正能改善自己處境的行動。
 
 ### 強者恆強的底層數學：從科學界的馬太效應，看懂推薦演算法與治理難題
-- 網址：https://lab.zandclass.org/articles/matthew-effect-algorithms-governance.html
+- 網址：https://zandclass.org/articles/matthew-effect-algorithms-governance.html
 - 分類：演算法與內容｜日期：2026.12.14｜作者：Zachary Wu (Zack)
 - 摘要：為什麼早期一點微小優勢，最後會滾成巨大的資源與流量差距？從默頓的社會學觀察、普萊斯的冪律網絡，一路拆解到現代演算法的流行度偏誤與制度防禦設計。
 
@@ -2388,7 +2388,7 @@ Facebook 的多圖拼貼則會依前幾張圖的比例自動決定排版網格�
 > 完全消滅馬太效應既不現實，也會破壞資訊篩選的效率；真正考驗設計者功力的，是在演算法與制度裡保留足夠的結構性摩擦，讓系統不至於淪為純粹的贏家通吃。
 
 ### 比超級 AI 更近的風險：當一群權限過寬的 AI 代理開始互相污染
-- 網址：https://lab.zandclass.org/articles/agent-swarm-contamination.html
+- 網址：https://zandclass.org/articles/agent-swarm-contamination.html
 - 分類：AI 安全與系統｜日期：2026.12.14｜作者：Zachary Wu (Zack)
 - 摘要：當大量低門檻 AI 代理接上網頁、信箱與 MCP 工具，又共用記憶與高權限帳號時，外部惡意內容就能跨過資料與指令的邊界，在沒有中央指揮的情況下演化成群體失控行為。
 
@@ -2423,7 +2423,7 @@ Facebook 的多圖拼貼則會依前幾張圖的比例自動決定排版網格�
 這個案例值得每一個正在串接 MCP、瀏覽器代理或自動化工作流的團隊留意。在追求「讓 AI 自動幫我把整件事做完」之前，先盤點它能讀到哪些外部來源、手上有什麼權限、又會把結果寫到哪裡，往往比多接十個新工具重要得多。
 
 ### 多代理系統怎麼防？從代理長鞭效應、OWASP 標準到零信任架構
-- 網址：https://lab.zandclass.org/articles/agent-zero-trust-defense.html
+- 網址：https://zandclass.org/articles/agent-zero-trust-defense.html
 - 分類：AI 安全與系統｜日期：2026.12.14｜作者：Zachary Wu (Zack)
 - 摘要：單靠模型訓練或靜態提示過濾，很難攔住跨節點放大的多代理連鎖故障。整理 OWASP Agentic Top 10、SPIFFE 短效身分驗證與台灣數發部政策，看清企業部署 AI 代理時必須補上的架構防線。
 
@@ -2458,7 +2458,7 @@ OWASP 在 2026 年發布的《Top 10 for Agentic Applications》把多代理系�
 不管組織規模大小，導入 AI 代理前先把權限邊界、供應鏈來源與稽核紀錄定下來，後面擴充功能時才不會把整個系統曝露在看不見的風險裡。
 
 ### 台灣中高齡失業率只有 2.2%，為什麼現場感受完全相反？
-- 網址：https://lab.zandclass.org/articles/senior-layoffs-hidden-data.html
+- 網址：https://zandclass.org/articles/senior-layoffs-hidden-data.html
 - 分類：AI 職場與轉型｜日期：2026.12.14｜作者：Zachary Wu (Zack)
 - 摘要：主計總處帳面上的低失業率，掩蓋了中高齡勞參率滑落、失業週數拉長到半年，以及美日台三地截然不同卻同樣嚴峻的資深人力精簡現實。
 
@@ -2495,7 +2495,7 @@ OWASP 在 2026 年發布的《Top 10 for Agentic Applications》把多代理系�
 整理這些跨國數據，目的不在於散播焦慮，而是先把真實的結構擺在檯面上。看懂統計數字與現場體感的落差，個人與企業才不會因為一句「現在很缺工」就低估轉型的時間壓力。下一篇，我們接著看 2027 年即將面對的變數，以及企業與資深工作者能採取的務實作法。
 
 ### 面向 2027 年的雙重夾擊：企業盲目換血的代價，與資深工作者的務實出路
-- 網址：https://lab.zandclass.org/articles/2027-workforce-and-ai-collaboration.html
+- 網址：https://zandclass.org/articles/2027-workforce-and-ai-collaboration.html
 - 分類：AI 職場與轉型｜日期：2026.12.14｜作者：Zachary Wu (Zack)
 - 摘要：當 2027 年歐盟碳成本結算與 AI Agent 普及同時到來，中高齡人力盤整勢必加劇。從 Gartner 警訊、現行政策盲區到個人能力轉移，拆解企業與個人接下來可以怎麼做。
 
